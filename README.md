@@ -11,12 +11,73 @@ npm run dev
 
 Then open http://localhost:3000.
 
+## Connect Supabase
+
+1. Fill in the two values in `.env.local`. The names are in `.env.example`.
+2. In Supabase, open the SQL Editor and run the whole of `supabase/reset.sql`.
+3. In Supabase, go to Authentication > URL Configuration and add `http://localhost:3000/auth/callback` to the redirect URLs. Add the live address too before going live.
+4. Restart `npm run dev`.
+
+Without the values the app still runs, and everyone is a guest.
+
+## The database
+
+`supabase/reset.sql` clears Hallaly's tables and makes them again. Run the whole file in the SQL Editor.
+
+- It deletes every username, score, chosen Ramadan day and quiz room, for good.
+- It keeps the sign-in accounts, and the usernames of admins.
+
+The file is made from `supabase/migrations`. After changing a migration, run `npm run db:reset-file`. Once real people play, don't run the reset again: write a new migration and run only that one.
+
+If a question is added, or its right answer changes, update `quiz_answer_key` in Supabase too. Otherwise its score is wrong or isn't saved.
+
+## Admins
+
+An admin is a profile with the role `admin`. The app can't change roles, so nobody can make themselves an admin. Use the SQL Editor:
+
+```sql
+update public.profiles set role = 'admin' where lower(username) = lower('TheirName');
+```
+
+`/admin` has an overview, the 30 quiz days, all the questions, and the players. Admins see names and quiz points only, never emails or deeds. Its link in the menu only shows for admins.
+
+## Scores
+
+The database marks signed-in players' answers, and the leaderboard adds them up. Answers that don't get through wait on the device and are sent again the same day. Guests' points and deeds stay on their device.
+
+## Quiz rooms
+
+Signed-in players with a name can make a room at `/rooms` and share its code. Everyone gets the same question, and the first right answer gets 10 points. The database runs the game and decides who was first, in `20261231040000_quiz_rooms.sql`. Room points never reach the leaderboard.
+
 ## Where things are
 
-| Path | What it holds |
+| Path | What goes there |
 |---|---|
-| `src/app` | Pages, the layout and the brand colours (`globals.css`) |
-| `src/lib/questions.js` | Reads the quiz questions, on the server only |
+| `src/app` | Pages only. They put components together. Colours and fonts are in `globals.css`. |
+| `src/components/ui` | Small pieces used everywhere: buttons, cards, text fields |
+| `src/components/layout` | Screen backgrounds and frames |
+| `src/components/onboarding`, `auth`, `quiz`, `home`, `leaderboard` | Pieces for one part of the app |
+| `src/assets` | Pictures used by components |
+| `src/hooks` | Reusable React hooks |
+| `src/services` | Everything the browser asks from Supabase or our own server |
+| `src/app/api/quiz` | Sends the day's questions and checks answers, on the server |
+| `src/lib` | Plain rules and helpers, with no React |
+| `src/lib/quizRules.js` | Points, seconds per question and questions per quiz |
+| `src/data/ramadan-questions.json` | The question numbers for each of the 30 Ramadan days |
+| `src/lib/ramadanQuiz.js` | The titles of the 30 days, and when each one opens |
+| `src/lib/questionTopics.js` | The moods and topics on the admin page |
+| `src/app/admin` | The admin page, for choosing the quiz of each Ramadan day |
+| `Hallaly-ramadan-days.md` | The same 30 days written out, for checking |
+| `src/lib/supabase` | The Supabase connection |
+| `src/proxy.js` | Keeps people signed in |
+| `src/components/rooms` | The live quiz rooms |
+| `src/lib/deeds.js` | The daily deeds |
+| `supabase/migrations` | The database tables and access rules |
+| `supabase/reset.sql` | All of them in one file, to start over |
 | `Hallaly-questions.json` | The 1,001 questions the app uses |
 | `Hallaly-quiz-questions.xlsx` | The master question list. Make changes here first. |
-| `Hallaly-import-plan.md` | Plan for daily questions and the database |
+
+The rule: components only show things. They get behaviour from `hooks`, which use `services` and `lib`.
+Components never call Supabase themselves.
+
+While `npm run dev` is running, http://localhost:3000/components shows every shared component.

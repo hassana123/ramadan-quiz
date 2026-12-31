@@ -1,15 +1,29 @@
-import { Irish_Grover, Montserrat } from "next/font/google";
+import { Amiri, Amiri_Quran, DM_Sans, Lexend } from "next/font/google";
+import { ScoreSync } from "@/components/layout/ScoreSync";
 import "./globals.css";
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
 });
 
-const irishGrover = Irish_Grover({
-  variable: "--font-irish-grover",
-  weight: "400",
+const lexend = Lexend({
+  variable: "--font-lexend",
   subsets: ["latin"],
+});
+
+const amiri = Amiri({
+  variable: "--font-amiri",
+  subsets: ["arabic"],
+  weight: "400",
+});
+
+// Made for the full Uthmani text with all its marks. Use it for verses.
+const amiriQuran = Amiri_Quran({
+  variable: "--font-amiri-quran",
+  subsets: ["arabic"],
+  weight: "400",
+  preload: false,
 });
 
 const description =
@@ -29,15 +43,18 @@ export const metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport = { themeColor: "#618264" };
+export const viewport = { themeColor: "#0b3a1b" };
 
 export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${montserrat.variable} ${irishGrover.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${lexend.variable} ${amiri.variable} ${amiriQuran.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col font-sans">{children}</body>
+      <body className="flex min-h-full flex-col font-sans">
+        <ScoreSync />
+        {children}
+      </body>
     </html>
   );
 }
