@@ -23,6 +23,7 @@ const adminLink = { name: "Admin", icon: "chart", href: "/admin" };
 const links = [
   { name: "Ramadan quiz", icon: "calendar", href: "/quiz/ramadan" },
   { name: "Play with friends", icon: "people", href: "/rooms" },
+  { name: "Badges", icon: "trophy", href: "/badges" },
   { name: "Memorization", icon: "bookmark", href: "/memorization" },
   { name: "Tasbih", icon: "beads", href: "/tasbih" },
   { name: "Daily deeds", icon: "heart", href: "/deeds" },

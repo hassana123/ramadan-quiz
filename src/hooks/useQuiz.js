@@ -23,7 +23,7 @@ export function useQuiz(round, { hasIntro = false } = {}) {
   const { streak } = useQuizResults();
 
   const [hasStarted, setHasStarted] = useState(!hasIntro);
-  const [quiz, setQuiz] = useState(null); // { questions, save, rank }
+  const [quiz, setQuiz] = useState(null); // { questions, save, rank, addExtra }
   const [loadFailed, setLoadFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [answers, setAnswers] = useState([]); // one for each answered question
@@ -32,7 +32,7 @@ export function useQuiz(round, { hasIntro = false } = {}) {
   const [choice, setChoice] = useState(null);
   const [isChecking, setIsChecking] = useState(false);
   const [checkFailed, setCheckFailed] = useState(false);
-  const [finished, setFinished] = useState(null); // { isPractice, correct, isUnsaved, note }
+  const [finished, setFinished] = useState(null); // { isPractice, isExtra, correct, isUnsaved, note }
   const [saveError, setSaveError] = useState(null);
   const ranking = useRef(null); // the latest answers on their way to the leaderboard
 
@@ -41,7 +41,12 @@ export function useQuiz(round, { hasIntro = false } = {}) {
     round
       .load({ signal })
       .then(({ questions }) =>
-        setQuiz({ questions: mixOptions(questions.map(addPlaces)), save: round.save, rank: round.rank }),
+        setQuiz({
+          questions: mixOptions(questions.map(addPlaces)),
+          save: round.save,
+          rank: round.rank,
+          addExtra: round.addExtra,
+        }),
       )
       .catch(() => {
         if (!signal.aborted) setLoadFailed(true);
@@ -79,14 +84,16 @@ export function useQuiz(round, { hasIntro = false } = {}) {
 
   const correct = answers.filter((item) => item.isCorrect).length;
 
+  const getSent = (list) =>
+    list.map(({ choice: chosen }, index) => ({
+      questionId: quiz.questions[index].id,
+      choice: chosen,
+    }));
+
   // Sends every answer so far, as soon as each one is given, so leaving the quiz keeps them.
   // Gives { answered, correct }, or null when it didn't work.
   function sendAnswers(list) {
-    const sent = list.map((item, index) => ({
-      questionId: quiz.questions[index].id,
-      choice: item.choice,
-    }));
-    return quiz.rank(sent).catch((error) => {
+    return quiz.rank(getSent(list)).catch((error) => {
       setSaveError(error.message);
       return null;
     });
@@ -116,15 +123,20 @@ export function useQuiz(round, { hasIntro = false } = {}) {
 
   // The leaderboard's score is the one that counts, for example after leaving and starting again.
   async function finish() {
-    const { isDone: isPractice, note } = round;
-    const isRanked = Boolean(quiz.rank) && !isPractice;
+    const { isDone, note } = round;
+    const isRanked = Boolean(quiz.rank) && !isDone;
     recordActivity(`${round.kind}_finish`);
+    if (isDone && quiz.addExtra) {
+      quiz.addExtra(getSent(answers), correct);
+      setFinished({ isPractice: false, isExtra: true, correct, isUnsaved: false, note });
+      return;
+    }
     setIsChecking(true);
     const ranked = isRanked ? ((await ranking.current) ?? (await sendAnswers(answers))) : null;
     setIsChecking(false);
 
     const right = ranked?.correct ?? correct;
-    setFinished({ isPractice, correct: right, isUnsaved: isRanked && !ranked, note });
+    setFinished({ isPractice: isDone, correct: right, isUnsaved: isRanked && !ranked, note });
     saveResult(right, Boolean(ranked));
   }
 
@@ -203,7 +215,8 @@ export function useQuiz(round, { hasIntro = false } = {}) {
     points: finalCorrect * POINTS_PER_ANSWER,
     correct: finalCorrect,
     streak,
-    isPractice: finished?.isPractice ?? false,
+    isPractice: finished?.isPractice ?? false, // it gave no points
+    isExtra: finished?.isExtra ?? false, // it gave points, but not on the leaderboard
     note: finished?.note,
     isUnsaved: finished?.isUnsaved ?? false, // the leaderboard didn't get this score
     saveError, // why, in the words of the database

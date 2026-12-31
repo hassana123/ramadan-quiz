@@ -38,14 +38,17 @@ async function leave(shouldForget) {
 
 // An account's results have its id at the end of their name, so only that account sees them.
 const isAccountResult = (key) =>
-  [STORAGE_KEYS.quizResults, STORAGE_KEYS.ramadanResults, STORAGE_KEYS.unsentAnswers].some((name) =>
-    key.startsWith(`${name}:`),
-  );
+  [
+    STORAGE_KEYS.quizResults,
+    STORAGE_KEYS.ramadanResults,
+    STORAGE_KEYS.extraGames,
+    STORAGE_KEYS.unsentAnswers,
+  ].some((name) => key.startsWith(`${name}:`));
 
 // Everything a person has done stays on this device, ready for their next sign-in.
 // Some of it is only saved here, such as Ramadan days played in test mode.
 export function signOut() {
-  return leave((key) => [STORAGE_KEYS.onboarded, STORAGE_KEYS.guestName].includes(key));
+  return leave((key) => key === STORAGE_KEYS.guestName);
 }
 
 // Makes this device like new, quiz results included. For testing.

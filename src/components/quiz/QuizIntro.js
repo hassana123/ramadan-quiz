@@ -17,7 +17,7 @@ export function QuizIntro({ round, children }) {
       <QuizHero
         title={round.title}
         subtitle={round.subtitle}
-        note={round.isDone && `This is practice. ${round.scoreRule}`}
+        note={round.isDone && round.doneNote}
         facts={getQuizFacts(round.questions)}
         home={round.home}
       />

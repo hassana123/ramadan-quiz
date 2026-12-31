@@ -56,6 +56,12 @@ The database marks everyone's answers, and the leaderboard adds them up. Guests 
 
 A guest can start again as someone new by clearing their browser, so don't give prizes to guests.
 
+## Points and badges
+
+The first everyday quiz each day goes on the leaderboard. Later ones add to the player's own points, in `extra_games`. A guest's extra games stay on their device and move to their account when they sign in. Replaying a Ramadan day is practice, because its questions are the same.
+
+Badges come from all quiz points, never from deeds. Change them in `src/lib/badges.js`.
+
 ## Quiz rooms
 
 Signed-in players with a name can make a room at `/rooms` and share its code. Everyone gets the same question, and the first right answer gets 10 points. The database runs the game and decides who was first, in `20261231040000_quiz_rooms.sql`. Room points never reach the leaderboard.

@@ -16,23 +16,19 @@ const HOME = "/home";
 const USERNAME = "/username";
 
 // Decides which part of the onboarding to show.
-// People who have been here before go straight home after the splash.
+// Signed-in people, and guests with a name, go straight home after the splash.
 // /?signin=1 opens the welcome screen directly, for guests who want an account.
 export function useOnboarding() {
   const router = useRouter();
   const { user, isLoading } = useAuth();
-  const [isDone, setIsDone] = useLocalStorage(STORAGE_KEYS.onboarded, false);
+  const [guestName] = useLocalStorage(STORAGE_KEYS.guestName, "");
   const signin = useQueryParam("signin");
   const [isLeaving, setIsLeaving] = useState(false); // on the way to the username screen
   const step = useSteps(SPLASH_DURATIONS);
 
   const splashIsOver = step === SPLASH_DURATIONS.length;
-  const goesHome = !isLeaving && (Boolean(user) || (isDone && !signin));
+  const goesHome = !isLeaving && (Boolean(user) || (guestName && !signin));
   const showsWelcome = !goesHome && (signin ? true : splashIsOver && !isLoading);
-
-  useEffect(() => {
-    if (user) setIsDone(true);
-  }, [user, setIsDone]);
 
   useEffect(() => {
     if (goesHome && (splashIsOver || signin)) router.replace(HOME);
@@ -41,7 +37,6 @@ export function useOnboarding() {
   function continueAsGuest() {
     recordActivity("choose_guest");
     setIsLeaving(true);
-    setIsDone(true);
     router.push(USERNAME);
   }
 

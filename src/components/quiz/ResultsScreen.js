@@ -10,6 +10,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useDisplayName } from "@/hooks/useDisplayName";
 import { useShare } from "@/hooks/useShare";
 import { getAppUrl } from "@/lib/share";
+import { BadgeNews } from "./BadgeNews";
 import { StatTile } from "./StatTile";
 
 // The two faint green shapes at the edges.
@@ -22,9 +23,9 @@ function ResultsArt() {
   );
 }
 
-function getNote({ note, isPractice, isUnsaved, isGuest, scoreRule }) {
+function getNote({ note, isPractice, isExtra, isUnsaved, isGuest, doneNote }) {
   if (note) return note;
-  if (isPractice) return `This was practice. ${scoreRule}`;
+  if (isPractice || isExtra) return doneNote;
   return isGuest && !isUnsaved
     ? "You're on the leaderboard as a guest. Sign in to keep your points."
     : "Invite friends to play too.";
@@ -37,6 +38,7 @@ export function ResultsScreen({
   total,
   streak,
   isPractice,
+  isExtra,
   note,
   isUnsaved,
   saveError,
@@ -80,7 +82,7 @@ export function ResultsScreen({
         {isPractice ? "You would have gained" : "You gained"}{" "}
         <strong className="text-lg text-points">{points} points</strong> from this quiz.
         <br />
-        {getNote({ note, isPractice, isUnsaved, isGuest, scoreRule: round.scoreRule })}
+        {getNote({ note, isPractice, isExtra, isUnsaved, isGuest, doneNote: round.doneNote })}
       </p>
       {isUnsaved && (
         <div role="alert" className="mt-4 rounded-2xl border border-star/70 px-4 py-3 text-sm">
@@ -102,6 +104,8 @@ export function ResultsScreen({
           />
         ))}
       </div>
+
+      {!isPractice && <BadgeNews gained={points} />}
 
       <div className="mt-auto flex flex-col items-center gap-5 pt-10">
         <Button fullWidth href="/leaderboard">

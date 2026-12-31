@@ -8,7 +8,7 @@ import { useRamadanQuiz } from "@/hooks/useRamadanQuiz";
 import { DAILY_QUESTIONS, getMinutes, RAMADAN_QUESTIONS } from "@/lib/quizRules";
 
 function getText({ isOn, today, isDoneToday }) {
-  if (isDoneToday) return today ? `Day ${today} is done.` : "Done for today. Play again to practise.";
+  if (isDoneToday) return today ? `Day ${today} is done.` : "Done for today. Play again for more points.";
   const questions = isOn ? RAMADAN_QUESTIONS : DAILY_QUESTIONS;
   return `${questions} questions · About ${getMinutes(questions)} minutes`;
 }

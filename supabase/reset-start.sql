@@ -29,7 +29,8 @@ $$;
 -- Deletes Hallaly's own tables and functions, and nothing else.
 drop view if exists public.all_scores, public.all_players;
 drop table if exists
-  public.app_activity, public.guest_scores, public.guest_players, public.quiz_room_players, public.quiz_rooms, public.quiz_scores, public.ramadan_seasons,
+  public.extra_games, public.app_activity, public.guest_scores, public.guest_players,
+  public.quiz_room_players, public.quiz_rooms, public.quiz_scores, public.ramadan_seasons,
   public.quiz_answer_key, public.ramadan_quiz_days, public.admins, public.demo_players,
   public.profiles
 cascade;
@@ -46,7 +47,7 @@ begin
       'create_room', 'join_room', 'room_state', 'start_room', 'answer_room', 'restart_room',
       'leave_room', 'record_activity', 'admin_activity',
       'check_quiz', 'mark_answers', 'clean_guest_name', 'save_guest_answers', 'rename_guest',
-      'claim_guest'
+      'claim_guest', 'save_extra_game', 'my_extra_games'
     )
   loop
     execute 'drop function ' || item.name || ' cascade';

@@ -6,8 +6,9 @@ import { useUsernameForm } from "@/hooks/useUsernameForm";
 import { USERNAME_MAX } from "@/lib/username";
 
 export function UsernameForm() {
-  const { value, error, suggestions, isGuest, isLoading, isSaving, setValue, submit, skip } =
-    useUsernameForm();
+  const form = useUsernameForm();
+  const { value, error, suggestions, isGuest, isLoading, isSaving, canSkip } = form;
+  const { setValue, submit, skip } = form;
 
   function handleSubmit(event) {
     event.preventDefault();
@@ -59,9 +60,11 @@ export function UsernameForm() {
         <Button type="submit" variant="dark" fullWidth isLoading={isSaving} disabled={isLoading}>
           Proceed
         </Button>
-        <Button variant="link" onClick={skip} disabled={isSaving}>
-          Skip
-        </Button>
+        {canSkip && (
+          <Button variant="link" onClick={skip} disabled={isSaving}>
+            Skip
+          </Button>
+        )}
       </div>
     </form>
   );
