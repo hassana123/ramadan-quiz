@@ -1,16 +1,14 @@
-self.addEventListener("install", (event) => {
-    event.waitUntil(
-      caches.open("ramadan-quiz").then((cache) => {
-        return cache.addAll(["/", "/index.html", "/src/main.jsx"]);
-      })
-    );
-  });
-  
-  self.addEventListener("fetch", (event) => {
-    event.respondWith(
-      caches.match(event.request).then((response) => {
-        return response || fetch(event.request);
-      })
-    );
-  });
-  
+// The old Hallaly site saved its home page in visitors' browsers and kept showing it.
+// This replacement deletes that saved copy, removes itself and reloads the page.
+self.addEventListener("install", () => self.skipWaiting());
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    (async () => {
+      await caches.delete("ramadan-quiz");
+      await self.registration.unregister();
+      const pages = await self.clients.matchAll({ type: "window" });
+      await Promise.all(pages.map((page) => page.navigate(page.url).catch(() => {})));
+    })()
+  );
+});

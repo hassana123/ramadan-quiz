@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+/* Hallaly brand colours. Change them here and every page follows. */
+@theme {
+  --color-brand: #618264;
+  --color-brand-dark: #3d5440;
+  --color-gold: #b89130;
+  --color-mint: #eafee9;
+  --color-ink: #1a202c;
+}
+
+@theme inline {
+  --font-sans: var(--font-montserrat), sans-serif;
+  --font-display: var(--font-irish-grover), system-ui;
+}
+
+body {
+  background: var(--color-mint);
+  color: var(--color-ink);
+}

@@ -1,8 +1,22 @@
-# React + Vite
+# Hallaly
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An Islamic quiz app for Ramadan, built with Next.js and Tailwind CSS.
 
-Currently, two official plugins are available:
+## Run it
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+```bash
+npm install
+npm run dev
+```
+
+Then open http://localhost:3000.
+
+## Where things are
+
+| Path | What it holds |
+|---|---|
+| `src/app` | Pages, the layout and the brand colours (`globals.css`) |
+| `src/lib/questions.js` | Reads the quiz questions, on the server only |
+| `Hallaly-questions.json` | The 1,001 questions the app uses |
+| `Hallaly-quiz-questions.xlsx` | The master question list. Make changes here first. |
+| `Hallaly-import-plan.md` | Plan for daily questions and the database |
