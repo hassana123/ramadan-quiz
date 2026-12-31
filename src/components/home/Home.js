@@ -1,8 +1,7 @@
 "use client";
 
-import Image from "next/image";
-import mosquePhoto from "@/assets/home-mosque.jpg";
 import { SheetScreen } from "@/components/layout/SheetScreen";
+import { Slideshow } from "@/components/ui/Slideshow";
 import { useDisplayName } from "@/hooks/useDisplayName";
 import { usePoints } from "@/hooks/usePoints";
 import { useOpenInvite } from "@/hooks/useRoomInvite";
@@ -13,6 +12,7 @@ import { getWeek } from "@/lib/ramadan";
 import { FeatureGrid } from "./FeatureGrid";
 import { HadithCard } from "./HadithCard";
 import { HomeHeader } from "./HomeHeader";
+import { HOME_PHOTOS } from "./homePhotos";
 import { QuizCard } from "./QuizCard";
 import { TopPlayers } from "./TopPlayers";
 
@@ -29,7 +29,7 @@ export function Home() {
       className="gap-9 pt-8 pb-12"
       art={
         <div className="absolute inset-x-0 top-0 h-96">
-          <Image src={mosquePhoto} alt="" fill sizes="100vw" loading="eager" className="object-cover" />
+          <Slideshow photos={HOME_PHOTOS} />
         </div>
       }
       header={
