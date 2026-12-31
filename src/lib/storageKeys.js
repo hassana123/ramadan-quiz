@@ -1,0 +1,20 @@
+// The names of everything saved on a person's device.
+export const STORAGE_KEYS = {
+  onboarded: "hallaly:onboarded",
+  quizResults: "hallaly:quiz-results",
+  ramadanResults: "hallaly:ramadan-results",
+  unsentAnswers: "hallaly:unsent-answers",
+  roomInvite: "hallaly:room-invite",
+  guestName: "hallaly:guest-name",
+  deeds: "hallaly:deeds",
+  deedChoices: "hallaly:deed-choices",
+  dhikrChoice: "hallaly:dhikr-choice",
+  dhikrToday: "hallaly:dhikr-today",
+  hearsVoice: "hallaly:hears-voice",
+  vibrate: "hallaly:vibrate",
+  quran: "hallaly:quran",
+  memorization: "hallaly:memorization",
+  repeat: "hallaly:repeat",
+  reader: "hallaly:reader",
+  savedHadith: "hallaly:saved-hadith",
+};

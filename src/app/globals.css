@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+/*
+  Every Hallaly colour, taken from the app screens.
+  Change a value here and the whole app follows.
+  Use the name after "--color-" in classes: bg-night, text-gold, border-line.
+*/
+@theme {
+  /* Green backgrounds */
+  --color-night-light: #2d6d4f; /* top of the green background */
+  --color-night-mid: #154829; /* middle */
+  --color-night: #0b3a1b; /* bottom, dark buttons, today's date */
+  --color-glow: #48805b; /* light behind the coin on the results screen */
+  --color-hadith-top: #02270e; /* hadith card */
+  --color-hadith-bottom: #045d21;
+
+  /* Brown and gold */
+  --color-coffee: #372800; /* today's quiz card */
+  --color-coffee-light: #473a00; /* points badge */
+  --color-gold: #ffb547; /* Start quiz */
+  --color-star: #ffc800; /* stars, today's dot, focus ring */
+  --color-coin-dark: #d9731a;
+  --color-coin: #e39a2d;
+  --color-coin-light: #ffc65c;
+
+  /* Buttons and links */
+  --color-leaf: #5daf41; /* Submit, Share, finished days */
+  --color-mist: #d5eae6; /* edge under raised buttons, answer box */
+  --color-leaf-dark: #37801f; /* green buttons with white text */
+  --color-leaf-light: #8fdc74; /* green ticks and bars on dark green */
+  --color-selected: #eaf6e5; /* chosen option or row */
+  --color-mint: #d6ffd8; /* small text on dark green */
+  --color-link: #6a5ae0; /* See all */
+
+  /* Quiz results */
+  --color-correct: #22850a; /* right option */
+  --color-correct-dark: #1d7300; /* "The correct answer is" */
+  --color-wrong: #d00000; /* wrong option */
+  --color-error: #b80000; /* error messages, "Leave quiz" */
+  --color-points: #25e528; /* points won */
+
+  /* Circles behind initials */
+  --color-tint-gold: #ffe8a3;
+  --color-tint-pink: #ffd5de;
+  --color-tint-blue: #c4d0fb;
+
+  /* The sky behind the daily hadith and deeds, and on shared pictures.
+     top and middle sit behind white text, so keep them dark. low is the light at the horizon. */
+  --color-night-top: #02160b;
+  --color-night-middle: #0b3a1b;
+  --color-night-low: #2d6d4f;
+  --color-dawn-top: #0a3327;
+  --color-dawn-middle: #2a5f4b;
+  --color-dawn-low: #e0a868;
+  --color-day-top: #14513d;
+  --color-day-middle: #27705a;
+  --color-day-low: #9fd3bd;
+  --color-dusk-top: #11291f;
+  --color-dusk-middle: #4a4426;
+  --color-dusk-low: #d9863a;
+  --color-hill: #0b4d32; /* the mosque and the ground */
+  --color-hill-dark: #07331f;
+
+  /* Pages and text */
+  --color-page: #fcfefe; /* white page background */
+  --color-desk: #f1f7f4; /* behind the boxes on the admin pages */
+  --color-ink: #121a2c; /* main text */
+  --color-ink-soft: #2e2e2e; /* text on white buttons */
+  --color-ink-gold: #1b1740; /* text on gold buttons */
+  --color-muted: #6b6a7c; /* small grey text */
+  --color-line: #9ea1a8; /* borders, placeholder text */
+}
+
+@theme inline {
+  --font-sans: var(--font-dm-sans), sans-serif;
+  --font-heading: var(--font-lexend), sans-serif;
+  --font-arabic: var(--font-amiri), serif;
+  --font-quran: var(--font-amiri-quran), var(--font-amiri), serif;
+}
+
+@theme {
+  /* Something new appears with a small bounce. */
+  --animate-pop: pop 0.35s ease-out;
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.85); }
+    70% { transform: scale(1.04); }
+  }
+  /* Words and cards that arrive slowly. */
+  --animate-appear: appear 0.9s ease-out both;
+  @keyframes appear {
+    from { opacity: 0; transform: translateY(0.4rem); filter: blur(4px); }
+  }
+  --animate-twinkle: twinkle 5s ease-in-out infinite;
+  @keyframes twinkle {
+    50% { opacity: 0.25; }
+  }
+  /* One slow breath: in for 4 seconds, out for 6. */
+  --animate-breathe: breathe 10s ease-in-out infinite;
+  @keyframes breathe {
+    from, to { transform: scale(0.75); opacity: 0.5; }
+    40% { transform: scale(1.15); opacity: 1; }
+  }
+  /* A lantern moving in a light wind. */
+  --animate-sway: sway 6s ease-in-out infinite;
+  @keyframes sway {
+    from, to { transform: rotate(-2.5deg); }
+    50% { transform: rotate(2.5deg); }
+  }
+}
+
+@utility bg-night-sky {
+  background: radial-gradient(
+      circle at 50% 12%,
+      var(--color-night-light),
+      var(--color-night-mid) 45%,
+      var(--color-night) 85%
+    )
+    var(--color-night);
+}
+
+/* The hadith card: a green fade with a faint fish-scale pattern. */
+@utility bg-hadith {
+  --ring: transparent 62%, rgb(255 255 255 / 0.05) 63% 67%, transparent 68%;
+  background:
+    radial-gradient(circle at 50% 100%, var(--ring)) 0 0 / 36px 18px,
+    radial-gradient(circle at 50% 100%, var(--ring)) 18px 9px / 36px 18px,
+    linear-gradient(var(--color-hadith-top), var(--color-hadith-bottom));
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+}

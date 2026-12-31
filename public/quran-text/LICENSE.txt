@@ -1,0 +1,58 @@
+These files hold the Qur'an text used by Hallaly, one file for each surah.
+The opening basmala is stored in its own field. Nothing else about the wording was changed.
+
+ARABIC TEXT
+# PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK
+#====================================================================
+#
+#  Tanzil Quran Text (Uthmani, Version 1.1)
+#  Copyright (C) 2007-2026 Tanzil Project
+#  License: Creative Commons Attribution 3.0
+#
+#  This copy of the Quran text is carefully produced, highly 
+#  verified and continuously monitored by a group of specialists 
+#  at Tanzil Project.
+#
+#  TERMS OF USE:
+#
+#  - Permission is granted to copy and distribute verbatim copies 
+#    of this text, but CHANGING IT IS NOT ALLOWED.
+#
+#  - This Quran text can be used in any website or application, 
+#    provided that its source (Tanzil Project) is clearly indicated, 
+#    and a link is made to tanzil.net to enable users to keep
+#    track of changes.
+#
+#  - This copyright notice shall be included in all verbatim copies 
+#    of the text, and shall be reproduced appropriately in all files 
+#    derived from or containing substantial portion of this text.
+#
+#  Please check updates at: http://tanzil.net/updates/
+#
+#====================================================================
+
+TRANSLITERATION
+# --------------------------------------------------------------------
+#
+#  Quran Translation
+#  Name: Transliteration
+#  Translator: English Transliteration
+#  Language: English
+#  ID: en.transliteration
+#  Last Update: September 6, 2010
+#  Source: Tanzil.net
+#
+# --------------------------------------------------------------------
+
+MEANING IN ENGLISH
+Translation Info:
+#---------------------------
+# Translation of the meanings of the Noble Qur'an
+# Language: English
+# Translation ID: english_rwwad
+# Source: https://quranenc.com
+# URL: https://quranenc.com/en/browse/english_rwwad
+# Last update: 2026-12-09 15:13:22 (v1.0.22-csv.1)
+# Check for updates: https://quranenc.com/check/english_rwwad/v1.0.22-csv.1
+# PLEASE DON'T REMOVE THIS IMPORTANT INFORMATION!
+#---------------------------

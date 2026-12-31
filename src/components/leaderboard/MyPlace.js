@@ -1,0 +1,29 @@
+import { PointsBadge } from "@/components/quiz/PointsBadge";
+import { Avatar } from "@/components/ui/Avatar";
+
+const SHOWN = 100; // the leaderboard lists the first 100 players
+
+function getHint({ place, points }, players) {
+  if (place === 1) return "You're in first place!";
+  if (place > SHOWN) return "Keep going to reach the first 100";
+  const next = players.findLast((player) => player.points > points);
+  return `Next place: ${next.points.toLocaleString("en")}`;
+}
+
+// me: this player's row, or undefined. hint: shown when they have no place yet.
+export function MyPlace({ name, me, players, points, hint }) {
+  return (
+    <section
+      aria-label="Your place"
+      className="flex items-center gap-3 rounded-[20px] bg-night px-4 py-4.5 text-white shadow-[0_7px_0_var(--color-mist)]"
+    >
+      <strong className="min-w-6 text-center text-star">{me ? me.place : "–"}</strong>
+      <Avatar name={name || "You"} className="size-13 text-lg max-[22.5rem]:hidden" />
+      <div className="min-w-0 flex-1 text-left">
+        <p className="truncate font-medium">{name ? `${name} (you)` : "You"}</p>
+        <p className="text-sm text-mint">{me ? getHint(me, players) : hint}</p>
+      </div>
+      <PointsBadge points={me ? me.points : points} />
+    </section>
+  );
+}

@@ -1,0 +1,48 @@
+import Image from "next/image";
+import prayerMat from "@/assets/onboarding/prayer-mat.png";
+import ramadanKareem from "@/assets/onboarding/ramadan-kareem.svg";
+import { GoogleButton } from "@/components/auth/GoogleButton";
+import { Button } from "@/components/ui/Button";
+import { cn } from "@/lib/cn";
+
+// The welcome message and the two ways in. It waits, hidden, until isVisible.
+export function WelcomePanel({ isVisible, signInFailed, onContinueAsGuest }) {
+  return (
+    <div
+      inert={!isVisible}
+      className={cn(
+        "flex flex-1 flex-col items-center justify-between text-center font-heading transition duration-700 motion-reduce:transition-none",
+        isVisible ? "delay-300" : "translate-y-6 opacity-0",
+      )}
+    >
+      <Image src={ramadanKareem} alt="Ramadan Kareem" loading="eager" className="h-14 w-auto shrink-0" />
+
+      {/* Shrinks on short phones so the buttons stay in view. */}
+      <div className="relative my-4 min-h-32 max-h-80 w-full flex-1">
+        <Image src={prayerMat} alt="" fill loading="eager" sizes="316px" className="object-contain" />
+      </div>
+
+      <h2 className="text-[clamp(1.6rem,8.2vw,2.2rem)] leading-tight tracking-tight font-semibold">
+        Welcome to
+        <br />
+        Hallaly Ramadan App!
+      </h2>
+      <p className="mt-4 text-[0.95rem] leading-6 font-light">
+        Daily quizzes, your Qur&apos;an goal, hadith and good deeds. All free to explore, with or
+        without an account.
+      </p>
+
+      <div className="mt-8 w-full font-sans">
+        {signInFailed && (
+          <p role="alert" className="mb-4 rounded-xl bg-mist p-3 text-sm text-ink">
+            Sign-in didn&apos;t finish. Try again, or continue without an account.
+          </p>
+        )}
+        <GoogleButton />
+        <Button variant="link" className="mt-6" onClick={onContinueAsGuest}>
+          Continue without an account
+        </Button>
+      </div>
+    </div>
+  );
+}
