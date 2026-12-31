@@ -90,6 +90,11 @@
   @keyframes appear {
     from { opacity: 0; transform: translateY(0.4rem); filter: blur(4px); }
   }
+  /* One photo melting into the next. */
+  --animate-dissolve: dissolve 2.5s ease-in-out;
+  @keyframes dissolve {
+    from { opacity: 0; }
+  }
   --animate-twinkle: twinkle 5s ease-in-out infinite;
   @keyframes twinkle {
     50% { opacity: 0.25; }

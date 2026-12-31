@@ -81,3 +81,14 @@ The rule: components only show things. They get behaviour from `hooks`, which us
 Components never call Supabase themselves.
 
 While `npm run dev` is running, http://localhost:3000/components shows every shared component.
+
+## Home page photos
+
+The photos in `src/assets/home` are free to use without credit (CC0), except `mosque.jpg`, which came with the design.
+
+- `crescent-night.jpg`: Sheikh Zayed Mosque, [Rawpixel](https://www.rawpixel.com/image/5923671/photo-image-moon-public-domain-free)
+- `madinah.jpg`: the Green Dome, by TheHadiRahim, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Medium_shot_of_the_Green_Dome_at_The_Prophet%27s_Mosque_(Al_Masjid-e-Nabawi).jpg)
+- `makkah.jpg`: Masjid al-Haram, by مريم محمد الغلبان, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Masjid_al-Haram_2022.jpg)
+- `blue-mosque-inside.jpg`: Istanbul, by Mustang Joe, [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=157417850)
+- `golden-dome.jpg`: Sultan Omar Ali Saifuddien Mosque, Brunei, by Bernard Spragg, [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=57836485)
+- `istanbul-sunset.jpg`: Şemsi Ahmed Paşa Mosque, by Adem, [Wikimedia Commons](https://commons.wikimedia.org/w/index.php?curid=146121878)
