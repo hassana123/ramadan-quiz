@@ -18,12 +18,12 @@ import { Podium } from "./Podium";
 
 // What someone without a place can do to get one.
 function getStep({ isGuest, username, points }) {
-  if (isGuest) return { hint: "Sign in to join", link: "Sign in", href: "/?signin=1" };
-  if (username === "") {
+  if (!isGuest && username === "") {
     return { hint: "Choose a name to join", link: "Choose a name", href: "/username" };
   }
-  // Points from before they signed in, or that never got through, aren't on the leaderboard.
+  // Points that never got through aren't on the leaderboard.
   return {
+    ...(isGuest && { link: "Sign in to keep your points", href: "/?signin=1" }),
     hint: points > 0 ? `${points} points are only on this device. Play to join` : "Play to join",
   };
 }
@@ -83,6 +83,7 @@ export function Leaderboard() {
                 name={player.username}
                 points={player.points}
                 isMe={player.isMe}
+                isGuest={player.isGuest}
               />
             ))}
           </ol>
@@ -95,7 +96,6 @@ export function Leaderboard() {
           name={name}
           me={me}
           players={players}
-          points={isGuest ? points : 0}
           hint={step.hint}
         />
         {step.href && (

@@ -17,7 +17,7 @@ const cell = "py-3 pr-4";
 const wide = "max-md:hidden"; // columns that phones show under the name
 
 function PlayerRow({ player, isSaving, onChange }) {
-  const { username, joinedAt, quizzes, points, lastPlayed, isHidden } = player;
+  const { username, joinedAt, quizzes, points, lastPlayed, isHidden, isGuest } = player;
   const played = lastPlayed ? formatShortDate(lastPlayed) : "Never";
 
   return (
@@ -27,7 +27,12 @@ function PlayerRow({ player, isSaving, onChange }) {
           <Avatar name={username || "?"} className="size-10 text-sm max-[22.5rem]:hidden" />
           <span className="min-w-0">
             <span className="block font-semibold wrap-anywhere">{username || "No name yet"}</span>
-            {isHidden && <Badge tone="waiting">Hidden</Badge>}
+            {(isGuest || isHidden) && (
+              <span className="mt-1 flex gap-1.5">
+                {isGuest && <Badge>Guest</Badge>}
+                {isHidden && <Badge tone="waiting">Hidden</Badge>}
+              </span>
+            )}
             <span className="mt-0.5 block text-[0.8125rem] leading-5 text-muted md:hidden">
               {lastPlayed ? `Played ${played}` : "Never played"}
             </span>
@@ -64,7 +69,7 @@ export function Players() {
     <>
       <PageHeader
         title="Players"
-        text="Everyone with an account. Hide someone if their name is rude: they can still play, but the leaderboard won't show them."
+        text="Everyone with an account, and guests who have played. Hide someone if their name is rude: they can still play, but the leaderboard won't show them."
       />
       <Panel>
         <div className="grid gap-4 sm:grid-cols-2 xl:max-w-2xl">
@@ -87,7 +92,7 @@ export function Players() {
         {!isShown && <LoadState status={status} onRetry={list.reload} />}
         {isShown && total === 0 && (
           <p className="py-10 text-center text-sm">
-            {list.search ? "No player has that name." : "No accounts yet."}
+            {list.search ? "No player has that name." : "No players yet."}
           </p>
         )}
         {isShown && total > 0 && (

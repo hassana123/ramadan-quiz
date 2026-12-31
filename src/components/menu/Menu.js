@@ -88,7 +88,7 @@ export function Menu() {
       {isGuest && (
         <div className="mt-5 flex items-center gap-4 rounded-[20px] border border-white/18 bg-white/12 p-4">
           <p className="flex-1 text-sm leading-5.5">
-            Sign in to choose a name for the leaderboard.
+            Sign in to keep your points if you change phones.
           </p>
           <Link
             href="/?signin=1"

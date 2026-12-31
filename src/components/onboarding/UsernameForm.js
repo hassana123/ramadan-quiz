@@ -21,7 +21,7 @@ export function UsernameForm() {
       </h1>
       <p className="mt-4 min-h-12 text-center font-heading text-sm">
         {isGuest
-          ? "This name stays on your device. Sign in any time to join the leaderboard."
+          ? "This name appears on the leaderboard with a Guest badge. Sign in any time to keep your points."
           : "This name appears on the leaderboard."}
       </p>
 

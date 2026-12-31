@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { STORAGE_KEYS } from "@/lib/storageKeys";
 import { cleanUsername, getUsernameError } from "@/lib/username";
+import { renameGuest } from "@/services/guest";
 import { saveUsername, suggestUsernames } from "@/services/profile";
 import { useAuth } from "./useAuth";
 import { useDisplayName } from "./useDisplayName";
@@ -49,6 +50,7 @@ export function useUsernameForm() {
       }
     } else {
       setGuestName(cleanUsername(value));
+      renameGuest(cleanUsername(value)).catch(() => {}); // the next score sends it again
     }
     router.push(HOME);
   }

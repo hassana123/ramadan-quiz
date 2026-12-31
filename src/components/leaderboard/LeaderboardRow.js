@@ -1,8 +1,9 @@
 import { Avatar } from "@/components/ui/Avatar";
 import { cn } from "@/lib/cn";
+import { GuestBadge } from "./GuestBadge";
 
 // Put these inside an <ol>.
-export function LeaderboardRow({ rank, name, points, isMe = false }) {
+export function LeaderboardRow({ rank, name, points, isMe = false, isGuest = false }) {
   return (
     <li
       className={cn(
@@ -20,9 +21,12 @@ export function LeaderboardRow({ rank, name, points, isMe = false }) {
       </span>
       <Avatar name={name} />
       <div className="min-w-0">
-        <p className="truncate font-medium">
-          {name}
-          {isMe && " (you)"}
+        <p className="flex items-center gap-2">
+          <span className="truncate font-medium">
+            {name}
+            {isMe && " (you)"}
+          </span>
+          {isGuest && <GuestBadge />}
         </p>
         <p className="text-sm text-muted">{points.toLocaleString("en")} points</p>
       </div>

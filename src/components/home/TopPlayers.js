@@ -15,8 +15,8 @@ export function TopPlayers() {
       <SectionHeader title="Leaderboard" href="/leaderboard" />
       {players.length > 0 && (
         <ol className="space-y-3">
-          {players.slice(0, 3).map(({ id, place, username, points, isMe }) => (
-            <LeaderboardRow key={id} rank={place} name={username} points={points} isMe={isMe} />
+          {players.slice(0, 3).map(({ id, place, username, points, isMe, isGuest }) => (
+            <LeaderboardRow key={id} rank={place} name={username} points={points} isMe={isMe} isGuest={isGuest} />
           ))}
         </ol>
       )}

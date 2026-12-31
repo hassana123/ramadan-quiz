@@ -1,11 +1,15 @@
 import { createClient } from "@/lib/supabase/client";
+import { getGuest } from "./guest";
 
 // Adds answers to this player's score. The database marks them, and only first answers count.
 // game: { quiz: "normal" or "ramadan", quizDate, playedOn }
 // answers: [{ questionId, choice }] with everything answered so far, so a lost one is sent again.
+// guestName: null for someone with an account, and a name or "" for a guest.
 // Returns { answered, correct }.
-export async function saveAnswers({ quiz, quizDate, playedOn }, answers) {
-  const { data, error } = await createClient().rpc("save_answers", {
+export async function saveAnswers({ quiz, quizDate, playedOn }, answers, guestName) {
+  const isGuest = guestName !== null;
+  const { data, error } = await createClient().rpc(isGuest ? "save_guest_answers" : "save_answers", {
+    ...(isGuest && { guest: getGuest(), guest_name: guestName }),
     quiz_kind: quiz,
     quiz_day: quizDate,
     today: playedOn,

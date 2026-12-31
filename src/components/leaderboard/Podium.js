@@ -1,5 +1,6 @@
 import { Avatar } from "@/components/ui/Avatar";
 import { cn } from "@/lib/cn";
+import { GuestBadge } from "./GuestBadge";
 
 // The places are read out as 1, 2, 3, but drawn as 2, 1, 3.
 const steps = [
@@ -11,7 +12,7 @@ const steps = [
 export function Podium({ players }) {
   return (
     <ol className="flex min-h-70 items-end justify-center gap-2">
-      {players.slice(0, 3).map(({ place, username, points, id }, index) => {
+      {players.slice(0, 3).map(({ place, username, points, id, isGuest }, index) => {
         const step = steps[index];
         return (
           <li key={id} className={cn("flex min-w-0 flex-1 flex-col items-center text-center", step.box)}>
@@ -22,6 +23,7 @@ export function Podium({ players }) {
             )}
             <Avatar name={username} className={cn("border-3", step.avatar)} />
             <span className="mt-2 w-full truncate text-sm font-medium">{username}</span>
+            {isGuest && <GuestBadge isOnDark />}
             <span className="text-[0.8125rem] text-mint">{points.toLocaleString("en")} points</span>
             <span className={cn("mt-2 w-full rounded-t-2xl pt-2.5 text-[2rem] leading-10 font-bold", step.block)}>
               <span className="sr-only">Place </span>

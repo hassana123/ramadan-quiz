@@ -13,11 +13,15 @@ import { formatShortDate } from "@/lib/dates";
 import { formatHijriDate } from "@/lib/hijri";
 import { getRamadanDay } from "@/lib/ramadan";
 import { Badge } from "./Badge";
+import { DayChart } from "./DayChart";
 import { LoadState } from "./LoadState";
 import { OverviewStats } from "./OverviewStats";
 import { PageHeader } from "./PageHeader";
 import { Panel } from "./Panel";
-import { PlayersChart } from "./PlayersChart";
+
+const PLAYERS = [
+  { key: "players", name: "Players", one: "player", many: "players", className: "bg-leaf-dark" },
+];
 
 const line =
   "flex min-h-14 items-center gap-3 rounded-xl py-1.5 focus-visible:outline-3 focus-visible:outline-star";
@@ -79,12 +83,14 @@ function NewPlayers() {
   if (status !== "ready") return <LoadState status={status} onRetry={reload} />;
   return (
     <ul className="divide-y divide-line/20">
-      {players.slice(0, 5).map(({ id, username, joinedAt, points }) => (
+      {players.slice(0, 5).map(({ id, username, joinedAt, points, isGuest }) => (
         <li key={id} className="flex min-h-14 items-center gap-3 py-1.5 text-sm">
           <Avatar name={username || "?"} className="size-9 text-sm" />
           <span className="min-w-0 flex-1">
             <span className="block truncate font-medium">{username || "No name yet"}</span>
-            <span className="text-muted">Joined {formatShortDate(joinedAt)}</span>
+            <span className="text-muted">
+              {isGuest ? "Guest since" : "Joined"} {formatShortDate(joinedAt)}
+            </span>
           </span>
           <span className="tabular-nums">{points.toLocaleString("en")} points</span>
         </li>
@@ -122,10 +128,11 @@ export function Overview() {
             </div>
             <Panel
               title="People who played"
-              text="Each day, for the last 14 days. Guests aren't counted."
+              text="A quiz each day, for the last 14 days. Guests are counted too."
+              link={{ href: "/admin/activity", text: "See activity" }}
               className="xl:col-span-2"
             >
-              <PlayersChart days={overview.days} />
+              <DayChart days={overview.days} lines={PLAYERS} />
             </Panel>
           </>
         ) : (

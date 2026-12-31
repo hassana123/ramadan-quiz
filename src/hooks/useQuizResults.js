@@ -27,8 +27,11 @@ const unmark = (results) =>
     Object.entries(results).map(([key, result]) => [key, { ...result, isSaved: false }]),
   );
 
+const unmarkSeasons = (seasons) =>
+  Object.fromEntries(Object.entries(seasons).map(([season, days]) => [season, unmark(days)]));
+
 // The scores on this device. Only the first score of a quiz counts. Later tries are practice.
-// isSaved: the account has it too, so it is on the leaderboard.
+// isSaved: the database has it too, so it is on the leaderboard.
 // daily:   { "2027-01-08": { correct, total, points, isSaved } }
 // ramadan: { "1448": { 12: { correct, total, points, isSaved, playedOn: "2027-02-19" } } }
 // isDaily: a test game that is in daily as well.
@@ -42,8 +45,9 @@ export function useQuizResults() {
   const [ownDaily, setDaily] = useLocalStorage(STORAGE_KEYS.quizResults + ending, NONE);
   const [ownRamadan, setRamadan] = useLocalStorage(STORAGE_KEYS.ramadanResults + ending, NONE);
 
-  const daily = { ...guestDaily, ...ownDaily };
-  const ramadan = mergeSeasons(guestRamadan, ownRamadan);
+  // What a guest saved isn't in this account until it was moved there.
+  const daily = { ...(user ? unmark(guestDaily) : guestDaily), ...ownDaily };
+  const ramadan = mergeSeasons(user ? unmarkSeasons(guestRamadan) : guestRamadan, ownRamadan);
 
   const scores = [
     ...Object.entries(daily).map(([day, { points }]) => ({ day, points })),
@@ -71,10 +75,7 @@ export function useQuizResults() {
   const matchAccount = useCallback(
     (account) => {
       setDaily((saved) => ({ ...unmark(saved), ...account.daily }));
-      setRamadan((saved) => {
-        const seasons = Object.entries(saved).map(([season, days]) => [season, unmark(days)]);
-        return mergeSeasons(Object.fromEntries(seasons), account.ramadan);
-      });
+      setRamadan((saved) => mergeSeasons(unmarkSeasons(saved), account.ramadan));
     },
     [setDaily, setRamadan],
   );

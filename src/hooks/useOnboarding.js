@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { STORAGE_KEYS } from "@/lib/storageKeys";
+import { recordActivity } from "@/services/activity";
 import { useAuth } from "./useAuth";
 import { useLocalStorage } from "./useLocalStorage";
 import { useQueryParam } from "./useQueryParam";
@@ -38,6 +39,7 @@ export function useOnboarding() {
   }, [goesHome, splashIsOver, signin, router]);
 
   function continueAsGuest() {
+    recordActivity("choose_guest");
     setIsLeaving(true);
     setIsDone(true);
     router.push(USERNAME);
