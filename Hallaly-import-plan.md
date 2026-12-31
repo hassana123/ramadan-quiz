@@ -24,11 +24,11 @@ The names match what the app already uses, so the quiz page can read the questio
 | `justification` | The explanation shown after an answer |
 | `source` | The verse, hadith or website behind the answer. New to the app. |
 | `level` | Easy, Medium or Hard. New to the app. |
-| `needsReview` | `true` for the 18 questions in the "Review list" tab |
+| `needsReview` | `true` means the question waits for a check. None are waiting now. |
 
 ## Steps
 
-1. **Finish the review.** Have a knowledgeable person go through the "Review list" tab. Update the spreadsheet, then make the JSON file again.
+1. **Finish the review.** Done on 31 December 2026: the owner checked all 18 questions in the "Review list" tab.
 2. **Keep a copy of the live questions.** Export `quizQuestions` from Firebase before replacing anything.
 3. **Choose the questions for each day.** See the next section.
 4. **Load them into a test copy first.** Check that all the days open, every question has four options, and the right answer is marked.

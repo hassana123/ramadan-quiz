@@ -728,7 +728,7 @@
   "justification": "It was in the month of Sha'ban. The Prophet ﷺ fasted nine Ramadans.",
   "source": "Islam Q&A 37649, citing an-Nawawi",
   "level": "Medium",
-  "needsReview": true
+  "needsReview": false
  },
  {
   "id": "12.10",
@@ -796,7 +796,7 @@
   "justification": "It says, 'O Allah, You are Pardoning and love to pardon, so pardon me.'",
   "source": "At-Tirmidhi 3513. Graded sound (sahih)",
   "level": "Medium",
-  "needsReview": true
+  "needsReview": false
  },
  {
   "id": "26.4",
@@ -2343,7 +2343,7 @@
   "justification": "Ifrad means Hajj alone. Aishah said people did each kind on the Farewell Hajj.",
   "source": "Bukhari 1562",
   "level": "Hard",
-  "needsReview": true
+  "needsReview": false
  },
  {
   "id": "11.11",
@@ -3040,7 +3040,7 @@
   "justification": "The Companions left it out when they wrote the Quran down.",
   "source": "Islam Q&A 173672",
   "level": "Easy",
-  "needsReview": true
+  "needsReview": false
  },
  {
   "id": "28.4",
@@ -5199,7 +5199,7 @@
   "justification": "More than 5,000 are often counted, though scholars say an exact number is hard to give.",
   "source": "Hadith Answers on IslamQA.org 155302",
   "level": "Easy",
-  "needsReview": true
+  "needsReview": false
  },
  {
   "id": "30.1",
@@ -8174,7 +8174,7 @@
   "justification": "They were Zaynab, Ruqayyah, Umm Kulthum and Fatimah.",
   "source": "Islam Q&A 23294",
   "level": "Easy",
-  "needsReview": true
+  "needsReview": false
  },
  {
   "id": "8.4",
@@ -8191,7 +8191,7 @@
   "justification": "It was in the month of Rabi al-Awwal.",
   "source": "Islam Q&A 147601",
   "level": "Medium",
-  "needsReview": true
+  "needsReview": false
  },
  {
   "id": "8.5",
@@ -8310,7 +8310,7 @@
   "justification": "He stayed with Banu Amr ibn Awf, who lived there.",
   "source": "Bukhari 428",
   "level": "Medium",
-  "needsReview": true
+  "needsReview": false
  },
  {
   "id": "9.4",
@@ -8463,7 +8463,7 @@
   "justification": "It was on the 17th of Ramadan, in the second year after the Hijrah.",
   "source": "Islamweb, The battle of Badr",
   "level": "Easy",
-  "needsReview": true
+  "needsReview": false
  },
  {
   "id": "13.12",
@@ -8480,7 +8480,7 @@
   "justification": "It stood at the foot of Safa, near the Ka'bah.",
   "source": "Rasoulallah.net, The House of Al-Arqam",
   "level": "Medium",
-  "needsReview": true
+  "needsReview": false
  },
  {
   "id": "15.12",
@@ -9925,7 +9925,7 @@
   "justification": "They are Abdullah ibn Umar, Abdullah ibn Abbas, Abdullah ibn al-Zubayr and Abdullah ibn Amr ibn al-As. Imam Ahmad said Ibn Mas'ud is not one of them. Al-Bayhaqi explained that he died long before the other four.",
   "source": "As-Suyuti, quoting Imam Ahmad and al-Bayhaqi (read on a website, not in the book itself)",
   "level": "Hard",
-  "needsReview": true
+  "needsReview": false
  },
  {
   "id": "13.5",
@@ -9976,7 +9976,7 @@
   "justification": "He was the Prophet's ﷺ uncle.",
   "source": "Al-Silsilah as-Sahihah 374. Graded sound (sahih) by al-Albani",
   "level": "Medium",
-  "needsReview": true
+  "needsReview": false
  },
  {
   "id": "13.8",
@@ -10163,7 +10163,7 @@
   "justification": "It happened in the 40th year after the Hijrah.",
   "source": "Dorar history, event 262",
   "level": "Hard",
-  "needsReview": true
+  "needsReview": false
  },
  {
   "id": "14.10",
@@ -10180,7 +10180,7 @@
   "justification": "He was caliph for a little over two years.",
   "source": "Dorar history, event 178",
   "level": "Hard",
-  "needsReview": true
+  "needsReview": false
  },
  {
   "id": "14.11",
@@ -10212,9 +10212,9 @@
   ],
   "correctOption": 1,
   "justification": "He said it at Khaybar, when he faced Marhab. Haydar means lion.",
-  "source": "Al-Hakim 4391. Graded sound (sahih) by al-Hakim",
+  "source": "Sahih Muslim 1807",
   "level": "Medium",
-  "needsReview": true
+  "needsReview": false
  },
  {
   "id": "14.14",
@@ -11268,7 +11268,7 @@
   "justification": "She was the mother of Ammar. History books say Abu Jahl killed her for her faith.",
   "source": "Yaqeen Institute, Sumayyah: The First Martyr",
   "level": "Medium",
-  "needsReview": true
+  "needsReview": false
  },
  {
   "id": "19.7",
@@ -11370,7 +11370,7 @@
   "justification": "Sa'd ibn Mu'adh was taken to her when he was hurt at the Trench.",
   "source": "Al-Adab al-Mufrad 1129. Graded sound (sahih) by al-Albani",
   "level": "Medium",
-  "needsReview": true
+  "needsReview": false
  },
  {
   "id": "19.13",
@@ -12356,7 +12356,7 @@
   "justification": "His Lord answered him with a prayer for mercy.",
   "source": "At-Tirmidhi 3368. Graded good (hasan)",
   "level": "Medium",
-  "needsReview": true
+  "needsReview": false
  },
  {
   "id": "3.4",
