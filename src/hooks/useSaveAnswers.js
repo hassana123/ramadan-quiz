@@ -9,19 +9,22 @@ import { useLocalStorage } from "./useLocalStorage";
 
 const NONE = {};
 
-// Sends a player's answers to their account. They stay on the device until the account has them.
+// Sends a player's answers to their account, or a guest's to the guest scores.
+// They stay on the device until the database has them.
 export function useSaveAnswers() {
   const { user } = useAuth();
-  const [unsent, setUnsent] = useLocalStorage(`${STORAGE_KEYS.unsentAnswers}:${user?.id}`, NONE);
+  const isGuest = !user;
+  const [name] = useLocalStorage(STORAGE_KEYS.guestName, "");
+  const [unsent, setUnsent] = useLocalStorage(`${STORAGE_KEYS.unsentAnswers}:${user?.id ?? "guest"}`, NONE);
 
   const send = useCallback(
     async (game, answers) => {
       setUnsent((saved) => addUnsent(saved, game, answers));
-      const result = await saveAnswers(game, answers);
+      const result = await saveAnswers(game, answers, isGuest ? name : null);
       setUnsent((saved) => removeUnsent(saved, game));
       return result;
     },
-    [setUnsent],
+    [setUnsent, isGuest, name],
   );
 
   // Tries again with whatever is still waiting from today.

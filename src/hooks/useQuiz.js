@@ -3,6 +3,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { POINTS_PER_ANSWER, SECONDS_BEFORE_NEXT, SECONDS_PER_QUESTION } from "@/lib/quizRules";
 import { shuffle } from "@/lib/shuffle";
+import { recordActivity } from "@/services/activity";
 import { checkAnswer } from "@/services/quiz";
 import { useCountdown } from "./useCountdown";
 import { useQuizResults } from "./useQuizResults";
@@ -103,6 +104,7 @@ export function useQuiz(round, { hasIntro = false } = {}) {
       const result = await checkAnswer(quiz.questions[reached].id, choice);
       const list = [...answers, { ...result, choice, pauses }];
       setAnswers(list);
+      if (list.length === 1) recordActivity(`${round.kind}_start`); // the first answer
       if (quiz.rank && !round.isDone) ranking.current = sendAnswers(list);
       setChoice(null);
     } catch {
@@ -116,6 +118,7 @@ export function useQuiz(round, { hasIntro = false } = {}) {
   async function finish() {
     const { isDone: isPractice, note } = round;
     const isRanked = Boolean(quiz.rank) && !isPractice;
+    recordActivity(`${round.kind}_finish`);
     setIsChecking(true);
     const ranked = isRanked ? ((await ranking.current) ?? (await sendAnswers(answers))) : null;
     setIsChecking(false);

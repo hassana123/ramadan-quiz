@@ -6,7 +6,7 @@ import { useAuth } from "./useAuth";
 import { useToday } from "./useToday";
 
 // period: "week", "ramadan" or "last-year". null waits.
-// status: "loading", "ready" or "failed". me is the signed-in player's own row, if they have one.
+// status: "loading", "ready" or "failed". me is this player's own row, if they have one.
 export function useLeaderboard(period) {
   const today = useToday();
   const { user, isLoading } = useAuth();

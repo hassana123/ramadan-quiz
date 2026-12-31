@@ -22,11 +22,11 @@ function ResultsArt() {
   );
 }
 
-function getNote({ note, isPractice, isGuest, scoreRule }) {
+function getNote({ note, isPractice, isUnsaved, isGuest, scoreRule }) {
   if (note) return note;
   if (isPractice) return `This was practice. ${scoreRule}`;
-  return isGuest
-    ? "Sign in to put your points on the leaderboard."
+  return isGuest && !isUnsaved
+    ? "You're on the leaderboard as a guest. Sign in to keep your points."
     : "Invite friends to play too.";
 }
 
@@ -80,7 +80,7 @@ export function ResultsScreen({
         {isPractice ? "You would have gained" : "You gained"}{" "}
         <strong className="text-lg text-points">{points} points</strong> from this quiz.
         <br />
-        {getNote({ note, isPractice, isGuest, scoreRule: round.scoreRule })}
+        {getNote({ note, isPractice, isUnsaved, isGuest, scoreRule: round.scoreRule })}
       </p>
       {isUnsaved && (
         <div role="alert" className="mt-4 rounded-2xl border border-star/70 px-4 py-3 text-sm">

@@ -11,7 +11,7 @@ function getHint({ place, points }, players) {
 }
 
 // me: this player's row, or undefined. hint: shown when they have no place yet.
-export function MyPlace({ name, me, players, points, hint }) {
+export function MyPlace({ name, me, players, hint }) {
   return (
     <section
       aria-label="Your place"
@@ -23,7 +23,7 @@ export function MyPlace({ name, me, players, points, hint }) {
         <p className="truncate font-medium">{name ? `${name} (you)` : "You"}</p>
         <p className="text-sm text-mint">{me ? getHint(me, players) : hint}</p>
       </div>
-      <PointsBadge points={me ? me.points : points} />
+      <PointsBadge points={me ? me.points : 0} />
     </section>
   );
 }

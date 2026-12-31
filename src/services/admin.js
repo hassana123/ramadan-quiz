@@ -63,6 +63,16 @@ export async function fetchOverview(today) {
   return { ...overview, newAccounts: new_accounts };
 }
 
+// What everyone did, guests too: { days, week, guestPlayers, actions: { quiz_start: { ... } } }
+export async function fetchActivity(today) {
+  const { guest_players, actions, ...activity } = await call("admin_activity", { today });
+  return {
+    ...activity,
+    guestPlayers: guest_players,
+    actions: Object.fromEntries(actions.map(({ action, ...totals }) => [action, totals])),
+  };
+}
+
 // How each Ramadan day went: { 12: { players, average } }
 export async function fetchDayResults(year) {
   const rows = await call("admin_day_results", { season: year });
@@ -84,6 +94,7 @@ export async function fetchPlayers({ search, sortBy, page }) {
       points: row.points,
       lastPlayed: row.last_played,
       isHidden: row.is_hidden,
+      isGuest: row.is_guest,
     })),
   };
 }

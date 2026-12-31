@@ -3,6 +3,8 @@
 import { useEffect, useEffectEvent } from "react";
 import { POINTS_PER_ANSWER } from "@/lib/quizRules";
 import { getRamadanQuizDay } from "@/lib/ramadanQuiz";
+import { isSupabaseConfigured } from "@/lib/supabase/env";
+import { claimGuest } from "@/services/guest";
 import { fetchMyScores } from "@/services/scores";
 import { useAuth } from "./useAuth";
 import { useQuizResults } from "./useQuizResults";
@@ -28,10 +30,11 @@ function toResults(scores) {
   return { daily, ramadan };
 }
 
-// Sends answers that didn't get through, then brings the account's scores to this device.
+// Sends answers that didn't get through. For an account, it also moves over the scores they
+// got as a guest, and brings the account's scores to this device.
 // Runs when someone signs in or opens the app, and when their connection comes back.
 export function useScoreSync() {
-  const { user } = useAuth();
+  const { user, isGuest } = useAuth();
   const today = useToday();
   const { matchAccount } = useQuizResults();
   const { sendWaiting } = useSaveAnswers();
@@ -39,11 +42,13 @@ export function useScoreSync() {
 
   const sync = useEffectEvent(async (isCurrent) => {
     await sendWaiting(today);
+    if (!userId) return;
+    await claimGuest();
     const scores = await fetchMyScores().catch(() => null); // offline: keep what's here
     if (scores && isCurrent()) matchAccount(toResults(scores));
   });
 
-  const isReady = Boolean(userId && today);
+  const isReady = Boolean((userId || isGuest) && isSupabaseConfigured && today);
   useEffect(() => {
     if (!isReady) return;
     let isMounted = true;

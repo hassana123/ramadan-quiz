@@ -1,5 +1,5 @@
 import { Amiri, Amiri_Quran, DM_Sans, Lexend } from "next/font/google";
-import { ScoreSync } from "@/components/layout/ScoreSync";
+import { Background } from "@/components/layout/Background";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -52,7 +52,7 @@ export default function RootLayout({ children }) {
       className={`${dmSans.variable} ${lexend.variable} ${amiri.variable} ${amiriQuran.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">
-        <ScoreSync />
+        <Background />
         {children}
       </body>
     </html>

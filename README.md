@@ -15,7 +15,7 @@ Then open http://localhost:3000.
 
 1. Fill in the two values in `.env.local`. The names are in `.env.example`.
 2. In Supabase, open the SQL Editor and run the whole of `supabase/reset.sql`.
-3. In Supabase, go to Authentication > URL Configuration and add `http://localhost:3000/auth/callback` to the redirect URLs. Add the live address too before going live.
+3. In Supabase, go to Authentication > URL Configuration and set the Site URL to the live address. Add `http://localhost:3000/auth/callback` and the live address with `/auth/callback` to the redirect URLs. An address that isn't in the list is sent to the Site URL after signing in.
 4. Restart `npm run dev`.
 
 Without the values the app still runs, and everyone is a guest.
@@ -24,7 +24,7 @@ Without the values the app still runs, and everyone is a guest.
 
 `supabase/reset.sql` clears Hallaly's tables and makes them again. Run the whole file in the SQL Editor.
 
-- It deletes every username, score, chosen Ramadan day and quiz room, for good.
+- It deletes every username, score, chosen Ramadan day, quiz room and activity count, for good.
 - It keeps the sign-in accounts, and the usernames of admins.
 
 The file is made from `supabase/migrations`. After changing a migration, run `npm run db:reset-file`. Once real people play, don't run the reset again: write a new migration and run only that one.
@@ -39,11 +39,22 @@ An admin is a profile with the role `admin`. The app can't change roles, so nobo
 update public.profiles set role = 'admin' where lower(username) = lower('TheirName');
 ```
 
-`/admin` has an overview, the 30 quiz days, all the questions, and the players. Admins see names and quiz points only, never emails or deeds. Its link in the menu only shows for admins.
+`/admin` has an overview, everyone's activity, the 30 quiz days, all the questions, and the players. The players include guests who have played. Admins see names and quiz points only, never emails or deeds. Its link in the menu only shows for admins.
+
+## Activity
+
+The app counts visits, page opens, quizzes and shares, for guests too. `/admin/activity` shows the totals.
+
+- People are counted by a random number kept on their device. No name, account, email or address is saved with it.
+- It counts that a page was opened, never what someone did there: no deeds, dhikr or Qur'an progress.
+- Signed-in admins aren't counted.
+- To count something new, add its name to `src/lib/activity.js` and to `record_activity` in a new migration.
 
 ## Scores
 
-The database marks signed-in players' answers, and the leaderboard adds them up. Answers that don't get through wait on the device and are sent again the same day. Guests' points and deeds stay on their device.
+The database marks everyone's answers, and the leaderboard adds them up. Guests have a Guest badge there. Their scores belong to a random number on their device, and move to their account when they sign in. Answers that don't get through wait on the device and are sent again the same day. Deeds stay on the device.
+
+A guest can start again as someone new by clearing their browser, so don't give prizes to guests.
 
 ## Quiz rooms
 
