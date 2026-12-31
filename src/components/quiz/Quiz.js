@@ -22,6 +22,7 @@ export function Quiz({ round, renderIntro }) {
         total={quiz.total}
         streak={quiz.streak}
         isPractice={quiz.isPractice}
+        isExtra={quiz.isExtra}
         note={quiz.note}
         isUnsaved={quiz.isUnsaved}
         saveError={quiz.saveError}

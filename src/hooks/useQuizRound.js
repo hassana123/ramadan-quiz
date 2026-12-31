@@ -4,6 +4,7 @@ import { DAILY_QUESTIONS } from "@/lib/quizRules";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { fetchRamadanQuiz, fetchShuffledQuiz } from "@/services/quiz";
 import { useAuth } from "./useAuth";
+import { useExtraGames } from "./useExtraGames";
 import { useQuizResults } from "./useQuizResults";
 import { useRamadanQuiz } from "./useRamadanQuiz";
 import { useSaveAnswers } from "./useSaveAnswers";
@@ -13,6 +14,9 @@ import { useToday } from "./useToday";
 // id is null until the round is known. isShuffled: each game gets different questions.
 // rank sends the answers to the leaderboard. It is null when the game does not count there.
 // kind is "quiz" or "ramadan", for counting how many people play.
+// addExtra keeps the points of a game played when isDone is already true. Without it, such a
+// game is practice.
+// doneNote tells people what another game does.
 // note is an extra line for the results screen, when there is one.
 
 // Whether the score that counts is already in: the one in the database, for guests too.
@@ -24,6 +28,7 @@ export function useDailyRound() {
   const { isLoading } = useAuth();
   const { daily, saveDaily } = useQuizResults();
   const { send } = useSaveAnswers();
+  const { add } = useExtraGames();
   const game = { quiz: "normal", quizDate: today, playedOn: today };
 
   return {
@@ -32,13 +37,14 @@ export function useDailyRound() {
     title: "Test your knowledge",
     subtitle: "Different questions every time you play",
     name: "the Hallaly quiz",
-    scoreRule: "Your first score each day is the one that counts.",
+    doneNote: "Your points still grow. The leaderboard counts your first quiz each day.",
     isShuffled: true,
     questions: DAILY_QUESTIONS,
     home: "/home",
     isDone: isCounted(daily[today]),
     load: (options) => fetchShuffledQuiz(options),
     save: (result) => saveDaily(today, result),
+    addExtra: (answers, correct) => add({ day: today, answers, correct }),
     rank: isSupabaseConfigured ? (answers) => send(game, answers) : null,
   };
 }
@@ -65,7 +71,7 @@ export function useRamadanRound(day) {
     id: isReady ? `ramadan-${day}` : null,
     kind: "ramadan",
     name: `day ${day} of the Hallaly Ramadan quiz`,
-    scoreRule: "Your first score for each day is the one that counts.",
+    doneNote: "This is practice. Your first score for each day is the one that counts.",
     home: "/quiz/ramadan",
     // In test mode, a day played before can still be the game that counts today.
     isDone: isTest ? Boolean(result) && !isRanked : isCounted(result),

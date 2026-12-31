@@ -7,6 +7,7 @@ import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { claimGuest } from "@/services/guest";
 import { fetchMyScores } from "@/services/scores";
 import { useAuth } from "./useAuth";
+import { useExtraGames } from "./useExtraGames";
 import { useQuizResults } from "./useQuizResults";
 import { useSaveAnswers } from "./useSaveAnswers";
 import { useToday } from "./useToday";
@@ -38,6 +39,7 @@ export function useScoreSync() {
   const today = useToday();
   const { matchAccount } = useQuizResults();
   const { sendWaiting } = useSaveAnswers();
+  const { sync: syncExtraGames } = useExtraGames();
   const userId = user?.id;
 
   const sync = useEffectEvent(async (isCurrent) => {
@@ -46,6 +48,7 @@ export function useScoreSync() {
     await claimGuest();
     const scores = await fetchMyScores().catch(() => null); // offline: keep what's here
     if (scores && isCurrent()) matchAccount(toResults(scores));
+    await syncExtraGames(isCurrent);
   });
 
   const isReady = Boolean((userId || isGuest) && isSupabaseConfigured && today);

@@ -8,19 +8,6 @@ import { useVisit } from "@/hooks/useVisit";
 import { Quiz } from "./Quiz";
 import { QuizIntro } from "./QuizIntro";
 
-// The smaller of the two buttons.
-function SecondButton({ icon, ...props }) {
-  return (
-    <Button
-      variant="outline"
-      fullWidth
-      className="min-h-16 rounded-3xl font-semibold uppercase"
-      icon={<Icon name={icon} className="size-5 text-star" />}
-      {...props}
-    />
-  );
-}
-
 // The first quiz page. "Start quiz" plays a shuffled quiz, or opens the Ramadan quiz in Ramadan.
 export function DailyRound() {
   const visit = useVisit();
@@ -33,23 +20,18 @@ export function DailyRound() {
       round={round}
       renderIntro={(start) => (
         <QuizIntro round={round}>
-          {isRamadanOn ? (
-            <Button fullWidth href="/quiz/ramadan">
-              Start quiz
-            </Button>
-          ) : (
-            <>
-              <Button fullWidth onClick={start}>
-                Start quiz
-              </Button>
-              <SecondButton icon="calendar" href="/quiz/ramadan">
-                Ramadan quiz
-              </SecondButton>
-            </>
-          )}
-          <SecondButton icon="people" href="/rooms">
+          <Button fullWidth {...(isRamadanOn ? { href: "/quiz/ramadan" } : { onClick: start })}>
+            Start quiz
+          </Button>
+          <Button
+            variant="outline"
+            fullWidth
+            className="min-h-16 rounded-3xl font-semibold uppercase"
+            icon={<Icon name="people" className="size-5 text-star" />}
+            href="/rooms"
+          >
             Play with friends
-          </SecondButton>
+          </Button>
         </QuizIntro>
       )}
     />

@@ -49,7 +49,10 @@ export function useUsernameForm() {
         return;
       }
     } else {
-      setGuestName(cleanUsername(value));
+      if (!setGuestName(cleanUsername(value))) {
+        setError("This browser won't save your name. Sign in with Google to play.");
+        return;
+      }
       renameGuest(cleanUsername(value)).catch(() => {}); // the next score sends it again
     }
     router.push(HOME);
@@ -59,5 +62,8 @@ export function useUsernameForm() {
     router.push(HOME);
   }
 
-  return { value, error, suggestions, isGuest, isLoading, isSaving, setValue, submit, skip };
+  // Guests need a name to come in. An account is enough without one.
+  const canSkip = Boolean(user);
+
+  return { value, error, suggestions, isGuest, isLoading, isSaving, canSkip, setValue, submit, skip };
 }

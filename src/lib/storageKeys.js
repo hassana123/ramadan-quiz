@@ -1,9 +1,9 @@
 // The names of everything saved on a person's device.
 export const STORAGE_KEYS = {
   device: "hallaly:device",
-  onboarded: "hallaly:onboarded",
   quizResults: "hallaly:quiz-results",
   ramadanResults: "hallaly:ramadan-results",
+  extraGames: "hallaly:extra-games",
   unsentAnswers: "hallaly:unsent-answers",
   roomInvite: "hallaly:room-invite",
   guestPlayer: "hallaly:guest-player",
