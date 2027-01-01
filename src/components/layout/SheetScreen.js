@@ -9,7 +9,7 @@ export function SheetScreen({ header, art, className = "pt-16 pb-10", hasNav = f
   return (
     <main
       className={cn(
-        "relative isolate flex min-h-dvh flex-1 flex-col overflow-clip bg-night-sky",
+        "relative isolate flex min-h-(--screen) flex-1 flex-col overflow-clip bg-night-sky",
         hasNav && "[--nav-height:4.5rem]",
       )}
     >

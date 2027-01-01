@@ -42,7 +42,8 @@ function Choice({ name, picture, title, detail, isChosen, onChoose }) {
 function QuickAddForm({ onClose, onlyQuran }) {
   const quran = useQuran();
   const tasbih = useTasbih();
-  const { todaysDeed, toggle } = useDeeds();
+  const { days, toggle } = useDeeds();
+  const todaysDeed = days.at(-1);
   const [chosen, setChosen] = useState("quran");
   const [pages, setPages] = useState(quran.goal.pagesPerDay / PRAYERS.length);
 
@@ -52,7 +53,7 @@ function QuickAddForm({ onClose, onlyQuran }) {
   }
 
   function saveDeed() {
-    toggle(todaysDeed.day);
+    toggle(todaysDeed);
     onClose();
   }
 

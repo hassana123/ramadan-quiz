@@ -13,7 +13,7 @@ import { LanternRow } from "./LanternRow";
 
 // One small good thing a day. Doing it lights that day's lantern.
 export function Deeds() {
-  const { days, count, streak, toggle, choose } = useDeeds();
+  const { days, count, streak, place, toggle, choose } = useDeeds();
   const points = usePoints();
   const [picked, setPicked] = useState(null); // the day someone tapped
   const [isPicking, setIsPicking] = useState(false);
@@ -35,7 +35,7 @@ export function Deeds() {
             onToggle={toggle}
             onPickAnother={() => setIsPicking(true)}
           />
-          <DeedLights count={count} streak={streak} />
+          <DeedLights count={count} streak={streak} place={place} />
           <DeedPicker
             isOpen={isPicking}
             onClose={() => setIsPicking(false)}

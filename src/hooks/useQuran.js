@@ -1,16 +1,14 @@
 "use client";
 
-import { DEFAULT_GOAL, getGoal, getPaceMessage, getQuranProgress } from "@/lib/quran";
-import { STORAGE_KEYS } from "@/lib/storageKeys";
-import { useLocalStorage } from "./useLocalStorage";
+import { PROGRESS } from "@/lib/progress";
+import { getGoal, getPaceMessage, getQuranProgress } from "@/lib/quran";
+import { useProgress } from "./useProgress";
 import { useToday } from "./useToday";
 
-const EMPTY = { goal: DEFAULT_GOAL, pages: {} }; // pages: { "2027-02-08": 20 }
-
-// The reading goal and pages read, saved on this device.
+// The reading goal and pages read.
 export function useQuran() {
   const today = useToday();
-  const [saved, setSaved] = useLocalStorage(STORAGE_KEYS.quran, EMPTY);
+  const [saved, setSaved] = useProgress(PROGRESS.quran);
 
   const goal = getGoal(saved.goal);
   const totalPages = Object.values(saved.pages).reduce((sum, pages) => sum + pages, 0);

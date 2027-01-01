@@ -3,17 +3,16 @@
 import { useState } from "react";
 import { addDays } from "@/lib/dates";
 import { getHadith, getHadithsById } from "@/lib/hadith";
-import { STORAGE_KEYS } from "@/lib/storageKeys";
-import { useLocalStorage } from "./useLocalStorage";
+import { PROGRESS } from "@/lib/progress";
+import { useProgress } from "./useProgress";
 import { useToday } from "./useToday";
 
-const NONE = [];
 const DAYS_BACK = 3; // the list has four hadith, so going further back would only repeat them
 
-// Today's hadith, the days before it, and the ones saved on this device.
+// Today's hadith, the days before it, and the saved ones.
 export function useHadith() {
   const today = useToday();
-  const [savedIds, setSavedIds] = useLocalStorage(STORAGE_KEYS.savedHadith, NONE);
+  const [savedIds, setSavedIds] = useProgress(PROGRESS.hadith);
   const [daysBack, setDaysBack] = useState(0);
   const [openSavedId, setOpenSavedId] = useState(null);
 

@@ -8,7 +8,7 @@ export function NightScreen({ art, className, hasNav = false, children }) {
   return (
     <main
       className={cn(
-        "relative isolate flex min-h-dvh flex-1 flex-col overflow-clip bg-night-sky text-white",
+        "relative isolate flex min-h-(--screen) flex-1 flex-col overflow-clip bg-night-sky text-white",
         hasNav && "[--nav-height:4.5rem]",
       )}
     >

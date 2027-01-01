@@ -2,20 +2,19 @@
 
 import {
   addSurah,
-  EMPTY_PROGRESS,
   finishReview,
   getMemorization,
   learnVerse,
   removeSurah,
 } from "@/lib/memorization";
-import { STORAGE_KEYS } from "@/lib/storageKeys";
-import { useLocalStorage } from "./useLocalStorage";
+import { PROGRESS } from "@/lib/progress";
+import { useProgress } from "./useProgress";
 import { useToday } from "./useToday";
 
-// The surahs someone is learning, saved on this device. today is null until the page is ready.
+// The surahs someone is learning. today is null until the page is ready.
 export function useMemorization() {
   const today = useToday();
-  const [progress, setProgress] = useLocalStorage(STORAGE_KEYS.memorization, EMPTY_PROGRESS);
+  const [progress, setProgress] = useProgress(PROGRESS.memorization);
 
   return {
     today,

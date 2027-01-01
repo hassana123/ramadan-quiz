@@ -45,11 +45,11 @@ export function SkyScreen({ hasMoon = false, className, children }) {
   return (
     <main
       className={cn(
-        "relative isolate flex min-h-dvh flex-1 flex-col overflow-clip bg-linear-to-b from-0% via-65% to-95% text-white",
+        "relative isolate flex min-h-(--screen) flex-1 flex-col overflow-clip bg-linear-to-b from-0% via-65% to-95% text-white",
         skies[sky],
       )}
     >
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-dvh">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-(--screen)">
         <Stars brightness={STARLIGHT[sky]} />
         {hasMoon && sky === "night" && (
           <Image src={moon} alt="" loading="eager" className="absolute top-16 right-[8%] w-20 opacity-70" />

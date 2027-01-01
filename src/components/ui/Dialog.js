@@ -28,7 +28,7 @@ export function Dialog({ isOpen, onClose, label, place = "center", children }) {
         if (event.target === ref.current) onClose();
       }}
       className={cn(
-        "max-h-[calc(100dvh-1rem)] overflow-y-auto bg-page p-0 text-ink backdrop:bg-black/65",
+        "max-h-[calc(var(--screen)-1rem)] overflow-y-auto bg-page p-0 text-ink backdrop:bg-black/65",
         places[place],
       )}
     >

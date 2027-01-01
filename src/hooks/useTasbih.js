@@ -1,10 +1,10 @@
 "use client";
 
+import { PROGRESS } from "@/lib/progress";
 import { STORAGE_KEYS } from "@/lib/storageKeys";
 import {
   AFTER_PRAYER,
   countOne,
-  EMPTY_CHOICE,
   EMPTY_DAY,
   getPhrases,
   isDone,
@@ -12,13 +12,14 @@ import {
   undoOne,
 } from "@/lib/tasbih";
 import { useLocalStorage } from "./useLocalStorage";
+import { useProgress } from "./useProgress";
 import { useToday } from "./useToday";
 
-// Counts dhikr on this device. The counts start again from zero each day. The choice stays.
+// Counts dhikr. The counts start again from zero each day. The choice stays.
 export function useTasbih() {
   const today = useToday();
-  const [choice, setChoice] = useLocalStorage(STORAGE_KEYS.dhikrChoice, EMPTY_CHOICE);
-  const [saved, setSaved] = useLocalStorage(STORAGE_KEYS.dhikrToday, EMPTY_DAY);
+  const [choice, setChoice] = useProgress(PROGRESS.dhikr);
+  const [saved, setSaved] = useProgress(PROGRESS.dhikrToday);
   const [vibrates, setVibrates] = useLocalStorage(STORAGE_KEYS.vibrate, true);
 
   const phrases = getPhrases(choice);

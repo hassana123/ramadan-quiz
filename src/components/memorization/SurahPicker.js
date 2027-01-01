@@ -59,7 +59,7 @@ function PickerContent({ surahs, onAdd, onRemove, onClose }) {
       ];
 
   return (
-    <div className="flex h-[85dvh] flex-col px-4 pt-5">
+    <div className="flex h-[calc(var(--screen)*0.85)] flex-col px-4 pt-5">
       <SheetTitle onClose={onClose}>Add a surah</SheetTitle>
       <TextField
         label="Find a surah"

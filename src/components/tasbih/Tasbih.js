@@ -88,7 +88,7 @@ export function Tasbih() {
   const close = () => setOpenSheet(null);
 
   return (
-    <NightScreen className="gap-5 pt-6">
+    <NightScreen className="gap-5 pt-6 short:gap-3 short:pt-4">
       <TopBar title="Tasbih" />
 
       <button
@@ -108,7 +108,7 @@ export function Tasbih() {
       {isSet && <PhraseTabs phrases={phrases} current={phrase.id} onChoose={tasbih.goTo} />}
       <PhraseText phrase={phrase} />
 
-      <div className="relative mx-auto aspect-square w-[min(20rem,82vw)]">
+      <div className="relative mx-auto aspect-square w-[min(20rem,82vw)] short:w-60">
         <BeadRing count={Math.min(counted, phrase.target)} target={phrase.target} />
         <button
           type="button"

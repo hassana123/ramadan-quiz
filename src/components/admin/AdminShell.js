@@ -65,7 +65,7 @@ export function AdminShell({ children }) {
   }
 
   return (
-    <div className="min-h-dvh flex-1 bg-desk [--nav-height:4.5rem] md:pl-24 md:[--nav-height:0px] lg:pl-64">
+    <div className="min-h-(--screen) flex-1 bg-desk [--nav-height:4.5rem] md:pl-24 md:[--nav-height:0px] lg:pl-64">
       <Sidebar />
       <header className="flex items-center justify-between bg-night px-4 py-2 text-white md:hidden">
         <span className="flex items-baseline gap-2">

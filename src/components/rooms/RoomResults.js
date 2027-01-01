@@ -1,17 +1,20 @@
 "use client";
 
-import { NightScreen } from "@/components/layout/NightScreen";
+import { Podium } from "@/components/leaderboard/Podium";
 import { Button } from "@/components/ui/Button";
 import { CloseButton } from "@/components/ui/CloseButton";
-import { CoinIcon } from "@/components/ui/CoinIcon";
+import { Icon } from "@/components/ui/Icon";
 import { ShareSheet } from "@/components/ui/ShareSheet";
 import { useShare } from "@/hooks/useShare";
 import { getRoomMessage, rankPlayers } from "@/lib/rooms";
 import { getAppUrl } from "@/lib/share";
-import { RoomPlayers } from "./RoomPlayers";
+import { FallingStars } from "./FallingStars";
+import { RoomScores } from "./RoomScores";
+import { RoomScreen } from "./RoomScreen";
 
-function getTitle(players) {
-  const winners = rankPlayers(players).filter(({ place, points }) => place === 1 && points > 0);
+const ON_PODIUM = 3;
+
+function getTitle(winners) {
   if (winners.length === 0) return "No winner this time";
   if (winners.length > 1) return "It's a draw!";
   return winners[0].is_me ? "Masha Allah, you won!" : `${winners[0].name} won!`;
@@ -20,7 +23,9 @@ function getTitle(players) {
 export function RoomResults({ game, onLeave }) {
   const { room, isBusy, actionProblem, playAgain } = game;
   const share = useShare();
-  const me = room.players.find(({ is_me }) => is_me);
+  const ranked = rankPlayers(room.players);
+  const winners = ranked.filter(({ place, points }) => place === 1 && points > 0);
+  const me = ranked.find(({ is_me }) => is_me);
 
   function shareResult() {
     share.open({
@@ -32,28 +37,58 @@ export function RoomResults({ game, onLeave }) {
   }
 
   return (
-    <NightScreen className="pt-6 pb-5">
+    <RoomScreen className="pt-6 pb-0">
+      {winners.length > 0 && <FallingStars />}
       <CloseButton label="Leave the room" onClick={onLeave} />
-      <CoinIcon className="mx-auto size-28 motion-safe:animate-pop" />
-      <h1 className="mt-4 mb-6 text-center font-heading text-[1.75rem] leading-tight font-medium wrap-anywhere">
-        {getTitle(room.players)}
+      <h1 className="mt-2 mb-4 text-center font-heading text-[clamp(1.6rem,8vw,2.1rem)] leading-tight font-semibold wrap-anywhere">
+        {getTitle(winners)}
       </h1>
-      <RoomPlayers players={room.players} showsPoints />
-      <div className="mt-auto flex flex-col items-center gap-4 pt-8 text-center">
-        <p role="status" className="min-h-5 text-sm text-mint">
-          {actionProblem && getRoomMessage(actionProblem)}
-          {!actionProblem && !room.is_host && "The host can start another game."}
-        </p>
-        {room.is_host && (
-          <Button fullWidth isLoading={isBusy} onClick={playAgain}>
-            Play again
-          </Button>
+      {winners.length > 0 ? (
+        <>
+          <Podium
+            players={ranked.slice(0, ON_PODIUM).map(({ name, ...player }, index) => ({
+              ...player,
+              id: index,
+              username: name,
+            }))}
+          />
+          <div className="border-t-4 border-leaf pt-5">
+            <RoomScores players={room.players} startsAt={ON_PODIUM + 1} />
+          </div>
+        </>
+      ) : (
+        <RoomScores players={room.players} />
+      )}
+
+      <div className="sticky bottom-0 -mx-4 mt-auto bg-linear-to-t from-night from-80% to-transparent px-4 pt-9 pb-5 text-center">
+        {(actionProblem || !room.is_host) && (
+          <p role="status" className="mb-4 text-sm text-mint">
+            {actionProblem ? getRoomMessage(actionProblem) : "The host can start another game."}
+          </p>
         )}
-        <Button variant="link" onClick={shareResult}>
-          Share with friends
-        </Button>
+        <div className="flex gap-3">
+          <Button
+            variant="outline"
+            className="min-h-15 flex-1 rounded-2xl"
+            icon={<Icon name="share" className="size-5" />}
+            onClick={shareResult}
+          >
+            Share
+          </Button>
+          {room.is_host && (
+            <Button
+              variant="gold"
+              className="min-h-15 flex-[2] rounded-2xl"
+              icon={<Icon name="restart" className="size-5" />}
+              isLoading={isBusy}
+              onClick={playAgain}
+            >
+              Play again
+            </Button>
+          )}
+        </div>
       </div>
       <ShareSheet {...share.sheet} />
-    </NightScreen>
+    </RoomScreen>
   );
 }

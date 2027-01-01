@@ -1,38 +1,34 @@
 import Link from "next/link";
 import { ActivityIcon } from "@/components/ui/ActivityIcon";
 
-// Give a feature an href when its screen is ready.
 const features = [
   { name: "Ramadan quiz", picture: "quiz", href: "/quiz/ramadan" },
+  { name: "Qur'an", picture: "quran", href: "/quran" },
   { name: "Memorization", picture: "memorization", href: "/memorization" },
   { name: "Tasbih", picture: "tasbih", href: "/tasbih" },
-  { name: "Qur'an", picture: "quran", href: "/quran" },
+  { name: "Daily deeds", picture: "deed", href: "/deeds" },
+  { name: "Daily hadith", picture: "hadith", href: "/hadith" },
+  { name: "With friends", picture: "friends", href: "/rooms" },
+  { name: "Badges", picture: "badges", href: "/badges" },
 ];
 
-const tile =
-  "relative flex min-h-38 flex-col items-center justify-center gap-4 rounded-xl border border-line/20 bg-white p-3 text-center text-sm font-semibold uppercase";
-
+// Shortcuts to everything in the app, small enough to see at once.
 export function FeatureGrid() {
   return (
-    <ul className="grid grid-cols-2 gap-4.5">
-      {features.map(({ name, picture, href }) => (
-        <li key={name}>
-          {href ? (
-            <Link href={href} className={`${tile} focus-visible:outline-3 focus-visible:outline-star`}>
-              <ActivityIcon name={picture} />
+    <nav aria-label="Shortcuts">
+      <ul className="grid grid-cols-4 gap-y-1 rounded-3xl border border-line/20 bg-white px-1 py-3 shadow-[0_8px_24px_rgb(11_58_27/0.06)]">
+        {features.map(({ name, picture, href }) => (
+          <li key={name}>
+            <Link
+              href={href}
+              className="group flex h-full flex-col items-center gap-1.5 rounded-2xl py-2 text-center text-[clamp(0.625rem,3.1vw,0.75rem)] leading-4 font-medium focus-visible:outline-3 focus-visible:outline-star"
+            >
+              <ActivityIcon name={picture} className="size-12 transition group-active:scale-95" />
               {name}
             </Link>
-          ) : (
-            <div className={tile}>
-              <ActivityIcon name={picture} />
-              {name}
-              <span className="absolute bottom-1.5 text-xs font-normal text-muted normal-case">
-                Coming soon
-              </span>
-            </div>
-          )}
-        </li>
-      ))}
-    </ul>
+          </li>
+        ))}
+      </ul>
+    </nav>
   );
 }

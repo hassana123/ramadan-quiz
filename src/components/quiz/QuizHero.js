@@ -18,7 +18,7 @@ export function QuizHero({ title, subtitle, note, facts, home, corner }) {
         src={prayerMat}
         alt=""
         loading="eager"
-        className="mx-auto h-auto w-[clamp(5rem,100dvh-39rem,min(15rem,60vw))]"
+        className="mx-auto h-auto w-[clamp(5rem,var(--screen)-39rem,min(15rem,60vw))]"
       />
       <h1 className="mt-4 text-center font-heading text-[clamp(1.5rem,8vw,2.1rem)] leading-tight font-semibold">
         {title}

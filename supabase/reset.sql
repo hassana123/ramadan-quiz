@@ -2,8 +2,8 @@
 -- Made by "npm run db:reset-file" from supabase/reset-start.sql and supabase/migrations.
 -- Run the whole file in the Supabase SQL Editor. It can be run again at any time.
 --
--- It permanently deletes every username, score, chosen Ramadan day, quiz room
--- and activity count.
+-- It permanently deletes every username, score, deed, saved progress, chosen Ramadan
+-- day, quiz room and activity count.
 -- It keeps the sign-in accounts. It also keeps the usernames of admins, so you stay an admin.
 
 begin;
@@ -29,7 +29,7 @@ $$;
 -- Deletes Hallaly's own tables and functions, and nothing else.
 drop view if exists public.all_scores, public.all_players;
 drop table if exists
-  public.extra_games, public.app_activity, public.guest_scores, public.guest_players,
+  public.progress, public.deeds, public.extra_games, public.app_activity, public.guest_scores, public.guest_players,
   public.quiz_room_players, public.quiz_rooms, public.quiz_scores, public.ramadan_seasons,
   public.quiz_answer_key, public.ramadan_quiz_days, public.admins, public.demo_players,
   public.profiles
@@ -1783,6 +1783,84 @@ $$;
 revoke all on function public.my_extra_games() from public, anon;
 grant execute on function public.my_extra_games() to authenticated;
 
+notify pgrst, 'reload schema';
+
+-- ===== 20270101020000_deeds.sql =====
+
+-- Daily deeds, saved with the account so they are there on every device.
+-- It adds to the database and keeps every account, name and score.
+
+-- One row for each day. Deeds are private: only the person can read them, and no admin page or
+-- leaderboard uses them.
+create table public.deeds (
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  day date not null,
+  -- The idea they chose, from src/lib/deeds.js. null when it was never written down.
+  deed_id text check (char_length(deed_id) between 1 and 40),
+  is_done boolean not null default false,
+  primary key (user_id, day),
+  check (day between date '2026-12-01' and date '2100-01-01')
+);
+
+alter table public.deeds enable row level security;
+
+revoke all on public.deeds from public, anon, authenticated;
+grant select, insert, update on public.deeds to authenticated;
+
+create policy "People read their own deeds"
+  on public.deeds for select to authenticated
+  using ((select auth.uid()) = user_id);
+
+create policy "People save their own deeds"
+  on public.deeds for insert to authenticated
+  with check ((select auth.uid()) = user_id);
+
+create policy "People change their own deeds"
+  on public.deeds for update to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
+
+-- Tells the app's connection about the new table straight away.
+notify pgrst, 'reload schema';
+
+-- ===== 20270101030000_progress.sql =====
+
+-- Qur'an reading, memorization, tasbih and saved hadith, kept with the account so they are
+-- there on every device.
+-- It adds to the database and keeps every account, name and score.
+
+-- One small row for each thing saved, such as the pages read on one day. The app decides what
+-- each row means: see src/lib/progress.js. It is private: only the person can read it, and no
+-- admin page or leaderboard uses it.
+create table public.progress (
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  kind text not null
+    check (kind in ('quran', 'memorization', 'dhikr', 'dhikr-today', 'hadith')),
+  item text not null check (char_length(item) between 1 and 80),
+  -- null when the person removed it.
+  value jsonb check (pg_column_size(value) < 16000),
+  primary key (user_id, kind, item)
+);
+
+alter table public.progress enable row level security;
+
+revoke all on public.progress from public, anon, authenticated;
+grant select, insert, update on public.progress to authenticated;
+
+create policy "People read their own progress"
+  on public.progress for select to authenticated
+  using ((select auth.uid()) = user_id);
+
+create policy "People save their own progress"
+  on public.progress for insert to authenticated
+  with check ((select auth.uid()) = user_id);
+
+create policy "People change their own progress"
+  on public.progress for update to authenticated
+  using ((select auth.uid()) = user_id)
+  with check ((select auth.uid()) = user_id);
+
+-- Tells the app's connection about the new table straight away.
 notify pgrst, 'reload schema';
 
 -- The admins come back with their usernames.

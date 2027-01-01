@@ -9,6 +9,7 @@ import { Pager } from "@/components/ui/Pager";
 import { useQueryParam } from "@/hooks/useQueryParam";
 import { useQuranReader } from "@/hooks/useQuranReader";
 import { useReaderSettings } from "@/hooks/useReaderSettings";
+import { useAuth } from "@/hooks/useAuth";
 import { useToday } from "@/hooks/useToday";
 import { PAGES } from "@/lib/quran";
 import { getPageJuz } from "@/lib/reader";
@@ -173,9 +174,10 @@ function Reader({ openPage, openSurah }) {
 // Opens the next page to read, or the one in the address: /quran/read?page=604&surah=112
 export function QuranReader() {
   const today = useToday();
+  const { isLoading } = useAuth(); // whose progress it is
   const openPage = Number(useQueryParam("page"));
   const openSurah = Number(useQueryParam("surah"));
 
-  if (!today) return <SheetScreen header={<TopBar title="Qur'an" href={TRACKER} />} />;
+  if (!today || isLoading) return <SheetScreen header={<TopBar title="Qur'an" href={TRACKER} />} />;
   return <Reader openPage={openPage} openSurah={openSurah} />;
 }

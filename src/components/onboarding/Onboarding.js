@@ -10,7 +10,7 @@ export function Onboarding() {
   const { stage, signInFailed, continueAsGuest } = useOnboarding();
 
   return (
-    <NightScreen art={<OnboardingArt stage={stage} />} className="pt-[90px] pb-10">
+    <NightScreen art={<OnboardingArt stage={stage} />} className="pt-[90px] pb-10 short:pt-16 short:pb-4">
       <SplashLogo stage={stage} />
       <WelcomePanel
         isVisible={stage === "welcome"}

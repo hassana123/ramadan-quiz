@@ -31,14 +31,14 @@ export function SharePicture({ picture }) {
 
   return (
     <div>
-      <div className="mt-4 grid h-[min(42dvh,24rem)] place-items-center">
+      <div className="mt-4 grid h-[min(calc(var(--screen)*0.42),24rem)] place-items-center">
         {made.url ? (
           // next/image can't show a picture that was made in the browser.
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={made.url}
             alt={`Picture to share: ${picture.text}`}
-            className="h-[min(42dvh,24rem)] w-auto rounded-2xl shadow-lg motion-safe:animate-appear"
+            className="h-[min(calc(var(--screen)*0.42),24rem)] w-auto rounded-2xl shadow-lg motion-safe:animate-appear"
           />
         ) : (
           <p role="status" className="text-sm text-muted">

@@ -1,3 +1,4 @@
+import { PROGRESS } from "@/lib/progress";
 import { STORAGE_KEYS } from "@/lib/storageKeys";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -42,6 +43,8 @@ const isAccountResult = (key) =>
     STORAGE_KEYS.quizResults,
     STORAGE_KEYS.ramadanResults,
     STORAGE_KEYS.extraGames,
+    STORAGE_KEYS.deeds,
+    ...Object.values(PROGRESS).map(({ key }) => key),
     STORAGE_KEYS.unsentAnswers,
   ].some((name) => key.startsWith(`${name}:`));
 

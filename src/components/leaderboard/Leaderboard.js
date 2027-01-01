@@ -9,7 +9,6 @@ import { useAuth } from "@/hooks/useAuth";
 import { useDisplayName } from "@/hooks/useDisplayName";
 import { useLeaderboard } from "@/hooks/useLeaderboard";
 import { useLeaderboardPeriods } from "@/hooks/useLeaderboardPeriods";
-import { usePoints } from "@/hooks/usePoints";
 import { useUsername } from "@/hooks/useUsername";
 import { LeaderboardEmpty } from "./LeaderboardEmpty";
 import { LeaderboardRow } from "./LeaderboardRow";
@@ -17,15 +16,10 @@ import { MyPlace } from "./MyPlace";
 import { Podium } from "./Podium";
 
 // What someone without a place can do to get one.
-function getStep({ isGuest, username, points }) {
-  if (!isGuest && username === "") {
-    return { hint: "Choose a name to join", link: "Choose a name", href: "/username" };
-  }
-  // Points that never got through aren't on the leaderboard.
-  return {
-    ...(isGuest && { link: "Sign in to keep your points", href: "/?signin=1" }),
-    hint: points > 0 ? `${points} points are only on this device. Play to join` : "Play to join",
-  };
+function getStep({ isGuest, username }) {
+  return !isGuest && username === ""
+    ? { hint: "Choose a name to get on the board", text: "Add name", href: "/username" }
+    : { hint: "Play a quiz to get on the board", text: "Play", href: "/quiz" };
 }
 
 export function Leaderboard() {
@@ -37,10 +31,9 @@ export function Leaderboard() {
   const { isGuest } = useAuth();
   const username = useUsername();
   const name = useDisplayName();
-  const { quiz } = usePoints();
   const hasPlayers = players.length > 0;
-  const points = quiz[period] ?? quiz.total;
-  const step = getStep({ isGuest, username, points });
+  // Last year is over, so nobody can get a place on that board any more.
+  const showsMyPlace = status === "ready" && !isLastYear;
 
   return (
     <SheetScreen
@@ -91,19 +84,21 @@ export function Leaderboard() {
       )}
       {status !== "loading" && !hasPlayers && <LeaderboardEmpty hasFailed={status === "failed"} />}
 
-      <div className="sticky bottom-(--nav-height) -mx-4 mt-auto bg-linear-to-t from-page from-75% to-transparent px-4 pt-6 pb-5 text-center">
-        <MyPlace
-          name={name}
-          me={me}
-          players={players}
-          hint={step.hint}
-        />
-        {step.href && (
-          <Button variant="link" href={step.href} className="mt-3 text-sm text-night">
-            {step.link}
-          </Button>
-        )}
-      </div>
+      {showsMyPlace && (
+        <div className="sticky bottom-(--nav-height) -mx-4 mt-auto bg-linear-to-t from-page from-75% to-transparent px-4 pt-6 pb-5 text-center">
+          <MyPlace
+            name={name}
+            me={me}
+            players={players}
+            step={getStep({ isGuest, username })}
+          />
+          {isGuest && (
+            <Button variant="link" href="/?signin=1" className="mt-3 text-sm text-night">
+              Sign in to keep your points
+            </Button>
+          )}
+        </div>
+      )}
     </SheetScreen>
   );
 }
