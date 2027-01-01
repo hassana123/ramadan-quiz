@@ -16,8 +16,20 @@ const ADD = [
   { icon: "check", title: "Tap “Add”", detail: "Hallaly is now with your other apps." },
 ];
 
-// Where the Share button is in each iPhone browser.
+const ADDED = { icon: "check", title: "Tap “Install” or “Add”", detail: "Hallaly is now with your other apps." };
+
+// Where to find it in each browser.
 const steps = {
+  samsung: [
+    { icon: "menu", title: "Open the menu", detail: "The three lines at the bottom of the screen." },
+    { icon: "addBox", title: "Choose “Add page to”", detail: "Then choose “Home screen”." },
+    ADDED,
+  ],
+  android: [
+    { icon: "dots", title: "Open the menu", detail: "The three dots in the corner of your browser." },
+    { icon: "addBox", title: "Choose “Install app”", detail: "On some phones it says “Add to Home screen”." },
+    ADDED,
+  ],
   safari: [
     { icon: "share", title: "Tap Share", detail: "It's at the bottom of Safari. On newer iPhones, tap ••• first." },
     ...ADD,
@@ -46,21 +58,24 @@ function Steps({ way }) {
   );
 }
 
-// Pages opened inside another app can't be added, so this sends people to Safari.
-function OpenInSafari() {
+const browsers = { "in-app-android": "Chrome", "in-app-iphone": "Safari" };
+const iPhoneWays = ["safari", "chrome", "other"];
+
+// Pages opened inside another app can't be added, so this sends people to their browser.
+function OpenInBrowser({ browser }) {
   const { result, copy } = useCopy();
   return (
     <div className="mt-5">
       <p className="rounded-[20px] bg-mist/50 px-4 py-3 text-sm leading-6">
-        You opened Hallaly inside another app. Copy the link, paste it in Safari, and add it from
-        there.
+        You opened Hallaly inside another app. Copy the link, paste it in {browser}, and add it
+        from there.
       </p>
       <Button variant="dark" fullWidth className="mt-4" onClick={() => copy(getAppUrl())}>
         {result === "copied" ? "Link copied" : "Copy link"}
       </Button>
       {result === "failed" && (
         <p role="alert" className="mt-4 text-center text-sm">
-          It didn&apos;t copy. Type this in Safari: {getAppUrl()}
+          It didn&apos;t copy. Type this in {browser}: {getAppUrl()}
         </p>
       )}
     </div>
@@ -102,11 +117,11 @@ function Content({ way, onClose, onInstall }) {
           Install
         </Button>
       )}
-      {way === "in-app" && <OpenInSafari />}
+      {browsers[way] && <OpenInBrowser browser={browsers[way]} />}
       {steps[way] && (
         <>
           <Steps way={way} />
-          <KeepNote />
+          {iPhoneWays.includes(way) && <KeepNote />}
         </>
       )}
     </div>

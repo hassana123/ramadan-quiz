@@ -1,5 +1,6 @@
 import { Amiri, Amiri_Quran, DM_Sans, Lexend } from "next/font/google";
 import { Background } from "@/components/layout/Background";
+import { SITE } from "@/lib/site";
 import "./globals.css";
 
 const dmSans = DM_Sans({
@@ -26,21 +27,21 @@ const amiriQuran = Amiri_Quran({
   preload: false,
 });
 
-const description =
-  "Test and improve your Islamic knowledge with questions from the Quran and Hadith.";
-
 export const metadata = {
-  metadataBase: new URL("https://hallaly.vercel.app"),
-  title: { default: "Hallaly", template: "%s | Hallaly" },
-  description,
+  metadataBase: new URL(SITE.url),
+  title: { default: SITE.headline, template: `%s | ${SITE.name}` },
+  description: SITE.description,
+  applicationName: SITE.name,
   // The name under the icon on an iPhone's home screen.
-  appleWebApp: { title: "Hallaly", statusBarStyle: "default" },
+  appleWebApp: { title: SITE.name, statusBarStyle: "default" },
+  // What people see when a link is shared. The picture is opengraph-image.jpg in this folder.
   openGraph: {
-    title: "Hallaly",
-    description,
+    title: SITE.headline,
+    description: SITE.description,
+    siteName: SITE.name,
     url: "/",
     type: "website",
-    images: ["/hallaly.jpg"],
+    locale: "en",
   },
   twitter: { card: "summary_large_image" },
 };

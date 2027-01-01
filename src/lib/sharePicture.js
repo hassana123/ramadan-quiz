@@ -43,10 +43,11 @@ function balance(context, text, width) {
 }
 
 // Every piece of writing on the picture, from top to bottom, with its size and space above.
-function layOut(context, { intro, text, detail, footnote }, size, fonts) {
+function layOut(context, { intro, arabic, text, detail, footnote }, size, fonts) {
   const parts = [
     { text: intro, font: `400 38px ${fonts.heading}`, step: 54, color: "mint", gap: 0 },
-    { text, font: `500 ${size}px ${fonts.heading}`, step: size * 1.36, color: "white", gap: 30 },
+    { text: arabic, font: `400 ${size}px ${fonts.arabic}`, step: size * 1.75, color: "white", gap: 20, isArabic: true },
+    { text, font: `500 ${arabic ? size * 0.72 : size}px ${fonts.heading}`, step: (arabic ? size * 0.72 : size) * 1.36, color: "white", gap: 30 },
     { text: detail, font: `400 40px ${fonts.heading}`, step: 60, color: "mint", gap: 36 },
     { text: footnote, font: `600 34px ${fonts.sans}`, step: 46, color: "star", gap: 44 },
   ].filter((part) => part.text);
@@ -92,13 +93,14 @@ function drawMark(context, { icon, wordmark }, height) {
 }
 
 // Draws a picture to share and returns it as a PNG file.
-// picture: { name, label, intro, text, detail, footnote }. Only name, label and text are needed.
+// picture: { name, label, intro, arabic, text, detail, footnote }. Only name, label and text are needed.
 export async function makePicture(picture, { sky, size }) {
   const { height } = PICTURE_SIZES.find(({ value }) => value === size);
   const styles = getComputedStyle(document.body);
   const color = (name) => (name === "white" ? "#fff" : styles.getPropertyValue(`--color-${name}`));
   const arabic = styles.getPropertyValue("--font-amiri");
   const fonts = {
+    arabic: `${arabic}, serif`,
     heading: `${styles.getPropertyValue("--font-lexend")}, ${arabic}, sans-serif`,
     sans: `${styles.getPropertyValue("--font-dm-sans")}, ${arabic}, sans-serif`,
   };
@@ -107,6 +109,7 @@ export async function makePicture(picture, { sky, size }) {
     ...["/icons/icon-192x192.png", logo.src, mosque.src, lanternsLeft.src, lanternsRight.src].map(loadImage),
     document.fonts.load(`500 60px ${fonts.heading}`, "Aa ﷺ"),
     document.fonts.load(`400 40px ${fonts.heading}`, "Aa ﷺ"),
+    document.fonts.load(`400 60px ${fonts.arabic}`, "ا"),
     document.fonts.load(`600 34px ${fonts.sans}`),
   ]);
 
@@ -145,9 +148,10 @@ export async function makePicture(picture, { sky, size }) {
   let y = top + Math.max(0, (space - layout.height) / 2);
   context.fillText(picture.label.toUpperCase(), WIDTH / 2, y - 60);
   context.letterSpacing = "0px";
-  layout.blocks.forEach(({ lines, font, step, color: name, gap }) => {
+  layout.blocks.forEach(({ lines, font, step, color: name, gap, isArabic }) => {
     context.font = font;
     context.fillStyle = color(name);
+    context.direction = isArabic ? "rtl" : "ltr";
     y += gap;
     lines.forEach((line) => {
       context.fillText(line, WIDTH / 2, y + step / 2);

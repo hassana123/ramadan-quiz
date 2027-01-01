@@ -1,0 +1,30 @@
+[
+  {
+    "id": "ramadan-gates",
+    "arabic": "إِذَا دَخَلَ رَمَضَانُ فُتِّحَتْ أَبْوَابُ الْجَنَّةِ، وَغُلِّقَتْ أَبْوَابُ جَهَنَّمَ، وَسُلْسِلَتِ الشَّيَاطِينُ",
+    "text": "When Ramadan enters, the gates of Paradise are opened, the gates of Hellfire are closed, and the devils are chained.",
+    "transliteration": "Idha dakhala Ramadanu futtihat abwabul-jannah, wa ghulliqat abwabu jahannam, wa sulsilatish-shayatin.",
+    "source": "Sahih Bukhari 3277 & Muslim 1079"
+  },
+  {
+    "id": "five-principles",
+    "arabic": "بُنِيَ الإِسْلاَمُ عَلَى خَمْسٍ",
+    "text": "Islam is based on five principles.",
+    "transliteration": "Buniyal-islamu 'ala khams.",
+    "source": "Sahih Bukhari 8"
+  },
+  {
+    "id": "faith-brother",
+    "arabic": "لا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
+    "text": "None of you will have faith till he wishes for his brother what he likes for himself.",
+    "transliteration": "La yu'minu ahadukum hatta yuhibba li-akhihi ma yuhibbu li-nafsih.",
+    "source": "Sahih Bukhari 13"
+  },
+  {
+    "id": "tongue-hands",
+    "arabic": "الْمُسْلِمُ مَنْ سَلِمَ الْمُسْلِمُونَ مِنْ لِسَانِهِ وَيَدِهِ",
+    "text": "A Muslim is the one who avoids harming Muslims with his tongue and hands.",
+    "transliteration": "Al-muslimu man salimal-muslimuna min lisanihi wa yadih.",
+    "source": "Sahih Bukhari 10"
+  }
+]
