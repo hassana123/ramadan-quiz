@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { NightScreen } from "@/components/layout/NightScreen";
 import { Button } from "@/components/ui/Button";
 import { CloseButton } from "@/components/ui/CloseButton";
@@ -19,9 +19,18 @@ function getOptionStatus(place, { answer, choice }) {
 export function QuestionScreen({ quiz, home }) {
   const { question, answer } = quiz;
   const [isLeaving, setIsLeaving] = useState(false);
+  const feedback = useRef(null);
+  const hasAnswer = Boolean(answer);
+
+  // On short phones the explanation opens below the screen, so this brings it into view.
+  // Each new question starts at the top again.
+  useEffect(() => {
+    if (hasAnswer) feedback.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    else window.scrollTo({ top: 0 });
+  }, [hasAnswer, question]);
 
   return (
-    <NightScreen className="gap-6">
+    <NightScreen className="gap-4 pt-4 pb-0">
       <header className="grid grid-cols-3 items-center">
         <CloseButton label="Leave the quiz" onClick={() => setIsLeaving(true)} />
         <div className="justify-self-center">
@@ -32,14 +41,14 @@ export function QuestionScreen({ quiz, home }) {
         </div>
       </header>
 
-      <div className="min-h-32">
+      <div className="min-h-20">
         <p className="text-sm">
           Question {quiz.number} of {quiz.total}
         </p>
-        <h1 className="mt-4 text-[clamp(1.35rem,6.6vw,1.8rem)] leading-snug">{question.question}</h1>
+        <h1 className="mt-2 text-[clamp(1.35rem,6.6vw,1.8rem)] leading-snug">{question.question}</h1>
       </div>
 
-      <div className="space-y-5">
+      <div className="space-y-3.5">
         {question.options.map(({ text, place }) => (
           <QuizOption
             key={place}
@@ -53,14 +62,16 @@ export function QuestionScreen({ quiz, home }) {
       </div>
 
       {answer && (
-        <AnswerFeedback
-          isCorrect={answer.isCorrect}
-          isTimeUp={answer.choice === null}
-          points={POINTS_PER_ANSWER}
-          correctAnswer={question.options.find(({ place }) => place === answer.correctChoice).text}
-          explanation={answer.explanation}
-          source={answer.source}
-        />
+        <div ref={feedback} className="scroll-mb-32">
+          <AnswerFeedback
+            isCorrect={answer.isCorrect}
+            isTimeUp={answer.choice === null}
+            points={POINTS_PER_ANSWER}
+            correctAnswer={question.options.find(({ place }) => place === answer.correctChoice).text}
+            explanation={answer.explanation}
+            source={answer.source}
+          />
+        </div>
       )}
       {quiz.checkFailed && !answer && (
         <p role="alert" className="text-center text-sm">
@@ -68,43 +79,30 @@ export function QuestionScreen({ quiz, home }) {
         </p>
       )}
 
-      {answer ? (
-        <footer className="mt-auto flex flex-col items-center gap-3 pt-4">
-          {quiz.nextIn !== null && (
-            <p className="text-sm text-mint">
-              {quiz.isLast ? "Your results" : "Next question"} in {quiz.nextIn}...
-            </p>
-          )}
-          <Button fullWidth isLoading={quiz.isChecking} onClick={quiz.next}>
-            {quiz.isLast ? "See results" : "Next question"}
-          </Button>
+      {/* Always on screen, so nobody has to scroll to find the button. */}
+      <footer className="sticky bottom-0 z-10 -mx-4 mt-auto bg-linear-to-t from-night from-75% to-transparent px-4 pt-7 pb-5">
+        {answer && quiz.nextIn !== null && (
+          <p className="mb-2 text-center text-sm text-mint">
+            {quiz.isLast ? "Your results" : "Next question"} in {quiz.nextIn}...
+          </p>
+        )}
+        <div className="flex gap-3">
           {quiz.canGoBack && (
-            <Button variant="link" onClick={quiz.previous}>
+            <Button variant="outline" className="min-h-15 rounded-2xl" onClick={quiz.previous}>
               Previous
             </Button>
           )}
-        </footer>
-      ) : (
-        <footer className="mt-auto flex items-center justify-between gap-4 pt-4">
           <Button
-            variant="outline"
-            className="min-h-15 min-w-35"
-            disabled={!quiz.canGoBack}
-            onClick={quiz.previous}
-          >
-            Previous
-          </Button>
-          <Button
-            variant="leaf"
-            className="min-h-15 min-w-35"
-            disabled={!quiz.canSubmit}
+            variant={answer ? "gold" : "leaf"}
+            className="min-h-15 flex-1 rounded-2xl"
+            disabled={!answer && !quiz.canSubmit}
             isLoading={quiz.isChecking}
-            onClick={quiz.submit}
+            onClick={answer ? quiz.next : quiz.submit}
           >
-            Submit
+            {answer ? (quiz.isLast ? "See results" : "Next question") : "Submit"}
           </Button>
-        </footer>
-      )}
+        </div>
+      </footer>
 
       <LeaveQuizDialog
         home={home}

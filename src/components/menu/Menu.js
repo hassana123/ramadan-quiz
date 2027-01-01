@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { InstallSheet } from "@/components/install/InstallSheet";
 import { MosqueArt } from "@/components/layout/MosqueArt";
 import { NightScreen } from "@/components/layout/NightScreen";
 import { TopBar } from "@/components/layout/TopBar";
@@ -11,6 +12,7 @@ import { ShareSheet } from "@/components/ui/ShareSheet";
 import { useAdmin } from "@/hooks/useAdmin";
 import { useAuth } from "@/hooks/useAuth";
 import { useDisplayName } from "@/hooks/useDisplayName";
+import { useInstall } from "@/hooks/useInstall";
 import { usePoints } from "@/hooks/usePoints";
 import { useShare } from "@/hooks/useShare";
 import { getAppUrl } from "@/lib/share";
@@ -53,6 +55,7 @@ export function Menu() {
   const name = useDisplayName();
   const points = usePoints();
   const share = useShare();
+  const install = useInstall();
 
   function invite() {
     share.open({
@@ -115,6 +118,11 @@ export function Menu() {
         <button type="button" className={row} onClick={invite}>
           <RowContent icon="invite" name="Invite friends" />
         </button>
+        {install.way && (
+          <button type="button" className={row} onClick={install.open}>
+            <RowContent icon="download" name="Get the app" />
+          </button>
+        )}
         {user && (
           <button type="button" className={row} onClick={signOut}>
             <RowContent icon="undo" name="Sign out" />
@@ -122,6 +130,7 @@ export function Menu() {
         )}
       </nav>
       <ShareSheet {...share.sheet} />
+      <InstallSheet {...install.sheet} />
     </NightScreen>
   );
 }

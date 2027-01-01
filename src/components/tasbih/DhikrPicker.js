@@ -117,7 +117,7 @@ function PickerContent({ chosen, own, onChoose, onAdd, onRemove, onClose }) {
   ].filter(({ list }) => list.length > 0);
 
   return (
-    <div className="flex h-[85dvh] flex-col px-4 pt-5">
+    <div className="flex h-[calc(var(--screen)*0.85)] flex-col px-4 pt-5">
       <SheetTitle onClose={onClose}>Choose a dhikr</SheetTitle>
       <div className="mt-3 min-h-0 flex-1 overflow-y-auto">
         {groups.map(({ title, list, isOwn }, index) => (

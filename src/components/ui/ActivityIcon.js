@@ -33,6 +33,28 @@ const pictures = {
   deed: (
     <path d="M34 47S20 39 20 29.5A7.5 7.5 0 0 1 34 25.5a7.5 7.5 0 0 1 14 4C48 39 34 47 34 47z" className="fill-none stroke-night" strokeWidth="3.4" strokeLinejoin="round" />
   ),
+  hadith: (
+    <>
+      <path d="M22 14h24a4 4 0 0 1 4 4v32a4 4 0 0 1-4 4H22a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4z" className="fill-night" />
+      <path d="M25 33h6l2-9h-7v8h3zM37 33h6l2-9h-7v8h3z" className="fill-star" />
+      <path d="M25 41h18M25 47h11" className="stroke-white" strokeWidth="2.6" strokeLinecap="round" />
+    </>
+  ),
+  friends: (
+    <>
+      <circle cx="45" cy="26" r="6.5" className="fill-star" />
+      <path d="M34 50c0-9 4-14 11-14s11 5 11 14z" className="fill-star" />
+      <circle cx="27" cy="24" r="8" className="fill-night" />
+      <path d="M12 52c0-11 6-17 15-17s15 6 15 17z" className="fill-night" />
+    </>
+  ),
+  badges: (
+    <>
+      <path d="M25 36 20 57l14-7 14 7-5-21z" className="fill-star" />
+      <circle cx="34" cy="28" r="16" className="fill-night" />
+      <path d="m34 18 3 6.300 6.900.900-5 4.800 1.200 6.800L34 33.500l-6.100 3.300 1.200-6.800-5-4.800 6.900-.900z" className="fill-star" />
+    </>
+  ),
 };
 
 export function ActivityIcon({ name, className = "size-17" }) {

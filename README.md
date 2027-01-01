@@ -24,7 +24,7 @@ Without the values the app still runs, and everyone is a guest.
 
 `supabase/reset.sql` clears Hallaly's tables and makes them again. Run the whole file in the SQL Editor.
 
-- It deletes every username, score, chosen Ramadan day, quiz room and activity count, for good.
+- It deletes every username, score, deed, saved progress, chosen Ramadan day, quiz room and activity count, for good.
 - It keeps the sign-in accounts, and the usernames of admins.
 
 The file is made from `supabase/migrations`. After changing a migration, run `npm run db:reset-file`. Once real people play, don't run the reset again: write a new migration and run only that one.
@@ -52,9 +52,17 @@ The app counts visits, page opens, quizzes and shares, for guests too. `/admin/a
 
 ## Scores
 
-The database marks everyone's answers, and the leaderboard adds them up. Guests have a Guest badge there. Their scores belong to a random number on their device, and move to their account when they sign in. Answers that don't get through wait on the device and are sent again the same day. Deeds stay on the device.
+The database marks everyone's answers, and the leaderboard adds them up. Guests have a Guest badge there. Their scores belong to a random number on their device, and move to their account when they sign in. Answers that don't get through wait on the device and are sent again the same day.
 
 A guest can start again as someone new by clearing their browser, so don't give prizes to guests.
+
+## Deeds
+
+A signed-in person's deeds are saved in the `deeds` table, so they are there on every device. Only that person can read them. A guest's deeds stay on their device and move to their account when they sign in. A change made offline waits on the device and is sent later.
+
+## Qur'an, memorization, tasbih and saved hadith
+
+These are saved in the `progress` table in the same private way. Each one is split into small items, such as the pages read on one day, in `src/lib/progress.js`. If two devices change the same item, both changes count: 5 pages on one and 3 on the other make 8. Settings such as the text size and vibration stay on each device.
 
 ## Points and badges
 

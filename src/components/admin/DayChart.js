@@ -75,7 +75,7 @@ export function DayChart({ days, lines }) {
               return (
                 <li key={day} className="relative h-4 flex-1">
                   {isShown && (
-                    <span className="absolute left-1/2 -translate-x-1/2 whitespace-nowrap">
+                    <span className="absolute left-1/2 transform-[translateX(-50%)] whitespace-nowrap">
                       {index === days.length - 1 ? "Today" : formatShortDate(day)}
                     </span>
                   )}

@@ -18,5 +18,6 @@ export const STORAGE_KEYS = {
   memorization: "hallaly:memorization",
   repeat: "hallaly:repeat",
   reader: "hallaly:reader",
+  installClosed: "hallaly:install-closed",
   savedHadith: "hallaly:saved-hadith",
 };

@@ -21,7 +21,7 @@ export function QuizCard() {
 
   return (
     <Card tone="coffee" className="relative isolate overflow-hidden">
-      <Image src={art} alt="" loading="eager" className="absolute right-0 bottom-0 -z-10 max-[359px]:opacity-40" />
+      <Image src={art} alt="" loading="eager" className="absolute right-0 bottom-0 -z-10 max-[374px]:opacity-40" />
       <p className="text-xs font-semibold tracking-wide text-gold uppercase">Today&apos;s quiz</p>
       <h2 className="mt-1 max-w-60 text-[1.4rem] leading-snug font-semibold">
         {quiz.isOn ? "The month of mercy" : "Test your knowledge"}

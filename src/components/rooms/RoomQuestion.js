@@ -1,17 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { NightScreen } from "@/components/layout/NightScreen";
 import { PointsBadge } from "@/components/quiz/PointsBadge";
 import { QuizOption } from "@/components/quiz/QuizOption";
 import { TimerRing } from "@/components/quiz/TimerRing";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { Avatar } from "@/components/ui/Avatar";
 import { CloseButton } from "@/components/ui/CloseButton";
+import { CoinIcon } from "@/components/ui/CoinIcon";
 import { Dialog } from "@/components/ui/Dialog";
 import { useRoomQuestion } from "@/hooks/useRoomQuestion";
+import { cn } from "@/lib/cn";
 import { getRoomMessage } from "@/lib/rooms";
-import { RoomPlayers } from "./RoomPlayers";
+import { RoomRivals } from "./RoomRivals";
+import { RoomScores } from "./RoomScores";
+import { RoomScreen } from "./RoomScreen";
+
+const LETTERS = ["A", "B", "C", "D"];
 
 function getOptionStatus(place, { is_over, correct_choice }, choice) {
   if (!is_over) return place === choice ? "selected" : "idle";
@@ -22,6 +27,24 @@ function getOptionStatus(place, { is_over, correct_choice }, choice) {
 function getResult({ is_my_win, winner }) {
   if (is_my_win) return "You were first! +10 points";
   return winner ? `${winner} was first. +10 points` : "Nobody got this one.";
+}
+
+// Who was first, and what there is to learn from the question.
+function RoundResult({ question, lesson }) {
+  const { is_my_win: isMyWin, winner } = question;
+  return (
+    <div className="rounded-3xl bg-page p-4 text-ink motion-safe:animate-pop">
+      <div className="flex items-center gap-3">
+        {isMyWin && <CoinIcon className="size-11 shrink-0" />}
+        {!isMyWin && winner && <Avatar name={winner} className="size-11 shrink-0" />}
+        <p className="min-w-0 font-heading text-lg leading-6 font-semibold wrap-anywhere text-night">
+          {getResult(question)}
+        </p>
+      </div>
+      {lesson && <p className="mt-2.5 text-sm leading-5.5">{lesson.explanation}</p>}
+      {lesson?.source && <p className="mt-2 text-xs text-muted">{lesson.source}</p>}
+    </div>
+  );
 }
 
 function LeaveDialog({ isOpen, onClose, onLeave }) {
@@ -55,7 +78,6 @@ export function RoomQuestion({ game, onLeave }) {
   const isOpen = opensIn === 0 && text !== null;
   const choice = question.my_choice ?? (actionProblem ? null : tapped);
   const me = players.find(({ is_me }) => is_me);
-  const answered = players.filter(({ has_answered }) => has_answered).length;
 
   function choose(place) {
     setTapped(place);
@@ -63,7 +85,7 @@ export function RoomQuestion({ game, onLeave }) {
   }
 
   return (
-    <NightScreen className="gap-5 pb-6">
+    <RoomScreen className="gap-4 pt-5 pb-6">
       <header className="grid grid-cols-3 items-center">
         <CloseButton label="Leave the game" onClick={() => setIsLeaving(true)} />
         <div className="justify-self-center">
@@ -73,26 +95,46 @@ export function RoomQuestion({ game, onLeave }) {
           <PointsBadge points={me?.points ?? 0} />
         </div>
       </header>
-      <p className="text-sm">
-        Question {question.number} of {question.total}
-      </p>
+      <div
+        role="progressbar"
+        aria-label={`Question ${question.number} of ${question.total}`}
+        aria-valuemin={0}
+        aria-valuemax={question.total}
+        aria-valuenow={question.number}
+        className="flex gap-1"
+      >
+        {Array.from({ length: question.total }, (_, index) => (
+          <span
+            key={index}
+            className={cn("h-1.5 flex-1 rounded-full", index < question.number ? "bg-star" : "bg-white/20")}
+          />
+        ))}
+      </div>
+      {!isOver && <RoomRivals players={players} />}
 
       {!isOpen && !isOver && (
         <div role="status" className="my-auto text-center">
-          <p className="font-heading text-xl">Get ready</p>
-          <p className="font-heading text-8xl font-semibold text-star tabular-nums">
+          <p className="font-heading text-xl">
+            Question {question.number} of {question.total}
+          </p>
+          <p
+            key={opensIn}
+            className="mx-auto mt-6 grid size-44 place-items-center rounded-full border-4 border-star bg-night/60 font-heading text-8xl font-semibold text-star tabular-nums shadow-[0_0_60px_rgb(255_200_0/0.25)] motion-safe:animate-pop"
+          >
             {opensIn || "..."}
           </p>
+          <p className="mt-6 font-heading text-lg text-mint">Get ready</p>
         </div>
       )}
 
       {(isOpen || isOver) && text && (
         <>
-          <h1 className="min-h-20 text-[clamp(1.25rem,6vw,1.65rem)] leading-snug">{text.question}</h1>
+          <h1 className="grid min-h-24 place-items-center rounded-3xl bg-hill-dark/70 px-4 py-4 text-center text-[clamp(1.15rem,5.4vw,1.5rem)] leading-snug">{text.question}</h1>
           <div className="space-y-4">
-            {text.options.map((option) => (
+            {text.options.map((option, index) => (
               <QuizOption
                 key={option.place}
+                letter={LETTERS[index]}
                 status={getOptionStatus(option.place, question, choice)}
                 disabled={isOver || choice !== null || closesIn === 0}
                 onClick={() => choose(option.place)}
@@ -103,16 +145,11 @@ export function RoomQuestion({ game, onLeave }) {
           </div>
           <div role="status">
             {isOver ? (
-              <Card tone="mist" className="motion-safe:animate-pop">
-                <p className="font-bold text-night">{getResult(question)}</p>
-                {lesson && <p className="mt-1 text-sm leading-5.5">{lesson.explanation}</p>}
-                {lesson?.source && <p className="mt-2 text-xs">{lesson.source}</p>}
-              </Card>
+              <RoundResult question={question} lesson={lesson} />
             ) : (
               <p className="min-h-10 text-center text-sm text-mint">
                 {actionProblem && `${getRoomMessage(actionProblem)} `}
-                {choice !== null && "Your answer is in. "}
-                {answered > 0 && `${answered} of ${players.length} answered.`}
+                {choice !== null && "Your answer is in. Waiting for the others..."}
               </p>
             )}
           </div>
@@ -124,10 +161,10 @@ export function RoomQuestion({ game, onLeave }) {
           <p className="mb-3 text-center text-sm text-mint">
             {question.number === question.total ? "Final results" : "Next question"} in {nextIn}...
           </p>
-          <RoomPlayers players={players} showsPoints />
+          <RoomScores players={players} />
         </section>
       )}
       <LeaveDialog isOpen={isLeaving} onClose={() => setIsLeaving(false)} onLeave={onLeave} />
-    </NightScreen>
+    </RoomScreen>
   );
 }

@@ -11,7 +11,7 @@ export function TimerRing({ secondsLeft, totalSeconds }) {
       aria-label={`${secondsLeft} seconds left`}
       className="relative grid size-13 place-items-center"
     >
-      <svg viewBox="0 0 52 52" className="absolute inset-0 -rotate-90" aria-hidden="true">
+      <svg viewBox="0 0 52 52" className="absolute inset-0 transform-[rotate(-90deg)]" aria-hidden="true">
         <circle cx="26" cy="26" r={RADIUS} fill="none" stroke={share > 0 ? "currentColor" : "#ff8a80"} strokeOpacity={share > 0 ? 0.25 : 1} strokeWidth="3" />
         {share > 0 && (
           <circle

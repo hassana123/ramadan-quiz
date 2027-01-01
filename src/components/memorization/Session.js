@@ -9,6 +9,7 @@ import { Pager } from "@/components/ui/Pager";
 import { useMemorizeSession } from "@/hooks/useMemorizeSession";
 import { useQueryParam } from "@/hooks/useQueryParam";
 import { useSurahTexts } from "@/hooks/useSurahTexts";
+import { useAuth } from "@/hooks/useAuth";
 import { useToday } from "@/hooks/useToday";
 import { TIPS } from "@/lib/memorization";
 import { getSurah } from "@/lib/quran";
@@ -127,10 +128,11 @@ function Practice({ surah, isReview }) {
 // The address says which surah: /memorization/session?surah=112 (add &review=1 to review it).
 export function Session() {
   const today = useToday();
+  const { isLoading } = useAuth(); // whose progress it is
   const surah = getSurah(Number(useQueryParam("surah")));
   const isReview = useQueryParam("review") === "1";
 
-  if (!today) return <SessionScreen title="Memorization" />;
+  if (!today || isLoading) return <SessionScreen title="Memorization" />;
   if (!surah) {
     return (
       <SessionScreen title="Memorization">

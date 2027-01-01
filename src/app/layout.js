@@ -33,6 +33,8 @@ export const metadata = {
   metadataBase: new URL("https://hallaly.vercel.app"),
   title: { default: "Hallaly", template: "%s | Hallaly" },
   description,
+  // The name under the icon on an iPhone's home screen.
+  appleWebApp: { title: "Hallaly", statusBarStyle: "default" },
   openGraph: {
     title: "Hallaly",
     description,

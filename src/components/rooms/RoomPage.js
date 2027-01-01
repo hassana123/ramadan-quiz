@@ -1,7 +1,6 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { NightScreen } from "@/components/layout/NightScreen";
 import { Button } from "@/components/ui/Button";
 import { useQueryParam } from "@/hooks/useQueryParam";
 import { useRoom } from "@/hooks/useRoom";
@@ -11,6 +10,7 @@ import { RoomGate } from "./RoomGate";
 import { RoomLobby } from "./RoomLobby";
 import { RoomQuestion } from "./RoomQuestion";
 import { RoomResults } from "./RoomResults";
+import { RoomScreen } from "./RoomScreen";
 
 const screens = { lobby: RoomLobby, playing: RoomQuestion, finished: RoomResults };
 
@@ -39,14 +39,14 @@ function OpenRoom({ code }) {
     );
   }
   return (
-    <NightScreen className="items-center justify-center gap-6 text-center">
+    <RoomScreen className="items-center justify-center gap-6 text-center">
       <p role="status">{problem ? getRoomMessage(problem) : "Opening the room..."}</p>
       {problem && (
         <Button fullWidth href="/rooms">
           Go back
         </Button>
       )}
-    </NightScreen>
+    </RoomScreen>
   );
 }
 

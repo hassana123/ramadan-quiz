@@ -2,8 +2,8 @@
 -- Made by "npm run db:reset-file" from supabase/reset-start.sql and supabase/migrations.
 -- Run the whole file in the Supabase SQL Editor. It can be run again at any time.
 --
--- It permanently deletes every username, score, chosen Ramadan day, quiz room
--- and activity count.
+-- It permanently deletes every username, score, deed, saved progress, chosen Ramadan
+-- day, quiz room and activity count.
 -- It keeps the sign-in accounts. It also keeps the usernames of admins, so you stay an admin.
 
 begin;
@@ -29,7 +29,7 @@ $$;
 -- Deletes Hallaly's own tables and functions, and nothing else.
 drop view if exists public.all_scores, public.all_players;
 drop table if exists
-  public.extra_games, public.app_activity, public.guest_scores, public.guest_players,
+  public.progress, public.deeds, public.extra_games, public.app_activity, public.guest_scores, public.guest_players,
   public.quiz_room_players, public.quiz_rooms, public.quiz_scores, public.ramadan_seasons,
   public.quiz_answer_key, public.ramadan_quiz_days, public.admins, public.demo_players,
   public.profiles

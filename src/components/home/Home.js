@@ -1,8 +1,10 @@
 "use client";
 
+import { InstallSheet } from "@/components/install/InstallSheet";
 import { SheetScreen } from "@/components/layout/SheetScreen";
 import { Slideshow } from "@/components/ui/Slideshow";
 import { useDisplayName } from "@/hooks/useDisplayName";
+import { useInstall } from "@/hooks/useInstall";
 import { usePoints } from "@/hooks/usePoints";
 import { useOpenInvite } from "@/hooks/useRoomInvite";
 import { useQuizResults } from "@/hooks/useQuizResults";
@@ -21,6 +23,7 @@ export function Home() {
   const today = useToday();
   const name = useDisplayName();
   const points = usePoints();
+  const install = useInstall({ opensByItself: true });
   const { completedDays } = useQuizResults();
 
   return (
@@ -45,6 +48,7 @@ export function Home() {
       <FeatureGrid />
       <div className="min-h-55">{today && <HadithCard hadith={getHadith(today)} />}</div>
       <TopPlayers />
+      <InstallSheet {...install.sheet} />
     </SheetScreen>
   );
 }

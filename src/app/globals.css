@@ -1,5 +1,20 @@
 @import "tailwindcss";
 
+/* Short phones, such as a Galaxy S8 with the browser's bars showing: short:mt-2 */
+@custom-variant short (@media (max-height: 42.5rem));
+
+/*
+  The height of the screen. Use h-(--screen) instead of h-dvh, which older phones don't know.
+*/
+:root {
+  --screen: 100vh;
+}
+@supports (height: 100dvh) {
+  :root {
+    --screen: 100dvh;
+  }
+}
+
 /*
   Every Hallaly colour, taken from the app screens.
   Change a value here and the whole app follows.
@@ -105,6 +120,17 @@
     from, to { transform: scale(0.75); opacity: 0.5; }
     40% { transform: scale(1.15); opacity: 1; }
   }
+  --animate-float: float 6s ease-in-out infinite;
+  @keyframes float {
+    50% { transform: translateY(-0.4rem); }
+  }
+  /* Stars falling once, when someone wins a game with friends. */
+  --animate-fall: fall 3.2s ease-in both;
+  @keyframes fall {
+    from { opacity: 0; transform: translateY(-2rem); }
+    15% { opacity: 1; }
+    to { opacity: 0; transform: translateY(70vh) rotate(300deg); }
+  }
   /* A lantern moving in a light wind. */
   --animate-sway: sway 6s ease-in-out infinite;
   @keyframes sway {
@@ -130,6 +156,11 @@
     radial-gradient(circle at 50% 100%, var(--ring)) 0 0 / 36px 18px,
     radial-gradient(circle at 50% 100%, var(--ring)) 18px 9px / 36px 18px,
     linear-gradient(var(--color-hadith-top), var(--color-hadith-bottom));
+}
+
+/* Faint eight-pointed stars, as on tiled walls. Behind the games with friends. */
+@utility bg-star-tiles {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke='white' stroke-opacity='.09'%3E%3Cpath d='M20 20h32v32H20zM36 13.400 58.600 36 36 58.600 13.400 36zM36 0v13.400M36 58.600V72M0 36h13.400M58.600 36H72'/%3E%3C/svg%3E");
 }
 
 body {

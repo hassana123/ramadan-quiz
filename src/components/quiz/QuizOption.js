@@ -15,10 +15,19 @@ const marks = {
   wrong: <Icon name="cross" className="size-6 [stroke-width:2.5]" />,
 };
 
+const letterLooks = {
+  idle: "bg-night text-star",
+  selected: "bg-leaf-dark text-white",
+  correct: "bg-white/20",
+  wrong: "bg-white/20",
+  dimmed: "bg-white/15",
+};
+
 const spoken = { correct: "Correct answer", wrong: "Wrong answer" };
 
 // status: "idle", "selected", "correct", "wrong", or "dimmed" for the rest after answering
-export function QuizOption({ status = "idle", children, ...props }) {
+// letter: an optional A, B, C or D in front.
+export function QuizOption({ status = "idle", letter, children, ...props }) {
   return (
     <button
       type="button"
@@ -30,6 +39,13 @@ export function QuizOption({ status = "idle", children, ...props }) {
       )}
       {...props}
     >
+      {letter && (
+        <span aria-hidden="true" className="absolute inset-y-0 left-3.5 grid place-items-center">
+          <span className={cn("grid size-9 place-items-center rounded-full font-heading", letterLooks[status])}>
+            {letter}
+          </span>
+        </span>
+      )}
       {children}
       {marks[status] && (
         <span aria-hidden="true" className="absolute inset-y-0 right-4 grid place-items-center">

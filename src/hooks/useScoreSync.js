@@ -6,7 +6,9 @@ import { getRamadanQuizDay } from "@/lib/ramadanQuiz";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { claimGuest } from "@/services/guest";
 import { fetchMyScores } from "@/services/scores";
+import { syncProgress } from "@/services/progressStore";
 import { useAuth } from "./useAuth";
+import { useDeeds } from "./useDeeds";
 import { useExtraGames } from "./useExtraGames";
 import { useQuizResults } from "./useQuizResults";
 import { useSaveAnswers } from "./useSaveAnswers";
@@ -32,7 +34,7 @@ function toResults(scores) {
 }
 
 // Sends answers that didn't get through. For an account, it also moves over the scores they
-// got as a guest, and brings the account's scores to this device.
+// got as a guest, and brings the account's scores, deeds and progress to this device.
 // Runs when someone signs in or opens the app, and when their connection comes back.
 export function useScoreSync() {
   const { user, isGuest } = useAuth();
@@ -40,6 +42,7 @@ export function useScoreSync() {
   const { matchAccount } = useQuizResults();
   const { sendWaiting } = useSaveAnswers();
   const { sync: syncExtraGames } = useExtraGames();
+  const { sync: syncDeeds } = useDeeds();
   const userId = user?.id;
 
   const sync = useEffectEvent(async (isCurrent) => {
@@ -49,6 +52,15 @@ export function useScoreSync() {
     const scores = await fetchMyScores().catch(() => null); // offline: keep what's here
     if (scores && isCurrent()) matchAccount(toResults(scores));
     await syncExtraGames(isCurrent);
+    await syncDeeds(isCurrent);
+    await syncProgress(userId, isCurrent);
+  });
+
+  // Someone may have used another device while this page was in the background.
+  const refresh = useEffectEvent(async (isCurrent) => {
+    if (!userId || document.visibilityState !== "visible") return;
+    await syncDeeds(isCurrent);
+    await syncProgress(userId, isCurrent);
   });
 
   const isReady = Boolean((userId || isGuest) && isSupabaseConfigured && today);
@@ -56,10 +68,13 @@ export function useScoreSync() {
     if (!isReady) return;
     let isMounted = true;
     const run = () => sync(() => isMounted);
+    const comeBack = () => refresh(() => isMounted);
     run();
+    document.addEventListener("visibilitychange", comeBack);
     window.addEventListener("online", run);
     return () => {
       isMounted = false;
+      document.removeEventListener("visibilitychange", comeBack);
       window.removeEventListener("online", run);
     };
   }, [isReady, userId]);
