@@ -19,6 +19,25 @@ export function fetchSurahText(number) {
   return loaded.get(number);
 }
 
+let meanings = null;
+
+async function loadMeanings() {
+  const response = await fetch("/quran-text/meanings.json");
+  if (!response.ok) throw new Error("The meanings didn't load");
+  const { verses } = await response.json();
+  return verses;
+}
+
+// The meaning of every verse, for searching. Made by scripts/make-meanings.mjs.
+// verses[surah - 1][verse - 1] is [meaning] or [meaning, notes]
+export function fetchMeanings() {
+  meanings ??= loadMeanings().catch((error) => {
+    meanings = null; // so it can be tried again
+    throw error;
+  });
+  return meanings;
+}
+
 // One verse read by Mahmoud Khalil al-Husary, streamed from AlQuran Cloud.
 export function getVerseAudioUrl(surahNumber, verse) {
   return `https://cdn.islamic.network/quran/audio/64/ar.husary/${getVerseNumber(surahNumber, verse)}.mp3`;

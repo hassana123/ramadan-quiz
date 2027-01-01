@@ -1,23 +1,27 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import { SheetScreen } from "@/components/layout/SheetScreen";
 import { TopBar } from "@/components/layout/TopBar";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Pager } from "@/components/ui/Pager";
-import { useQueryParam } from "@/hooks/useQueryParam";
 import { useQuranReader } from "@/hooks/useQuranReader";
 import { useReaderSettings } from "@/hooks/useReaderSettings";
 import { useSwipe } from "@/hooks/useSwipe";
 import { useAuth } from "@/hooks/useAuth";
 import { useToday } from "@/hooks/useToday";
+import { useBookmarks } from "@/hooks/useBookmarks";
+import { useListening } from "@/hooks/useListening";
 import { cn } from "@/lib/cn";
 import { PAGES } from "@/lib/quran";
 import { getPageJuz } from "@/lib/reader";
+import { ListenBar } from "./ListenBar";
 import { PageText } from "./PageText";
 import { ReaderSettings } from "./ReaderSettings";
 import { Sources } from "./Sources";
+import { VerseSheet } from "./VerseSheet";
 
 const TRACKER = "/quran";
 const PAGE_NAMES = Array.from({ length: PAGES }, (_, index) => `Page ${index + 1}`);
@@ -98,8 +102,11 @@ function Finished() {
   );
 }
 
-function Reader({ openPage, openSurah }) {
+function Reader({ openPage, openSurah, openVerse }) {
   const reader = useQuranReader(openPage);
+  const listening = useListening({ page: reader.page, onTurnPage: reader.goTo });
+  const { isSaved, toggle } = useBookmarks();
+  const [tapped, setTapped] = useState(null);
   const [settings, changeSettings] = useReaderSettings();
   const [isEditing, setIsEditing] = useState(false);
   const { page, turn, sections, status, texts } = reader;
@@ -110,8 +117,24 @@ function Reader({ openPage, openSurah }) {
     onLeft: () => page > 1 && reader.goTo(page - 1),
   });
 
+  const heard = listening.verse && `${listening.verse.surah.number}:${listening.verse.verse}`;
+  const linked = openVerse ? `${openSurah}:${openVerse}` : null;
+  const current = heard ?? linked;
+
+  function listen(from) {
+    window.history.replaceState(null, "", `?page=${page}`); // the verse someone came for is done
+    listening.start(from);
+  }
+
+  // Keeps the verse someone hears, or came for, on the screen.
+  useEffect(() => {
+    if (status === "ready" && current) {
+      document.getElementById(`verse-${current}`)?.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
+  }, [status, page, current]);
+
   // A surah can start halfway down the page it was opened on.
-  const isLowerDown = page === openPage && sections[0].surah.number !== openSurah;
+  const isLowerDown = Boolean(openSurah) && !openVerse && sections[0].surah.number !== openSurah;
   useEffect(() => {
     if (status === "ready" && isLowerDown) {
       document.getElementById(`surah-${openSurah}`)?.scrollIntoView();
@@ -169,19 +192,45 @@ function Reader({ openPage, openSurah }) {
           {status === "ready" && (
             <>
               <div key={page} className={cn("touch-pan-y", turns[turn])} {...swipe}>
-                <PageText sections={sections} texts={texts} settings={settings} />
+                <PageText sections={sections} texts={texts} settings={settings} marks={{ current, isSaved, onOpen: setTapped }} />
                 <p aria-hidden="true" className="mt-3 text-center text-xs opacity-70">
-                  Swipe right for the next page
+                  Swipe right for the next page. Tap a verse to listen or save it.
                 </p>
               </div>
-              <Sources hasAudio={false} />
+              <Sources hasTransliteration={false} />
               <div className="sticky bottom-0 -mx-4 mt-auto bg-linear-to-t from-(--paper) from-75% to-transparent px-4 pt-6 pb-5">
-                <PageActions reader={reader} variant={variant} />
+                {listening.verse && <ListenBar listening={listening} />}
+                <div className="flex items-end gap-3">
+                  {!listening.verse && (
+                    <button
+                      type="button"
+                      aria-label="Listen to this page"
+                      onClick={() => listen({ surah: sections[0].surah, verse: sections[0].from })}
+                      className="grid size-13 shrink-0 place-items-center rounded-full bg-star text-night shadow-[0_4px_0_var(--color-coin-dark)] focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-(--sign) active:translate-y-0.5"
+                    >
+                      <Icon name="play" filled />
+                    </button>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <PageActions reader={reader} variant={variant} />
+                  </div>
+                </div>
               </div>
             </>
           )}
         </>
       )}
+      <audio {...listening.audioProps} />
+      <VerseSheet
+        verse={tapped}
+        isSaved={Boolean(tapped) && isSaved(`${tapped.surah.number}:${tapped.verse}`)}
+        onSave={() => toggle(`${tapped.surah.number}:${tapped.verse}`)}
+        onListen={() => {
+          listen({ surah: tapped.surah, verse: tapped.verse });
+          setTapped(null);
+        }}
+        onClose={() => setTapped(null)}
+      />
       <ReaderSettings
         isOpen={isEditing}
         onClose={() => setIsEditing(false)}
@@ -192,13 +241,23 @@ function Reader({ openPage, openSurah }) {
   );
 }
 
-// Opens the next page to read, or the one in the address: /quran/read?page=604&surah=112
-export function QuranReader() {
+const Opening = () => <SheetScreen header={<TopBar title="Qur'an" href={TRACKER} />} />;
+
+// Opens the next page to read, or the one in the address: /quran/read?page=604&surah=112&verse=2
+function OpenReader() {
   const today = useToday();
   const { isLoading } = useAuth(); // whose progress it is
-  const openPage = Number(useQueryParam("page"));
-  const openSurah = Number(useQueryParam("surah"));
+  const address = useSearchParams();
+  const [openPage, openSurah, openVerse] = ["page", "surah", "verse"].map((name) => Number(address.get(name)));
 
-  if (!today || isLoading) return <SheetScreen header={<TopBar title="Qur'an" href={TRACKER} />} />;
-  return <Reader openPage={openPage} openSurah={openSurah} />;
+  if (!today || isLoading) return <Opening />;
+  return <Reader openPage={openPage} openSurah={openSurah} openVerse={openVerse} />;
+}
+
+export function QuranReader() {
+  return (
+    <Suspense fallback={<Opening />}>
+      <OpenReader />
+    </Suspense>
+  );
 }

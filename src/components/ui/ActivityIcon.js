@@ -40,6 +40,38 @@ const pictures = {
       <path d="M25 41h18M25 47h11" className="stroke-white" strokeWidth="2.6" strokeLinecap="round" />
     </>
   ),
+  prayer: (
+    <>
+      <path d="M12 46a22 22 0 0 1 44 0" className="fill-none stroke-night" strokeWidth="3.2" strokeDasharray="0.1 6.5" strokeLinecap="round" />
+      <path d="M25 46a9 9 0 0 1 18 0z" className="fill-star" />
+      <path d="M34 32v-4M23.5 36l-2.800-2.800M44.500 36l2.800-2.800" className="stroke-star" strokeWidth="3" strokeLinecap="round" />
+      <path d="M12 47.500h44M20 54h28" className="stroke-night" strokeWidth="3.6" strokeLinecap="round" />
+    </>
+  ),
+  qibla: (
+    <>
+      <circle cx="34" cy="34" r="20" className="fill-night" />
+      <circle cx="34" cy="34" r="15.500" className="fill-none stroke-white/35" strokeWidth="1.5" strokeDasharray="1 4" />
+      <path d="M34 19 40 34H28z" className="fill-star" />
+      <path d="M34 49 28 34h12z" className="fill-white" />
+      <circle cx="34" cy="34" r="2.6" className="fill-night" />
+    </>
+  ),
+  fasting: (
+    <>
+      <path d="M43 42A17 17 0 1 1 30 15a14 14 0 0 0 13 27z" className="fill-star" />
+      <path d="M18 46h34c0 7-7 11-17 11s-17-4-17-11z" className="fill-night" />
+      <ellipse cx="44" cy="41" rx="6.500" ry="4" transform="rotate(14 44 41)" className="fill-coin-dark" />
+      <ellipse cx="35" cy="43" rx="6.500" ry="4" transform="rotate(-12 35 43)" className="fill-coffee" />
+    </>
+  ),
+  dua: (
+    <>
+      <path d="M33 54c-10 0-17-5-18-15l-1-15c0-3 4-3.500 5-.500l3 11 1-15c.300-3.300 5-3.300 5.200 0L30 36c2 2 3 5 3 8z" className="fill-night" />
+      <path d="M35 54c10 0 17-5 18-15l1-15c0-3-4-3.500-5-.500l-3 11-1-15c-.300-3.300-5-3.300-5.200 0L38 36c-2 2-3 5-3 8z" className="fill-leaf-dark" />
+      <path d="m34 10 1.600 4.400L40 16l-4.400 1.600L34 22l-1.600-4.400L28 16l4.400-1.600z" className="fill-star" />
+    </>
+  ),
   friends: (
     <>
       <circle cx="45" cy="26" r="6.5" className="fill-star" />

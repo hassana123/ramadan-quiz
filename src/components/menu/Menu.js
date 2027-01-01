@@ -11,6 +11,7 @@ import { Icon } from "@/components/ui/Icon";
 import { ShareSheet } from "@/components/ui/ShareSheet";
 import { useAdmin } from "@/hooks/useAdmin";
 import { useAuth } from "@/hooks/useAuth";
+import { useCanSeeDuas } from "@/hooks/useCanSeeDuas";
 import { useDisplayName } from "@/hooks/useDisplayName";
 import { useInstall } from "@/hooks/useInstall";
 import { usePoints } from "@/hooks/usePoints";
@@ -19,10 +20,14 @@ import { getAppUrl } from "@/lib/share";
 
 // Only shown to admins. Everyone else is also turned away on the page itself.
 const adminLink = { name: "Admin", icon: "chart", href: "/admin" };
+const duasLink = { name: "Duas", icon: "hands", href: "/duas" };
 
 // The places that aren't on the bar at the bottom.
 // Give a link an href when its screen is ready.
 const links = [
+  { name: "Prayer times", icon: "clock", href: "/prayers" },
+  { name: "Qibla", icon: "compass", href: "/qibla" },
+  { name: "Fasting", icon: "moon", href: "/fasting" },
   { name: "Ramadan quiz", icon: "calendar", href: "/quiz/ramadan" },
   { name: "Play with friends", icon: "people", href: "/rooms" },
   { name: "Badges", icon: "trophy", href: "/badges" },
@@ -30,6 +35,7 @@ const links = [
   { name: "Tasbih", icon: "beads", href: "/tasbih" },
   { name: "Daily deeds", icon: "heart", href: "/deeds" },
   { name: "Daily hadith", icon: "quote", href: "/hadith" },
+  { name: "Reminders", icon: "bell", href: "/reminders" },
 ];
 
 const row =
@@ -52,6 +58,7 @@ function RowContent({ icon, name, isReady = true }) {
 export function Menu() {
   const { user, isGuest, signOut } = useAuth();
   const { isAdmin } = useAdmin();
+  const canSeeDuas = useCanSeeDuas();
   const name = useDisplayName();
   const points = usePoints();
   const share = useShare();
@@ -104,7 +111,7 @@ export function Menu() {
       )}
 
       <nav aria-label="More" className="mt-5">
-        {(isAdmin ? [...links, adminLink] : links).map(({ name: linkName, icon, href }) =>
+        {[...links, ...(canSeeDuas ? [duasLink] : []), ...(isAdmin ? [adminLink] : [])].map(({ name: linkName, icon, href }) =>
           href ? (
             <Link key={linkName} href={href} className={row}>
               <RowContent icon={icon} name={linkName} />
@@ -123,6 +130,9 @@ export function Menu() {
             <RowContent icon="download" name="Get the app" />
           </button>
         )}
+        <Link href="/privacy" className={row}>
+          <RowContent icon="shield" name="Privacy" />
+        </Link>
         {user && (
           <button type="button" className={row} onClick={signOut}>
             <RowContent icon="undo" name="Sign out" />

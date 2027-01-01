@@ -1,0 +1,428 @@
+{
+  "groups": [
+    {
+      "id": "morning",
+      "title": "Morning",
+      "detail": "After Fajr",
+      "duas": [
+        "kursi",
+        "ikhlas",
+        "falaq",
+        "nas",
+        "morning-life",
+        "sayyid",
+        "protect",
+        "pleased",
+        "health",
+        "living",
+        "tasbih"
+      ]
+    },
+    {
+      "id": "evening",
+      "title": "Evening",
+      "detail": "After Asr",
+      "duas": [
+        "kursi",
+        "ikhlas",
+        "falaq",
+        "nas",
+        "evening-life",
+        "sayyid",
+        "protect",
+        "pleased",
+        "refuge",
+        "health",
+        "living",
+        "tasbih"
+      ]
+    },
+    {
+      "id": "fasting",
+      "title": "Fasting",
+      "detail": "Iftar and the last ten nights",
+      "duas": [
+        "iftar",
+        "host",
+        "qadr"
+      ]
+    },
+    {
+      "id": "travel",
+      "title": "Travel",
+      "detail": "From leaving to coming back",
+      "duas": [
+        "leaving",
+        "journey",
+        "stop",
+        "farewell",
+        "back"
+      ]
+    },
+    {
+      "id": "illness",
+      "title": "Illness",
+      "detail": "For you, or someone you visit",
+      "duas": [
+        "pain",
+        "health",
+        "ayyub",
+        "visit",
+        "comfort"
+      ]
+    },
+    {
+      "id": "worry",
+      "title": "Worry",
+      "detail": "When your heart is heavy",
+      "duas": [
+        "worry",
+        "distress",
+        "yunus",
+        "mercy",
+        "enough",
+        "ease"
+      ]
+    },
+    {
+      "id": "sleep",
+      "title": "Sleep",
+      "detail": "Before bed and on waking",
+      "duas": [
+        "kursi",
+        "sleep-side",
+        "sleep-life",
+        "sleep-trust",
+        "wake"
+      ]
+    }
+  ],
+  "duas": [
+    {
+      "id": "kursi",
+      "title": "Ayat al-Kursi",
+      "arabic": "ٱللَّهُ لَآ إِلَـٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌۭ وَلَا نَوْمٌۭ ۚ لَّهُۥ مَا فِى ٱلسَّمَـٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍۢ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَـٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ",
+      "transliteration": "Allahu la ilaha illa huwa, al-hayyul-qayyum. La ta'khudhuhu sinatun wa la nawm. Lahu ma fis-samawati wa ma fil-ard. Man dhal-ladhi yashfa'u 'indahu illa bi-idhnih. Ya'lamu ma bayna aydihim wa ma khalfahum, wa la yuhituna bishay'in min 'ilmihi illa bima sha'. Wasi'a kursiyyuhus-samawati wal-ard, wa la ya'uduhu hifdhuhuma, wa huwal-'aliyyul-'adhim.",
+      "meaning": "Allah: none has the right to be worshiped except Him, the Ever-Living[1], All-Sustaining[2]. Neither drowsiness nor sleep overtakes Him[3]. To Him belongs all that is in the heavens and all that is on earth. Who is there that can intercede with Him except with His permission? He knows what was before them and what will be after them[4], while they encompass nothing of His knowledge, except what He wills. His Kursī [i.e., footstool][5] extends over the heavens and earth, and the safeguarding of both does not weary Him, for He is the Most High[6], the Most Great[7].[8]",
+      "source": "Qur'an 2:255",
+      "times": 1,
+      "quran": "2:255",
+      "notes": "[1] Whose life is perfect, complete, and eternal, without beginning or end.\n [2] Dependent on none for His existence while being the sustainer of all created beings.\n [3] Dozing off and falling asleep are natural to all creation, which is inherently frail, whereas Allah is free from them by virtue of His perfect life and sustaining power.\n [4] Allah’s knowledge encompasses every aspect of His creations in the past, present and future.\n [5] Chair or footstool. It is not to be confused with al-‘Arsh (the Throne), which is far higher and greater than al-Kursī.\n [6] Above all of His creations and superior to them in essence, rank, and position.\n [7] Whose greatness is unlimited, beyond description or imagination.\n [8] This verse is known as Āyat al-Kursī, lit. The verse of the Footstool. It is the greatest verse in the Qur’an."
+    },
+    {
+      "id": "ikhlas",
+      "title": "Surah al-Ikhlas",
+      "arabic": "قُلْ هُوَ ٱللَّهُ أَحَدٌ ۝١ ٱللَّهُ ٱلصَّمَدُ ۝٢ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝٣ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ ۝٤",
+      "transliteration": "Qul huwa Allahu ahad. Allahus-samad. Lam yalid wa lam yulad. Wa lam yakun lahu kufuwan ahad.",
+      "meaning": "1. Say, “He is Allah, the One[1]; 2. Allah, the Eternal Refuge[1]. 3. He neither begets nor is He begotten, 4. and there is none comparable to Him[1].”",
+      "source": "Qur'an 112, Abu Dawud 5082",
+      "times": 3,
+      "quran": "112:1",
+      "notes": "Verse 1\n[1] He is Alone, without a partner, indivisible and distinct from all else. The only true deity, unique in His essence, attributes, and actions.\n\nVerse 2\n[1] He is absolute, perfect, complete, self-sufficient; the one eternally and constantly required and sought; all existence depend upon Him; all matters ultimately return to Him.\n\nVerse 4\n[1] The Prophet (ﷺ) says that reading this surah (surat al-Ikhlās) equals reading one third of the Qur’an. [Al-Bukhārī: 5013, Muslim: 811]"
+    },
+    {
+      "id": "falaq",
+      "title": "Surah al-Falaq",
+      "arabic": "قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ ۝١ مِن شَرِّ مَا خَلَقَ ۝٢ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝٣ وَمِن شَرِّ ٱلنَّفَّـٰثَـٰتِ فِى ٱلْعُقَدِ ۝٤ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ ۝٥",
+      "transliteration": "Qul a'udhu birabbil-falaq. Min sharri ma khalaq. Wa min sharri ghasiqin idha waqab. Wa min sharrin-naffathati fil-'uqad. Wa min sharri hasidin idha hasad.",
+      "meaning": "1. Say, “I seek refuge with the Lord of the daybreak, 2. from the harm of all that He has created; 3. from the harm of darkening [night] when it spreads around, 4. from the harm of the sorceresses[1] who blow on knots, 5. and from the harm of the envier when he envies.”",
+      "source": "Qur'an 113, Abu Dawud 5082",
+      "times": 3,
+      "quran": "113:1",
+      "notes": "Verse 4\n[1] i.e., magicians."
+    },
+    {
+      "id": "nas",
+      "title": "Surah an-Nas",
+      "arabic": "قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ ۝١ مَلِكِ ٱلنَّاسِ ۝٢ إِلَـٰهِ ٱلنَّاسِ ۝٣ مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ۝٤ ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ ۝٥ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ ۝٦",
+      "transliteration": "Qul a'udhu birabbin-nas. Malikin-nas. Ilahin-nas. Min sharril-waswasil-khannas. Alladhi yuwaswisu fi sudurin-nas. Minal-jinnati wan-nas.",
+      "meaning": "1. Say, “I seek refuge with the Lord of mankind, 2. the Sovereign of mankind[1], 3. the God of mankind, 4. from the harm of the retreating whisperer[1], 5. who whispers into the hearts of mankind, 6. from among jinn and mankind[1].”",
+      "source": "Qur'an 114, Abu Dawud 5082",
+      "times": 3,
+      "quran": "114:1",
+      "notes": "Verse 2\n[1] i.e., the King of mankind.\n\nVerse 4\n[1] Which disappears when one remembers Allah.\n\nVerse 6\n[1] Evil prompters and whisperers can be from jinn or from men."
+    },
+    {
+      "id": "morning-life",
+      "title": "Entering the morning",
+      "arabic": "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
+      "transliteration": "Allahumma bika asbahna, wa bika amsayna, wa bika nahya, wa bika namutu, wa ilaykan-nushur.",
+      "meaning": "O Allah, by You we enter the morning and by You we enter the evening. By You we live and by You we die, and to You is the resurrection.",
+      "source": "Tirmidhi 3391, Abu Dawud 5068",
+      "times": 1
+    },
+    {
+      "id": "evening-life",
+      "title": "Entering the evening",
+      "arabic": "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيْرُ",
+      "transliteration": "Allahumma bika amsayna, wa bika asbahna, wa bika nahya, wa bika namutu, wa ilaykal-masir.",
+      "meaning": "O Allah, by You we enter the evening and by You we enter the morning. By You we live and by You we die, and to You is the return.",
+      "source": "Tirmidhi 3391, Abu Dawud 5068",
+      "times": 1
+    },
+    {
+      "id": "sayyid",
+      "title": "The best way to ask forgiveness",
+      "arabic": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنوبَ إِلاَّ أَنْتَ",
+      "transliteration": "Allahumma anta rabbi, la ilaha illa anta, khalaqtani wa ana 'abduka, wa ana 'ala 'ahdika wa wa'dika mastata'tu. A'udhu bika min sharri ma sana'tu, abu'u laka bini'matika 'alayya, wa abu'u bidhanbi, faghfir li, fa innahu la yaghfirudh-dhunuba illa anta.",
+      "meaning": "O Allah, You are my Lord. There is no god but You. You created me and I am Your servant, and I keep my covenant and promise to You as best I can. I seek refuge in You from the evil I have done. I admit Your favour upon me, and I admit my sin, so forgive me. None forgives sins but You.",
+      "source": "Bukhari 6306",
+      "times": 1
+    },
+    {
+      "id": "protect",
+      "title": "Protection from harm",
+      "arabic": "بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلاَ فِي السّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+      "transliteration": "Bismillahil-ladhi la yadurru ma'asmihi shay'un fil-ardi wa la fis-sama'i, wa huwas-sami'ul-'alim.",
+      "meaning": "In the name of Allah, with whose name nothing on earth or in the heavens can cause harm. He is the All-Hearing, the All-Knowing.",
+      "source": "Tirmidhi 3388, Abu Dawud 5088",
+      "times": 3
+    },
+    {
+      "id": "pleased",
+      "title": "Pleased with Allah as Lord",
+      "arabic": "رَضِيتُ بِاللَّهِ رَبَّاً، وَبِالْإِسْلاَمِ دِيناً، وَبِمُحَمَّدٍ صلى الله عليه وسلم نَبِيّاً",
+      "transliteration": "Raditu billahi rabba, wa bil-islami dina, wa bi-Muhammadin (sallallahu 'alayhi wa sallam) nabiyya.",
+      "meaning": "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad (ﷺ) as my Prophet.",
+      "source": "Abu Dawud 5072, Tirmidhi 3389",
+      "times": 3
+    },
+    {
+      "id": "living",
+      "title": "Asking Allah to set things right",
+      "arabic": "يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغيثُ أَصْلِحْ لِي شَأْنِيَ كُلَّهُ وَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ",
+      "transliteration": "Ya hayyu ya qayyum, birahmatika astaghith, aslih li sha'ni kullahu, wa la takilni ila nafsi tarfata 'ayn.",
+      "meaning": "O Ever-Living, O Sustainer, by Your mercy I call for help. Set right all my affairs, and do not leave me to myself even for the blink of an eye.",
+      "source": "an-Nasa'i, 'Amal al-Yawm 570, al-Hakim 2000",
+      "times": 1
+    },
+    {
+      "id": "tasbih",
+      "title": "A hundred praises",
+      "arabic": "سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+      "transliteration": "Subhanallahi wa bihamdih.",
+      "meaning": "Glory and praise be to Allah.",
+      "source": "Muslim 2692",
+      "times": 100
+    },
+    {
+      "id": "refuge",
+      "title": "Refuge from harm at night",
+      "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+      "transliteration": "A'udhu bikalimatillahit-tammati min sharri ma khalaq.",
+      "meaning": "I seek refuge in the perfect words of Allah from the evil of what He has created.",
+      "source": "Muslim 2709, Tirmidhi 3604",
+      "times": 3
+    },
+    {
+      "id": "iftar",
+      "title": "When breaking the fast",
+      "arabic": "ذَهَبَ الظَّمَأُ وَابْتَلَّتِ العُرُوقُ، وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ",
+      "transliteration": "Dhahabadh-dhama'u, wabtallatil-'uruqu, wa thabatal-ajru in sha' Allah.",
+      "meaning": "The thirst is gone, the veins are moist again, and the reward is certain, if Allah wills.",
+      "source": "Abu Dawud 2357",
+      "times": 1
+    },
+    {
+      "id": "host",
+      "title": "For the one who feeds you",
+      "arabic": "أَفْطَرَ عِنْدَكُمُ الصَّائِمُونَ، وَأَكَلَ طَعَامَكُمُ الْأَبْرَارُ، وَصَلَّتْ عَلَيْكُمُ الْمَلاَئِكَةُ",
+      "transliteration": "Aftara 'indakumus-sa'imun, wa akala ta'amakumul-abrar, wa sallat 'alaykumul-mala'ikah.",
+      "meaning": "May those who fast break their fast with you, may the righteous eat your food, and may the angels pray for you.",
+      "source": "Abu Dawud 3854",
+      "times": 1
+    },
+    {
+      "id": "qadr",
+      "title": "On the Night of Decree",
+      "arabic": "اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",
+      "transliteration": "Allahumma innaka 'afuwwun tuhibbul-'afwa fa'fu 'anni.",
+      "meaning": "O Allah, You are Pardoning and You love to pardon, so pardon me.",
+      "source": "Tirmidhi 3513, Ibn Majah 3850",
+      "times": 1
+    },
+    {
+      "id": "leaving",
+      "title": "Leaving home",
+      "arabic": "بِسْمِ اللَّهِ تَوَكَّلْتُ عَلَى اللَّهِ، لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ",
+      "transliteration": "Bismillah, tawakkaltu 'alallah, la hawla wa la quwwata illa billah.",
+      "meaning": "In the name of Allah. I put my trust in Allah. There is no power and no strength except with Allah.",
+      "source": "Abu Dawud 5095, Tirmidhi 3426",
+      "times": 1
+    },
+    {
+      "id": "journey",
+      "title": "Setting off on a journey",
+      "arabic": "اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، اللَّهُ أَكْبَرُ، سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ، وَإِنَّا إِلَى رَبِّنَا لَمُنقَلِبُونَ اللَّهُمَّ إِنّا نَسْأَلُكَ فِي سَفَرِنَا هَذَا البِرَّ وَالتَّقْوَى، وَمِنَ الْعَمَلِ مَا تَرْضَى، اللَّهُمَّ هَوِّنْ عَلَيْنَا سَفَرَنَا هَذَا وَاطْوِ عَنَّا بُعْدَهُ، اللَّهُمَّ أَنْتَ الصَّاحِبُ فِي السَّفَرِ، وَالْخَليفَةُ فِي الْأَهْلِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ وَعْثَاءِ السَّفَرِ، وَكَآبَةِ الْمَنْظَرِ، وَسُوءِ الْمُنْقَلَبِ فِي الْمَالِ وَالْأَهْلِ",
+      "transliteration": "Allahu akbar, Allahu akbar, Allahu akbar. Subhanal-ladhi sakhkhara lana hadha wa ma kunna lahu muqrinin, wa inna ila rabbina lamunqalibun. Allahumma inna nas'aluka fi safarina hadhal-birra wat-taqwa, wa minal-'amali ma tarda. Allahumma hawwin 'alayna safarana hadha, watwi 'anna bu'dah. Allahumma antas-sahibu fis-safar, wal-khalifatu fil-ahl. Allahumma inni a'udhu bika min wa'tha'is-safar, wa ka'abatil-mandhar, wa su'il-munqalabi fil-mali wal-ahl.",
+      "meaning": "Allah is the Greatest (three times). Glory be to Him who put this under our control, when we could not have done it ourselves. To our Lord we will surely return. O Allah, we ask You on this journey for goodness, for mindfulness of You, and for deeds that please You. O Allah, make this journey easy for us and shorten its distance. O Allah, You are the Companion on the journey and the One who looks after the family. O Allah, I seek refuge in You from the hardship of travel, from sad sights, and from a bad return to my wealth and family.",
+      "source": "Muslim 1342",
+      "times": 1
+    },
+    {
+      "id": "stop",
+      "title": "Stopping somewhere on the way",
+      "arabic": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+      "transliteration": "A'udhu bikalimatillahit-tammati min sharri ma khalaq.",
+      "meaning": "I seek refuge in the perfect words of Allah from the evil of what He has created.",
+      "source": "Muslim 2708",
+      "times": 1
+    },
+    {
+      "id": "farewell",
+      "title": "To someone who is leaving",
+      "arabic": "أَسْتَوْدِعُ اللَّهَ دِينَكَ، وَأَمَانَتَكَ، وَخَوَاتِيمَ عَمَلِكَ",
+      "transliteration": "Astawdi'ullaha dinaka, wa amanataka, wa khawatima 'amalik.",
+      "meaning": "I leave your religion, what you are trusted with, and your last deeds in the care of Allah.",
+      "source": "Abu Dawud 2600, Tirmidhi 3443",
+      "times": 1
+    },
+    {
+      "id": "back",
+      "title": "Coming back home",
+      "arabic": "آيِبُونَ، تائِبُونَ، عَابِدُونَ، لِرَبِّنَا حَامِدُونَ",
+      "transliteration": "Ayibuna, ta'ibuna, 'abiduna, lirabbina hamidun.",
+      "meaning": "We return, we repent, we worship, and we praise our Lord.",
+      "source": "Muslim 1342",
+      "times": 1
+    },
+    {
+      "id": "pain",
+      "title": "When something hurts",
+      "arabic": "أَعُوذُ بِاللَّهِ وَقُدْرَتِهِ مِنْ شَرِّ مَا أَجِدُ وَأُحَاذِرُ",
+      "transliteration": "A'udhu billahi wa qudratihi min sharri ma ajidu wa uhadhir.",
+      "meaning": "I seek refuge in Allah and His power from the evil of what I feel and what I fear.",
+      "source": "Muslim 2202",
+      "times": 7,
+      "how": "Put your hand where it hurts and say Bismillah three times, then this seven times."
+    },
+    {
+      "id": "visit",
+      "title": "Visiting someone ill",
+      "arabic": "أَسْأَلُ اللَّهَ الْعَظيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ يَشْفيَكَ",
+      "transliteration": "As'alullahal-'adhim, rabbal-'arshil-'adhim, an yashfiyak.",
+      "meaning": "I ask Allah the Almighty, Lord of the mighty Throne, to heal you.",
+      "source": "Abu Dawud 3106, Tirmidhi 2083",
+      "times": 7
+    },
+    {
+      "id": "comfort",
+      "title": "Words of comfort",
+      "arabic": "لاَ بأْسَ طَهُورٌ إِنْ شَاءَ اللَّهُ",
+      "transliteration": "La ba'sa, tahurun in sha' Allah.",
+      "meaning": "No harm. It is a purification, if Allah wills.",
+      "source": "Bukhari 5656",
+      "times": 1
+    },
+    {
+      "id": "ayyub",
+      "title": "The dua of Ayyub",
+      "arabic": "۞ وَأَيُّوبَ إِذْ نَادَىٰ رَبَّهُۥٓ أَنِّى مَسَّنِىَ ٱلضُّرُّ وَأَنتَ أَرْحَمُ ٱلرَّٰحِمِينَ",
+      "transliteration": "Wa ayyuba idh nada rabbahu anni massaniyad-durru wa anta arhamur-rahimin.",
+      "meaning": "And [remember] Job, when he cried out to his Lord, “I have been struck by adversity[1], and You are the Most Merciful of those who show mercy.”",
+      "source": "Qur'an 21:83",
+      "times": 1,
+      "quran": "21:83",
+      "notes": "[1] i.e., loss of health, wealth, and children."
+    },
+    {
+      "id": "health",
+      "title": "Asking for health",
+      "arabic": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لاَ إِلَهَ إِلاَّ أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ، وَالفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ القَبْرِ، لاَ إِلَهَ إِلاَّ أَنْتَ",
+      "transliteration": "Allahumma 'afini fi badani, Allahumma 'afini fi sam'i, Allahumma 'afini fi basari, la ilaha illa anta. Allahumma inni a'udhu bika minal-kufri wal-faqr, wa a'udhu bika min 'adhabil-qabr, la ilaha illa anta.",
+      "meaning": "O Allah, give me health in my body. O Allah, give me health in my hearing. O Allah, give me health in my sight. There is no god but You. O Allah, I seek refuge in You from disbelief and poverty, and I seek refuge in You from the punishment of the grave. There is no god but You.",
+      "source": "Abu Dawud 5090",
+      "times": 3
+    },
+    {
+      "id": "worry",
+      "title": "Worry and sadness",
+      "arabic": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ وَغَلَبَةِ الرِّجَالِ",
+      "transliteration": "Allahumma inni a'udhu bika minal-hammi wal-hazan, wal-'ajzi wal-kasal, wal-bukhli wal-jubn, wa dala'id-dayni wa ghalabatir-rijal.",
+      "meaning": "O Allah, I seek refuge in You from worry and sadness, from weakness and laziness, from miserliness and cowardice, and from heavy debt and being overpowered by others.",
+      "source": "Bukhari 6369",
+      "times": 1
+    },
+    {
+      "id": "distress",
+      "title": "In distress",
+      "arabic": "لاَ إِلَهَ إِلاَّ اللَّهُ الْعَظِيمُ الْحَلِيمُ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لاَ إِلَهَ إِلاَّ اللَّهُ رَبُّ السَّمَوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ",
+      "transliteration": "La ilaha illallahul-'adhimul-halim. La ilaha illallahu rabbul-'arshil-'adhim. La ilaha illallahu rabbus-samawati wa rabbul-ardi wa rabbul-'arshil-karim.",
+      "meaning": "There is no god but Allah, the Almighty, the Forbearing. There is no god but Allah, Lord of the mighty Throne. There is no god but Allah, Lord of the heavens, Lord of the earth, and Lord of the noble Throne.",
+      "source": "Bukhari 6346, Muslim 2730",
+      "times": 1
+    },
+    {
+      "id": "yunus",
+      "title": "The dua of Yunus",
+      "arabic": "لاَ إِلَهَ إِلاَّ أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظّالِمِينَ",
+      "transliteration": "La ilaha illa anta, subhanaka inni kuntu minadh-dhalimin.",
+      "meaning": "There is no god but You. Glory be to You. I have been one of the wrongdoers.",
+      "source": "Qur'an 21:87, Tirmidhi 3505",
+      "times": 1
+    },
+    {
+      "id": "mercy",
+      "title": "Hoping for Allah's mercy",
+      "arabic": "اللَّهُمَّ رَحْمَتَكَ أَرْجُو، فَلاَ تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لاَ إِلَهَ إِلاَّ أَنْتَ",
+      "transliteration": "Allahumma rahmataka arju, fala takilni ila nafsi tarfata 'ayn, wa aslih li sha'ni kullahu, la ilaha illa anta.",
+      "meaning": "O Allah, it is Your mercy I hope for, so do not leave me to myself even for the blink of an eye. Set right all my affairs. There is no god but You.",
+      "source": "Abu Dawud 5090",
+      "times": 1
+    },
+    {
+      "id": "enough",
+      "title": "Allah is enough",
+      "arabic": "حَسْبُنا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+      "transliteration": "Hasbunallahu wa ni'mal-wakil.",
+      "meaning": "Allah is enough for us, and He is the best One to trust.",
+      "source": "Qur'an 3:173, Bukhari 4563",
+      "times": 1
+    },
+    {
+      "id": "ease",
+      "title": "When something is hard",
+      "arabic": "اللَّهُمَّ لاَ سَهْلَ إِلاَّ مَا جَعَلْتَهُ سَهْلاً، وَأَنْتَ تَجْعَلُ الْحَزْنَ إِذَا شِئْتَ سَهْلاً",
+      "transliteration": "Allahumma la sahla illa ma ja'altahu sahla, wa anta taj'alul-hazna idha shi'ta sahla.",
+      "meaning": "O Allah, nothing is easy except what You make easy, and You make what is hard easy when You will.",
+      "source": "Ibn Hibban 974",
+      "times": 1
+    },
+    {
+      "id": "sleep-side",
+      "title": "Lying down",
+      "arabic": "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِن أَمْسَكْتَ نَفْسِي فارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا، بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ",
+      "transliteration": "Bismika rabbi wada'tu janbi, wa bika arfa'uh, fa in amsakta nafsi farhamha, wa in arsaltaha fahfadhha, bima tahfadhu bihi 'ibadakas-salihin.",
+      "meaning": "In Your name, my Lord, I lay down my side, and by You I raise it. If You keep my soul, have mercy on it, and if You send it back, protect it as You protect Your righteous servants.",
+      "source": "Bukhari 6320, Muslim 2714",
+      "times": 1
+    },
+    {
+      "id": "sleep-life",
+      "title": "Before you sleep",
+      "arabic": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+      "transliteration": "Bismika Allahumma amutu wa ahya.",
+      "meaning": "In Your name, O Allah, I die and I live.",
+      "source": "Bukhari 6324",
+      "times": 1
+    },
+    {
+      "id": "sleep-trust",
+      "title": "Your last words of the day",
+      "arabic": "اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لاَ مَلْجَأَ وَلاَ مَنْجَا مِنْكَ إِلاَّ إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ",
+      "transliteration": "Allahumma aslamtu nafsi ilayk, wa fawwadtu amri ilayk, wa wajjahtu wajhi ilayk, wa alja'tu dhahri ilayk, raghbatan wa rahbatan ilayk, la malja'a wa la manja minka illa ilayk. Amantu bikitabikal-ladhi anzalt, wa binabiyyikal-ladhi arsalt.",
+      "meaning": "O Allah, I give myself up to You, I leave my affairs to You, I turn my face to You, and I lean my back on You, in hope and in fear of You. There is no refuge and no escape from You except with You. I believe in Your Book that You sent down and in Your Prophet whom You sent.",
+      "source": "Bukhari 6313, Muslim 2710",
+      "times": 1
+    },
+    {
+      "id": "wake",
+      "title": "When you wake up",
+      "arabic": "الْحَمْدُ للَّهِ الَّذِي أَحْيَانَا بَعْدَ مَا أَمَاتَنَا، وَإِلَيْهِ النُّشُورُ",
+      "transliteration": "Alhamdulillahil-ladhi ahyana ba'da ma amatana, wa ilayhin-nushur.",
+      "meaning": "Praise be to Allah, who gave us life after He caused us to die. To Him is the resurrection.",
+      "source": "Bukhari 6312",
+      "times": 1
+    }
+  ]
+}

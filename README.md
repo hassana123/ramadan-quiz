@@ -24,7 +24,7 @@ Without the values the app still runs, and everyone is a guest.
 
 `supabase/reset.sql` clears Hallaly's tables and makes them again. Run the whole file in the SQL Editor.
 
-- It deletes every username, score, deed, saved progress, chosen Ramadan day, quiz room and activity count, for good.
+- It deletes every username, score, deed, saved progress, chosen Ramadan day, quiz room, activity count and reminder, for good.
 - It keeps the sign-in accounts, and the usernames of admins.
 
 The file is made from `supabase/migrations`. After changing a migration, run `npm run db:reset-file`. Once real people play, don't run the reset again: write a new migration and run only that one.
@@ -55,6 +55,36 @@ The app counts visits, page opens, quizzes and shares, for guests too. `/admin/a
 The database marks everyone's answers, and the leaderboard adds them up. Guests have a Guest badge there. Their scores belong to a random number on their device, and move to their account when they sign in. Answers that don't get through wait on the device and are sent again the same day.
 
 A guest can start again as someone new by clearing their browser, so don't give prizes to guests.
+
+## Prayer times and fasting
+
+The phone works out the prayer times with the `adhan` package. The place never leaves the phone. The cities in `public/cities.json` come from the `city-timezones` package (MIT).
+
+The fasting tracker is private. It gives no points and is never on the leaderboard or the admin pages.
+
+## Duas
+
+Only admins see the duas until someone with knowledge has checked them: the Arabic, the transliteration, the meaning and the source. Then set `DUAS_ARE_CHECKED` to `true` in `src/lib/duas.js`.
+
+## Without internet
+
+After the first visit the phone saves the pages that don't need a server. "Read without internet" on the Qur'an page saves the whole Qur'an. Quizzes, the leaderboard, quiz rooms and recitation still need internet. A new page that works without internet goes in `PAGES` in `public/service-worker.js`.
+
+After changing the files in `public/quran-text`, run `npm run quran:meanings`.
+
+## Reminders
+
+Until this is done, the Reminders page says they're coming soon.
+
+1. Run `supabase/migrations/20270101060000_reminders_and_privacy.sql` in the Supabase SQL Editor.
+2. Run `npm run reminders:keys` once, put the three values in Vercel, and deploy again.
+3. Open `supabase/reminders-setup.sql`, put the secret in the SQL Editor's copy of it, and run it there.
+
+The phone works out the next 30 days of reminders and sends only their times. Every minute the database hands the ones that are due to `/api/reminders`, which sends them on. iPhones only show them when Hallaly is on the home screen.
+
+## Privacy
+
+`/privacy` says what Hallaly keeps, and lets people delete their account. Update it when the app starts to save or send something new.
 
 ## Deeds
 
@@ -102,6 +132,12 @@ Signed-in players with a name can make a room at `/rooms` and share its code. Th
 | `src/app/not-found.js` | The page for an address that doesn't exist |
 | `src/lib/strand` | Draws the 3D tasbih beads |
 | `src/lib/deeds.js` | The daily deeds |
+| `src/lib/prayerTimes.js` | Prayer times, Qibla, suhoor and iftar. Worked out on the phone |
+| `src/lib/fasting.js` | Fasted days and the days to make up |
+| `src/data/duas.json`, `src/lib/duas.js` | The duas, and the switch that opens them to everyone |
+| `src/lib/quranSearch.js` | Searching the meanings of the Qur'an |
+| `src/lib/reminders.js` | Which reminders there are, and what they say |
+| `public/service-worker.js` | Opening without internet, and showing reminders |
 | `supabase/migrations` | The database tables and access rules |
 | `supabase/reset.sql` | All of them in one file, to start over |
 | `Hallaly-questions.json` | The 1,001 questions the app uses |

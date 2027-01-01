@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { useActivity } from "@/hooks/useActivity";
+import { useReminderSync } from "@/hooks/useReminderSync";
 import { useScoreSync } from "@/hooks/useScoreSync";
 import { startServiceWorker } from "@/lib/install";
 
@@ -9,6 +10,7 @@ import { startServiceWorker } from "@/lib/install";
 export function Background() {
   useScoreSync();
   useActivity();
+  useReminderSync();
   useEffect(startServiceWorker, []);
   return null;
 }

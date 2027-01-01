@@ -9,17 +9,21 @@ import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { Switch } from "@/components/ui/Switch";
 import { TextField } from "@/components/ui/TextField";
+import { useBookmarks } from "@/hooks/useBookmarks";
 import { useQuran } from "@/hooks/useQuran";
 import { searchSurahs } from "@/lib/quran";
+import { BookmarkList } from "./BookmarkList";
 import { ContinueCard } from "./ContinueCard";
 import { JuzGrid } from "./JuzGrid";
+import { OfflineCard } from "./OfflineCard";
 import { ProgressRing } from "./ProgressRing";
 import { ReadingRow } from "./ReadingRow";
 import { WeekBars } from "./WeekBars";
 
 const views = [
-  { value: "surah", text: "Surah" },
+  { value: "surah", text: "Surahs" },
   { value: "juz", text: "Juz" },
+  { value: "saved", text: "Saved" },
 ];
 const FIRST_ROWS = 5;
 
@@ -47,7 +51,15 @@ function SurahList({ surahs }) {
         value={text}
         onChange={(event) => setText(event.target.value)}
       />
-      {rows.length === 0 && <p className="py-6 text-center">No surah found. Try another spelling.</p>}
+      {rows.length === 0 && (
+        <p className="py-6 text-center leading-6">
+          No surah found. Try another spelling, or{" "}
+          <Link href={`/quran/search?for=${encodeURIComponent(text.trim())}`} className="font-medium underline underline-offset-4">
+            look in the meanings
+          </Link>
+          .
+        </p>
+      )}
       <ul className="mt-2">
         {rows.map(({ number, name, verses, arabic, status, startPage }) => (
           <ReadingRow
@@ -74,6 +86,7 @@ function SurahList({ surahs }) {
 
 export function QuranTracker() {
   const quran = useQuran();
+  const { bookmarks, toggle } = useBookmarks();
   const [view, setView] = useState("surah");
   const [isLogging, setIsLogging] = useState(false);
   const { next, goal, pagesToday } = quran;
@@ -125,11 +138,20 @@ export function QuranTracker() {
 
       <WeekBars days={quran.week} goal={goal.pagesPerDay} streak={quran.streak} />
 
-      <div className="mt-2 flex items-center justify-between gap-4">
-        <h2 className="font-heading text-xl font-medium">{view === "surah" ? "Surahs" : "Juz"}</h2>
-        <Switch label="Show" options={views} value={view} onChange={setView} tone="page" className="w-48" />
-      </div>
-      {view === "surah" ? <SurahList surahs={quran.surahs} /> : <JuzGrid juzs={quran.juzs} />}
+      <Link
+        href="/quran/search"
+        className="flex min-h-14 items-center gap-3 rounded-full bg-mist/60 px-5 font-medium text-night focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-star"
+      >
+        <Icon name="search" className="size-5.5 text-leaf-dark" />
+        Search the meanings
+        <Icon name="right" className="ml-auto size-5" />
+      </Link>
+
+      <Switch label="Show" options={views} value={view} onChange={setView} tone="page" />
+      {view === "surah" && <SurahList surahs={quran.surahs} />}
+      {view === "juz" && <JuzGrid juzs={quran.juzs} />}
+      {view === "saved" && <BookmarkList bookmarks={bookmarks} onRemove={toggle} />}
+      <OfflineCard />
       <QuickAdd isOpen={isLogging} onClose={() => setIsLogging(false)} onlyQuran />
     </SheetScreen>
   );

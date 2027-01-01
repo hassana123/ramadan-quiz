@@ -9,10 +9,11 @@ import { useSurahTexts } from "./useSurahTexts";
 const getNumbers = (page) => getPageSections(page).map(({ surah }) => surah.number);
 
 // The open page and how it counts towards the goal. Render it only once today is known.
+// openPage comes from the address, so turning a page changes the address.
 // place: "next" = the page to read now, "read" = already counted, "ahead" = further on
 export function useQuranReader(openPage) {
   const quran = useQuran();
-  const [page, setPage] = useState(isPage(openPage) ? openPage : quran.nextPage);
+  const page = isPage(openPage) ? openPage : quran.nextPage;
   const [turn, setTurn] = useState(null); // which way the page was turned: "next" or "back"
   const [hasFinished, setHasFinished] = useState(false);
   const { status, texts, retry } = useSurahTexts(
@@ -26,9 +27,7 @@ export function useQuranReader(openPage) {
 
   function goTo(nextPage) {
     setTurn(nextPage > page ? "next" : "back");
-    setPage(nextPage);
     setHasFinished(false);
-    // Keeps the page in the address, so a refresh opens the same one.
     window.history.replaceState(null, "", `?page=${nextPage}`);
     window.scrollTo(0, 0);
   }
