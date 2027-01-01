@@ -2,12 +2,12 @@
 
 import { useCallback } from "react";
 import { STORAGE_KEYS } from "@/lib/storageKeys";
-import { getStreak } from "@/lib/streak";
 import { useAuth } from "./useAuth";
 import { useLocalStorage } from "./useLocalStorage";
 import { useToday } from "./useToday";
 
 const NONE = {};
+const NO_SCORES = [];
 
 function mergeSeasons(first, second) {
   const seasons = [...new Set([...Object.keys(first), ...Object.keys(second)])];
@@ -35,6 +35,8 @@ const unmarkSeasons = (seasons) =>
 // daily:   { "2027-01-08": { correct, total, points, isSaved } }
 // ramadan: { "1448": { 12: { correct, total, points, isSaved, playedOn: "2027-02-19" } } }
 // isDaily: a test game that is in daily as well.
+// unfinished: quizzes the account started and left. Their points count too.
+//          [{ quiz: "daily" or a season, number: "2027-01-08" or 12, day, points }]
 // Each account has its own copy. Days played as a guest are shown to whoever signs in.
 export function useQuizResults() {
   const today = useToday();
@@ -44,6 +46,8 @@ export function useQuizResults() {
   const [guestRamadan] = useLocalStorage(STORAGE_KEYS.ramadanResults, NONE);
   const [ownDaily, setDaily] = useLocalStorage(STORAGE_KEYS.quizResults + ending, NONE);
   const [ownRamadan, setRamadan] = useLocalStorage(STORAGE_KEYS.ramadanResults + ending, NONE);
+
+  const [unfinished, setUnfinished] = useLocalStorage(STORAGE_KEYS.unfinished + ending, NO_SCORES);
 
   // What a guest saved isn't in this account until it was moved there.
   const daily = { ...(user ? unmark(guestDaily) : guestDaily), ...ownDaily };
@@ -57,8 +61,10 @@ export function useQuizResults() {
         Object.values(days).filter(({ isDaily }) => season !== "test" || !isDaily),
       )
       .map(({ playedOn, points }) => ({ day: playedOn, points })),
+    ...unfinished
+      .filter(({ quiz, number }) => !(quiz === "daily" ? daily : ramadan[quiz])?.[number])
+      .map(({ day, points }) => ({ day, points })),
   ];
-  const completedDays = [...new Set(scores.map(({ day }) => day))];
 
   function saveDaily(dateKey, result) {
     setDaily((saved) => ({ ...saved, [dateKey]: pickResult(saved[dateKey], result) }));
@@ -76,16 +82,15 @@ export function useQuizResults() {
     (account) => {
       setDaily((saved) => ({ ...unmark(saved), ...account.daily }));
       setRamadan((saved) => mergeSeasons(unmarkSeasons(saved), account.ramadan));
+      setUnfinished(account.unfinished);
     },
-    [setDaily, setRamadan],
+    [setDaily, setRamadan, setUnfinished],
   );
 
   return {
     daily,
     ramadan,
     scores, // [{ day, points }]
-    completedDays,
-    streak: today ? getStreak(completedDays, today) : 0,
     saveDaily,
     saveRamadan,
     matchAccount,

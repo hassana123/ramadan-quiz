@@ -76,6 +76,15 @@
   --color-hill: #0b4d32; /* the mosque and the ground */
   --color-hill-dark: #07331f;
 
+  /* The paper someone reads the Qur'an on, and the frame around it */
+  --color-paper-cream: #fbf4e0;
+  --color-paper-night: #0c1712;
+  --color-frame-white: #b5d6c0;
+  --color-frame-cream: #d6b667;
+  --color-frame-night: #33604a;
+  --color-words-cream: #2a2208;
+  --color-words-night: #e6efe8;
+
   /* Pages and text */
   --color-page: #fcfefe; /* white page background */
   --color-desk: #f1f7f4; /* behind the boxes on the admin pages */
@@ -90,7 +99,7 @@
   --font-sans: var(--font-dm-sans), sans-serif;
   --font-heading: var(--font-lexend), sans-serif;
   --font-arabic: var(--font-amiri), serif;
-  --font-quran: var(--font-amiri-quran), var(--font-amiri), serif;
+  --font-quran: var(--quran-font, var(--font-amiri-quran)), var(--font-amiri), serif; /* see getArabicStyle */
 }
 
 @theme {
@@ -104,6 +113,23 @@
   --animate-appear: appear 0.9s ease-out both;
   @keyframes appear {
     from { opacity: 0; transform: translateY(0.4rem); filter: blur(4px); }
+  }
+  /* A page of a book turning. Arabic books open from the right. */
+  --animate-turn-next: turn-next 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  @keyframes turn-next {
+    from { opacity: 0.1; transform: perspective(60rem) rotateY(65deg); transform-origin: right; }
+    to { transform: perspective(60rem); transform-origin: right; }
+  }
+  --animate-turn-back: turn-back 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  @keyframes turn-back {
+    from { opacity: 0.1; transform: perspective(60rem) rotateY(-65deg); transform-origin: left; }
+    to { transform: perspective(60rem); transform-origin: left; }
+  }
+  /* A card turning over. */
+  --animate-flip: flip 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  @keyframes flip {
+    from { opacity: 0.1; transform: perspective(50rem) rotateX(-55deg) scale(0.94); }
+    to { transform: perspective(50rem); }
   }
   /* One photo melting into the next. */
   --animate-dissolve: dissolve 2.5s ease-in-out;

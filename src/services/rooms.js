@@ -19,8 +19,8 @@ async function post(body) {
   return answer;
 }
 
-// Returns the new room's code.
-export const createRoom = async () => (await post({})).code;
+// most: how many people can play. Returns the new room's code.
+export const createRoom = async (most) => (await post({ most })).code;
 // The same people play again with new questions.
 export const restartRoom = (code) => post({ code });
 
@@ -31,6 +31,10 @@ export const startRoom = (code) => call("start_room", { room_code: code });
 export const answerRoom = (code, number, choice) =>
   call("answer_room", { room_code: code, question_number: number, answer: choice });
 export const leaveRoom = (code) => call("leave_room", { room_code: code });
+// Closes it for everyone. Only its creator can.
+export const endRoom = (code) => call("end_room", { room_code: code });
+// The room this player is still in, or null. See my_room in supabase/migrations.
+export const fetchMyRoom = () => call("my_room");
 
 // { id, question, options }
 export async function fetchRoomQuestion(id) {

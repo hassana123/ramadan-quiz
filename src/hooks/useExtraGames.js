@@ -14,7 +14,8 @@ const NONE = { saved: {}, waiting: {} };
 const without = (items, id) =>
   Object.fromEntries(Object.entries(items).filter(([key]) => key !== id));
 
-// Everyday quizzes after the first one each day. They add to someone's own points and badges.
+// Everyday quizzes after the first one each day. They add to someone's points and badges.
+// An account's games count on the leaderboard too.
 // A guest's games wait on the device, and move to their account when they sign in.
 export function useExtraGames() {
   const { user } = useAuth();

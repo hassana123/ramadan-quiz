@@ -8,9 +8,15 @@ async function fetchQuiz(query, { signal } = {}) {
   return readJson(await fetch(`/api/quiz?${query}`, { signal, cache: "no-store" }));
 }
 
-// Different questions each time.
-export function fetchShuffledQuiz(options) {
-  return fetchQuiz("shuffled", options);
+// Different questions each time. topic: an id from fetchQuizTopics, or nothing for a mix.
+export function fetchShuffledQuiz(topic, options) {
+  return fetchQuiz(topic ? `shuffled&topic=${encodeURIComponent(topic)}` : "shuffled", options);
+}
+
+// What people can choose from: [{ title, topics: [{ id, name, count }] }]
+export async function fetchQuizTopics({ signal } = {}) {
+  const response = await fetch("/api/quiz/topics", { signal, cache: "no-store" });
+  return (await readJson(response)).groups;
 }
 
 // day: 1 to 30

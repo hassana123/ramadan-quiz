@@ -11,6 +11,8 @@ import { useDisplayName } from "@/hooks/useDisplayName";
 import { useShare } from "@/hooks/useShare";
 import { getAppUrl } from "@/lib/share";
 import { BadgeNews } from "./BadgeNews";
+import { LearnMore } from "./LearnMore";
+import { RoundTitle } from "./RoundTitle";
 import { StatTile } from "./StatTile";
 
 // The two faint green shapes at the edges.
@@ -37,6 +39,7 @@ export function ResultsScreen({
   correct,
   total,
   streak,
+  lessons,
   isPractice,
   isExtra,
   note,
@@ -45,6 +48,7 @@ export function ResultsScreen({
   isSaving,
   onSaveAgain,
   onPlayAgain,
+  onChooseTopic,
 }) {
   const name = useDisplayName();
   const { isGuest } = useAuth();
@@ -71,6 +75,12 @@ export function ResultsScreen({
       <div className="text-left">
         <CloseButton href={round.home} label="Close" />
       </div>
+
+      {round.heading && (
+        <div className="mt-5">
+          <RoundTitle heading={round.heading} />
+        </div>
+      )}
 
       <div className="mt-6 bg-[radial-gradient(closest-side,var(--color-glow),transparent)] py-10">
         <CoinIcon className="mx-auto size-34" />
@@ -105,6 +115,7 @@ export function ResultsScreen({
         ))}
       </div>
 
+      <LearnMore lessons={lessons} />
       {!isPractice && <BadgeNews gained={points} />}
 
       <div className="mt-auto flex flex-col items-center gap-5 pt-10">
@@ -120,6 +131,11 @@ export function ResultsScreen({
         >
           Play again
         </Button>
+        {onChooseTopic && (
+          <Button variant="link" onClick={onChooseTopic}>
+            Choose another topic
+          </Button>
+        )}
         <Button variant="link" onClick={handleShare}>
           Share with friends
         </Button>

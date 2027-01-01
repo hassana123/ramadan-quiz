@@ -66,13 +66,15 @@ These are saved in the `progress` table in the same private way. Each one is spl
 
 ## Points and badges
 
-The first everyday quiz each day goes on the leaderboard. Later ones add to the player's own points, in `extra_games`. A guest's extra games stay on their device and move to their account when they sign in. Replaying a Ramadan day is practice, because its questions are the same.
+Every quiz and every finished deed gives an account points, and the leaderboard shows the same total as the home page. It adds up totals only: nobody can see who did a deed. The first everyday quiz each day is in `quiz_scores` and later ones are in `extra_games`. A guest's extra games and deeds stay on their device, so they only count on the leaderboard after signing in.
+
+The streak is the days in a row someone played any quiz. An account's days are kept in `progress`, so the streak is the same on every device. Replaying a Ramadan day is practice, because its questions are the same.
 
 Badges come from all quiz points, never from deeds. Change them in `src/lib/badges.js`.
 
 ## Quiz rooms
 
-Signed-in players with a name can make a room at `/rooms` and share its code. Everyone gets the same question, and the first right answer gets 10 points. The database runs the game and decides who was first, in `20261231040000_quiz_rooms.sql`. Room points never reach the leaderboard.
+Signed-in players with a name can make a room at `/rooms` and share its code. The creator chooses how many people can play, from 2 to 10. Everyone gets the same question, and the first right answer gets 10 points. Someone who leaves the page keeps their place: a banner takes them back, and lets the creator end the room or anyone else leave it. The database runs the game and decides who was first, in `20261231040000_quiz_rooms.sql`. Room points never reach the leaderboard.
 
 ## Where things are
 
@@ -96,6 +98,9 @@ Signed-in players with a name can make a room at `/rooms` and share its code. Ev
 | `src/lib/supabase` | The Supabase connection |
 | `src/proxy.js` | Keeps people signed in |
 | `src/components/rooms` | The live quiz rooms |
+| `src/lib/learnMore.js` | Turns a question's source into a link to read more |
+| `src/app/not-found.js` | The page for an address that doesn't exist |
+| `src/lib/strand` | Draws the 3D tasbih beads |
 | `src/lib/deeds.js` | The daily deeds |
 | `supabase/migrations` | The database tables and access rules |
 | `supabase/reset.sql` | All of them in one file, to start over |

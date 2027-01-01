@@ -5,9 +5,9 @@ import { SheetScreen } from "@/components/layout/SheetScreen";
 import { Slideshow } from "@/components/ui/Slideshow";
 import { useDisplayName } from "@/hooks/useDisplayName";
 import { useInstall } from "@/hooks/useInstall";
+import { usePlayedDays } from "@/hooks/usePlayedDays";
 import { usePoints } from "@/hooks/usePoints";
 import { useOpenInvite } from "@/hooks/useRoomInvite";
-import { useQuizResults } from "@/hooks/useQuizResults";
 import { useToday } from "@/hooks/useToday";
 import { getHadith } from "@/lib/hadith";
 import { getWeek } from "@/lib/ramadan";
@@ -24,7 +24,7 @@ export function Home() {
   const name = useDisplayName();
   const points = usePoints();
   const install = useInstall({ opensByItself: true });
-  const { completedDays } = useQuizResults();
+  const { playedDays } = usePlayedDays();
 
   return (
     <SheetScreen
@@ -40,7 +40,7 @@ export function Home() {
           name={name}
           today={today}
           points={points.total}
-          week={today ? getWeek(today, completedDays) : []}
+          week={today ? getWeek(today, playedDays) : []}
         />
       }
     >

@@ -3,7 +3,7 @@ import { DEFAULT_GOAL } from "./quran";
 import { STORAGE_KEYS } from "./storageKeys";
 import { EMPTY_CHOICE, EMPTY_DAY } from "./tasbih";
 
-// What an account keeps of someone's worship. Each kind is saved as many small items, such as
+// What an account keeps of someone's worship, and the days they played. Each kind is saved as many small items, such as
 // "page:2027-02-08", so two devices only meet when they change the same one.
 // toItems and fromItems turn what the app uses into items and back. An item that is null was
 // removed. merge(base, mine, theirs) settles an item that changed here and on another device:
@@ -131,7 +131,17 @@ const hadith = {
   merge: (item, base, mine) => mine,
 };
 
-export const PROGRESS = { quran, memorization, dhikr, dhikrToday, hadith };
+// The days someone played a quiz, for their streak. A day is never taken off.
+const quizDays = {
+  name: "quiz-days",
+  key: STORAGE_KEYS.quizDays,
+  empty: [],
+  toItems: (days) => Object.fromEntries(days.map((day) => [day, true])),
+  fromItems: (items) => withPrefix(items, "").map(([day]) => day),
+  merge: () => true,
+};
+
+export const PROGRESS = { quran, memorization, dhikr, dhikrToday, hadith, quizDays };
 
 // Whether two saved values are the same. The database may put their parts in another order.
 export function isSame(first, second) {

@@ -74,7 +74,7 @@ const GOALS = [1, 3, 7, 15, 30, 50, 75, 100];
 // rows show only the new stars and never get too long.
 export function getGoal(count) {
   const goal = GOALS.find((item) => item > count) ?? (Math.floor(count / 50) + 1) * 50;
-  const from = goal > 30 ? Math.max(30, GOALS.findLast((item) => item <= count), goal - 50) : 0;
+  const from = goal > 30 ? Math.max(30, GOALS.filter((item) => item <= count).at(-1), goal - 50) : 0;
   return { goal, from, left: goal - count };
 }
 

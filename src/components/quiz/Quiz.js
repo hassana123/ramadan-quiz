@@ -8,11 +8,12 @@ import { ResultsScreen } from "./ResultsScreen";
 
 // round comes from useDailyRound or useRamadanRound.
 // renderIntro(start) draws a page to show first. Without it, the first question opens at once.
-export function Quiz({ round, renderIntro }) {
+// onChooseTopic opens the topics from the results, for a quiz that has them.
+export function Quiz({ round, renderIntro, onChooseTopic }) {
   const quiz = useQuiz(round, { hasIntro: Boolean(renderIntro) });
 
   if (quiz.status === "intro") return renderIntro(quiz.start);
-  if (quiz.status === "playing") return <QuestionScreen quiz={quiz} home={round.home} />;
+  if (quiz.status === "playing") return <QuestionScreen quiz={quiz} round={round} />;
   if (quiz.status === "finished") {
     return (
       <ResultsScreen
@@ -21,6 +22,7 @@ export function Quiz({ round, renderIntro }) {
         correct={quiz.correct}
         total={quiz.total}
         streak={quiz.streak}
+        lessons={quiz.lessons}
         isPractice={quiz.isPractice}
         isExtra={quiz.isExtra}
         note={quiz.note}
@@ -29,6 +31,7 @@ export function Quiz({ round, renderIntro }) {
         isSaving={quiz.isChecking}
         onSaveAgain={quiz.saveAgain}
         onPlayAgain={quiz.playAgain}
+        onChooseTopic={onChooseTopic}
       />
     );
   }

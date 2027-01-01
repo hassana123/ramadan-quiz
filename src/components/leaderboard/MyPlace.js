@@ -7,7 +7,7 @@ const SHOWN = 100; // the leaderboard lists the first 100 players
 function getHint({ place, points }, players) {
   if (place === 1) return "You're in first place!";
   if (place > SHOWN) return "Keep going to reach the first 100";
-  const next = players.findLast((player) => player.points > points);
+  const next = players.filter((player) => player.points > points).at(-1);
   return `Next place: ${next.points.toLocaleString("en")}`;
 }
 

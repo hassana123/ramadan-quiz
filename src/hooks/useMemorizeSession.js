@@ -64,6 +64,7 @@ export function useMemorizeSession(surah, wantsReview) {
     isSurahDone: learned.length >= surah.verses,
     isDone: (verse, index) => (isReview ? index < position : learned.includes(verse)),
     goTo,
+    setLevel: show,
     know,
     practise: () => show(Math.min(level + 1, LAST_LEVEL)),
     toggleReveal: () => setIsRevealed(!isRevealed),

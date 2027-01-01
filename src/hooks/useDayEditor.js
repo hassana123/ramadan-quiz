@@ -29,7 +29,7 @@ export function useDayEditor(admin, number) {
 
   const ids = picked.map(({ id }) => id);
   const isChanged =
-    title.trim() !== day.title || ids.toSorted().join() !== day.questionIds.toSorted().join();
+    title.trim() !== day.title || [...ids].sort().join() !== [...day.questionIds].sort().join();
 
   function fill() {
     const free = questions.filter((question) => topic.matches(question) && !(question.id in usedOn));

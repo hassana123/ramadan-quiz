@@ -6,12 +6,16 @@ import { QuickAdd } from "@/components/home/QuickAdd";
 import { SheetScreen } from "@/components/layout/SheetScreen";
 import { TopBar } from "@/components/layout/TopBar";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
 import { Icon } from "@/components/ui/Icon";
 import { Switch } from "@/components/ui/Switch";
+import { TextField } from "@/components/ui/TextField";
 import { useQuran } from "@/hooks/useQuran";
+import { searchSurahs } from "@/lib/quran";
+import { ContinueCard } from "./ContinueCard";
+import { JuzGrid } from "./JuzGrid";
 import { ProgressRing } from "./ProgressRing";
 import { ReadingRow } from "./ReadingRow";
+import { WeekBars } from "./WeekBars";
 
 const views = [
   { value: "surah", text: "Surah" },
@@ -26,38 +30,61 @@ function getNearby(rows) {
   return rows.slice(start, start + FIRST_ROWS);
 }
 
+function SurahList({ surahs }) {
+  const [text, setText] = useState("");
+  const [showsAll, setShowsAll] = useState(false);
+  const isSearching = text.trim() !== "";
+  const found = searchSurahs(text).map(({ number }) => surahs[number - 1]);
+  const nearby = showsAll ? surahs : getNearby(surahs);
+  const rows = isSearching ? found : nearby;
+
+  return (
+    <div>
+      <TextField
+        label={<span className="sr-only">Find a surah</span>}
+        type="search"
+        placeholder="Find a surah by name or number"
+        value={text}
+        onChange={(event) => setText(event.target.value)}
+      />
+      {rows.length === 0 && <p className="py-6 text-center">No surah found. Try another spelling.</p>}
+      <ul className="mt-2">
+        {rows.map(({ number, name, verses, arabic, status, startPage }) => (
+          <ReadingRow
+            key={number}
+            number={number}
+            title={name}
+            detail={`${verses} verses`}
+            arabic={arabic}
+            status={status}
+            href={`/quran/read?page=${startPage}&surah=${number}`}
+          />
+        ))}
+      </ul>
+      {!isSearching && (
+        <div className="mt-3 text-center">
+          <Button variant="link" className="text-sm text-link" onClick={() => setShowsAll(!showsAll)}>
+            {showsAll ? "Show less" : `Show all ${surahs.length}`}
+          </Button>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function QuranTracker() {
   const quran = useQuran();
   const [view, setView] = useState("surah");
-  const [showsAll, setShowsAll] = useState(false);
   const [isLogging, setIsLogging] = useState(false);
-  const { next, goal } = quran;
-
-  const rows =
-    view === "surah"
-      ? quran.surahs.map((surah) => ({
-          number: surah.number,
-          title: surah.name,
-          detail: `${surah.verses} verses`,
-          arabic: surah.arabic,
-          status: surah.status,
-          href: `/quran/read?page=${surah.startPage}&surah=${surah.number}`,
-        }))
-      : quran.juzs.map((juz) => ({
-          number: juz.number,
-          title: `Juz ${juz.number}`,
-          detail: `Starts at ${juz.surahName}, verse ${juz.verse}`,
-          status: juz.status,
-          href: `/quran/read?page=${juz.startPage}`,
-        }));
+  const { next, goal, pagesToday } = quran;
 
   return (
     <SheetScreen
       hasNav
-      className="gap-4 pt-7 pb-4"
+      className="gap-5 pt-7 pb-8"
       header={
-        <div className="w-full pt-6 pb-8">
-          <TopBar title="Qur'an tracker">
+        <div className="w-full pt-6 pb-8 short:pt-4 short:pb-6">
+          <TopBar title="Qur'an">
             <Link
               href="/quran/goal"
               aria-label="Change your goal"
@@ -66,7 +93,7 @@ export function QuranTracker() {
               <Icon name="pencil" />
             </Link>
           </TopBar>
-          <div className="mt-4 flex items-center gap-5 px-2">
+          <div className="mt-4 flex items-center gap-5 px-2 short:mt-2">
             <ProgressRing percent={quran.percent} />
             <div className="font-heading">
               <p className="text-2xl font-medium">
@@ -78,43 +105,31 @@ export function QuranTracker() {
         </div>
       }
     >
-      <Card tone="night" className="flex min-h-24 items-center justify-between gap-3 rounded-[20px]">
-        <div className="font-heading">
-          <p className="text-[0.8125rem] text-mint">Up next: Juz {next.juz}</p>
-          <p className="mt-1 text-lg font-medium">
-            Surah {next.surah.name}, verse {next.verse}
-          </p>
-        </div>
-        <span lang="ar" dir="rtl" className="font-arabic text-3xl leading-[1.7]">
-          {next.surah.arabic}
-        </span>
-      </Card>
+      <ContinueCard
+        label={quran.nextPage === 1 ? "Start reading" : "Continue reading"}
+        surah={next.surah}
+        detail={`Verse ${next.verse} · Juz ${next.juz}`}
+        share={pagesToday / goal.pagesPerDay}
+        shareText={`${pagesToday} of ${goal.pagesPerDay} pages today`}
+        action={`Read page ${quran.nextPage}`}
+        href="/quran/read"
+      >
+        <button
+          type="button"
+          onClick={() => setIsLogging(true)}
+          className="mx-auto mt-1 -mb-2 block min-h-11 px-2 text-sm font-medium underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-star"
+        >
+          I read somewhere else
+        </button>
+      </ContinueCard>
+
+      <WeekBars days={quran.week} goal={goal.pagesPerDay} streak={quran.streak} />
 
       <div className="mt-2 flex items-center justify-between gap-4">
         <h2 className="font-heading text-xl font-medium">{view === "surah" ? "Surahs" : "Juz"}</h2>
         <Switch label="Show" options={views} value={view} onChange={setView} tone="page" className="w-48" />
       </div>
-      <ul>
-        {(showsAll ? rows : getNearby(rows)).map((row) => (
-          <ReadingRow key={row.number} {...row} />
-        ))}
-      </ul>
-      <Button variant="link" className="text-sm text-link" onClick={() => setShowsAll(!showsAll)}>
-        {showsAll ? "Show less" : `Show all ${rows.length}`}
-      </Button>
-
-      <div className="sticky bottom-(--nav-height) -mx-4 mt-auto bg-linear-to-t from-page from-70% to-transparent px-4 pt-6 pb-5">
-        <Button variant="dark" fullWidth href="/quran/read">
-          Read page {quran.nextPage}
-        </Button>
-        <button
-          type="button"
-          onClick={() => setIsLogging(true)}
-          className="mx-auto mt-3 block min-h-11 text-sm font-medium text-link underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-star"
-        >
-          I read somewhere else
-        </button>
-      </div>
+      {view === "surah" ? <SurahList surahs={quran.surahs} /> : <JuzGrid juzs={quran.juzs} />}
       <QuickAdd isOpen={isLogging} onClose={() => setIsLogging(false)} onlyQuran />
     </SheetScreen>
   );

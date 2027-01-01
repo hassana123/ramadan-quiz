@@ -1,5 +1,6 @@
 "use client";
 
+import { playBead } from "@/lib/beadSound";
 import { PROGRESS } from "@/lib/progress";
 import { STORAGE_KEYS } from "@/lib/storageKeys";
 import {
@@ -21,6 +22,7 @@ export function useTasbih() {
   const [choice, setChoice] = useProgress(PROGRESS.dhikr);
   const [saved, setSaved] = useProgress(PROGRESS.dhikrToday);
   const [vibrates, setVibrates] = useLocalStorage(STORAGE_KEYS.vibrate, true);
+  const [sounds, setSounds] = useLocalStorage(STORAGE_KEYS.beadSound, true);
 
   const phrases = getPhrases(choice);
   const fresh = (state) => (state.day === today ? state : { ...EMPTY_DAY, day: today });
@@ -32,6 +34,7 @@ export function useTasbih() {
   function count() {
     const isLast = (counts[phrase.id] ?? 0) + 1 === phrase.target;
     if (canVibrate && vibrates) navigator.vibrate(isLast ? [40, 60, 40] : 15);
+    if (sounds) playBead(isLast);
     update(countOne);
   }
 
@@ -58,12 +61,17 @@ export function useTasbih() {
   return {
     chosen: phrases.length > 1 ? AFTER_PRAYER.id : phrase.id,
     own: choice.own,
-    phrases: phrases.map((item) => ({ ...item, isDone: isDone(counts, item) })),
+    phrases: phrases.map((item) => ({
+      ...item,
+      counted: counts[item.id] ?? 0,
+      isDone: isDone(counts, item),
+    })),
     phrase,
     counted: counts[phrase.id] ?? 0,
     total,
     canVibrate,
     vibrates,
+    sounds,
     count,
     choose,
     addOwn,
@@ -73,6 +81,10 @@ export function useTasbih() {
     goTo: (index) => setSaved((old) => ({ ...fresh(old), current: index })),
     undo: () => update(undoOne),
     restart: () => update(restart),
+    toggleSound() {
+      if (!sounds) playBead(); // lets them hear it
+      setSounds(!sounds);
+    },
     toggleVibrate: () => setVibrates(!vibrates),
   };
 }

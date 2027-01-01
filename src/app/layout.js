@@ -1,5 +1,14 @@
-import { Amiri, Amiri_Quran, DM_Sans, Lexend } from "next/font/google";
+import {
+  Amiri,
+  Amiri_Quran,
+  DM_Sans,
+  Lateef,
+  Lexend,
+  Noto_Naskh_Arabic,
+  Scheherazade_New,
+} from "next/font/google";
 import { Background } from "@/components/layout/Background";
+import { RoomBanner } from "@/components/rooms/RoomBanner";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
@@ -27,6 +36,32 @@ const amiriQuran = Amiri_Quran({
   preload: false,
 });
 
+// Other fonts people can choose for the Qur'an. They only download when someone uses them.
+const scheherazade = Scheherazade_New({
+  variable: "--font-scheherazade",
+  subsets: ["arabic"],
+  weight: "400",
+  preload: false,
+});
+
+const notoNaskh = Noto_Naskh_Arabic({
+  variable: "--font-noto-naskh",
+  subsets: ["arabic"],
+  weight: "400",
+  preload: false,
+});
+
+const lateef = Lateef({
+  variable: "--font-lateef",
+  subsets: ["arabic"],
+  weight: "400",
+  preload: false,
+});
+
+const fonts = [dmSans, lexend, amiri, amiriQuran, scheherazade, notoNaskh, lateef]
+  .map(({ variable }) => variable)
+  .join(" ");
+
 export const metadata = {
   metadataBase: new URL(SITE.url),
   title: { default: SITE.headline, template: `%s | ${SITE.name}` },
@@ -52,10 +87,11 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${dmSans.variable} ${lexend.variable} ${amiri.variable} ${amiriQuran.variable} h-full antialiased`}
+      className={`${fonts} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">
         <Background />
+        <RoomBanner />
         {children}
       </body>
     </html>

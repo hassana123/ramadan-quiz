@@ -12,13 +12,17 @@ const send = (questions) =>
     questions: questions.map(({ id, question, options }) => ({ id, question, options })),
   });
 
-// GET /api/quiz?shuffled for the everyday quiz, or /api/quiz?ramadan=12 for a Ramadan day.
+// GET /api/quiz?shuffled for the everyday quiz, with &topic=subject:Hadith for one topic.
+// /api/quiz?ramadan=12 for a Ramadan day.
 export async function GET(request) {
   const { searchParams } = request.nextUrl;
   const latest = getLatestDate();
   const { year } = getHijriDate(latest);
 
-  if (searchParams.has("shuffled")) return send(getShuffledQuestions(await getRamadanDays(year)));
+  if (searchParams.has("shuffled")) {
+    const questions = getShuffledQuestions(await getRamadanDays(year), searchParams.get("topic"));
+    return questions ? send(questions) : refuse("We don't have that topic.", 404);
+  }
 
   const day = Number(searchParams.get("ramadan"));
   if (!isRamadanDay(day)) return refuse("Use a day from 1 to 30.", 400);

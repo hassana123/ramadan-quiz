@@ -5,7 +5,7 @@ import { fetchLastYearLeaderboard, fetchLeaderboard } from "@/services/leaderboa
 import { useAuth } from "./useAuth";
 import { useToday } from "./useToday";
 
-// period: "week", "ramadan" or "last-year". null waits.
+// period: "all", "week", "ramadan" or "last-year". null waits.
 // status: "loading", "ready" or "failed". me is this player's own row, if they have one.
 export function useLeaderboard(period) {
   const today = useToday();

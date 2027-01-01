@@ -10,6 +10,7 @@ const variants = {
   leaf: `${flat} bg-leaf-dark text-white`,
   gold: `${flat} bg-gold text-ink-gold`,
   plain: `${flat} border border-line/50 bg-white text-sm text-ink hover:bg-mist/40`,
+  danger: `${flat} bg-error text-white`,
   outline: `${flat} border border-white/40 text-white`,
   link: "min-h-11 px-2 font-medium uppercase underline underline-offset-4",
 };

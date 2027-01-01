@@ -1,9 +1,9 @@
-const link = "text-link underline underline-offset-2";
+const link = "underline underline-offset-2";
 
 // Credits we must show for the text, meaning and audio. See public/quran-text/LICENSE.txt.
 export function Sources({ hasAudio = true }) {
   return (
-    <p className="text-center text-xs leading-5 text-muted">
+    <p className="text-center text-xs leading-5 opacity-70">
       Qur&apos;an text{hasAudio && " and transliteration"}:{" "}
       <a className={link} href="https://tanzil.net">
         Tanzil

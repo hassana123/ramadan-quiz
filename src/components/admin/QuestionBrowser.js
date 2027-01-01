@@ -19,7 +19,7 @@ export function QuestionBrowser({ questions, usedOn, isFull, onAdd }) {
   const found = searchQuestions(questions, text)
     .filter((question) => level === "All" || question.level === level)
     // Questions already on another day go last.
-    .toSorted((a, b) => Number(a.id in usedOn) - Number(b.id in usedOn));
+    .sort((a, b) => Number(a.id in usedOn) - Number(b.id in usedOn));
 
   function change(setter) {
     return (value) => {
