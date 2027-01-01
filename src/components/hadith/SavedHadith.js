@@ -14,7 +14,7 @@ export function SavedHadith({ isOpen, onClose, saved, onOpen }) {
           </p>
         )}
         <ul className="mt-4 space-y-3">
-          {saved.map(({ id, text, source }) => (
+          {saved.map(({ id, arabic, text, source }) => (
             <li key={id}>
               <button
                 type="button"
@@ -22,6 +22,9 @@ export function SavedHadith({ isOpen, onClose, saved, onOpen }) {
                 className="flex w-full items-center gap-3 rounded-[20px] border border-line/20 bg-white p-4 text-left focus-visible:outline-3 focus-visible:outline-star"
               >
                 <span className="min-w-0 flex-1">
+                  <span lang="ar" dir="rtl" className="mb-1 block font-arabic text-lg leading-8">
+                    {arabic}
+                  </span>
                   <span className="block font-heading text-sm leading-6">“{text}”</span>
                   <span className="mt-1 block text-[0.8125rem] text-muted">{source}</span>
                 </span>

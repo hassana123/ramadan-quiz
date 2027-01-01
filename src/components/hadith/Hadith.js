@@ -66,19 +66,37 @@ export function Hadith() {
               <Icon name="bookmark" className="size-5" filled={saved.length > 0} />
             </button>
           </TopBar>
-          <div className="mt-4 flex min-h-11">{hadith && <DayPicker {...page} />}</div>
+          <div className="mt-4 flex min-h-11 short:mt-1">{hadith && <DayPicker {...page} />}</div>
         </>
       )}
 
-      <div {...(quiet.isOn ? {} : swipe)} className="relative flex flex-1 touch-pan-y flex-col justify-center py-8">
+      <div {...(quiet.isOn ? {} : swipe)} className="relative flex flex-1 touch-pan-y flex-col justify-center py-8 short:py-3">
         {quiet.isOn && !quiet.isOver && (
           <div
             aria-hidden="true"
             className="absolute inset-0 -z-10 m-auto size-80 rounded-full bg-[radial-gradient(closest-side,var(--color-glow),transparent)] motion-safe:animate-breathe"
           />
         )}
-        {hadith && <HadithWords key={`${page.day}-${hadith.id}`} hadith={hadith} />}
+        {hadith && (
+          <HadithWords
+            key={`${page.day}-${hadith.id}`}
+            hadith={hadith}
+            showsTransliteration={page.showsTransliteration}
+          />
+        )}
       </div>
+
+      {hadith && !quiet.isOn && (
+        <button
+          type="button"
+          aria-pressed={page.showsTransliteration}
+          onClick={page.toggleTransliteration}
+          className="mx-auto mb-6 flex min-h-11 short:mb-4 items-center gap-2 rounded-full border border-white/35 px-5 text-sm font-medium focus-visible:outline-3 focus-visible:outline-star aria-pressed:border-star aria-pressed:bg-white/15"
+        >
+          {page.showsTransliteration && <Icon name="check" className="size-4.5 text-star" />}
+          Transliteration
+        </button>
+      )}
 
       {quiet.isOn ? (
         <div className="flex min-h-40 flex-col items-center justify-between gap-6 text-center">
@@ -94,7 +112,7 @@ export function Hadith() {
           </Button>
         </div>
       ) : (
-        <div className="flex min-h-40 items-end justify-center gap-6">
+        <div className="flex items-end justify-center gap-6">
           <RoundAction icon="bookmark" isFilled={isSaved} aria-pressed={isSaved} onClick={page.toggleSaved}>
             {isSaved ? "Saved" : "Save"}
           </RoundAction>

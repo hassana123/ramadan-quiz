@@ -20,4 +20,5 @@ export const STORAGE_KEYS = {
   reader: "hallaly:reader",
   installClosed: "hallaly:install-closed",
   savedHadith: "hallaly:saved-hadith",
+  hadithTransliteration: "hallaly:hadith-transliteration",
 };

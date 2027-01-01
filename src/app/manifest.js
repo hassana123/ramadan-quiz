@@ -1,9 +1,12 @@
+import { SITE } from "@/lib/site";
+
 export default function manifest() {
   return {
-    name: "Hallaly",
-    short_name: "Hallaly",
-    description:
-      "Test and improve your Islamic knowledge with questions from the Quran and Hadith.",
+    id: "/",
+    name: SITE.name,
+    short_name: SITE.name,
+    description: SITE.description,
+    lang: "en",
     start_url: "/",
     display: "standalone",
     background_color: "#fcfefe",

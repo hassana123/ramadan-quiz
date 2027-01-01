@@ -4,6 +4,8 @@ import { useState } from "react";
 import { addDays } from "@/lib/dates";
 import { getHadith, getHadithsById } from "@/lib/hadith";
 import { PROGRESS } from "@/lib/progress";
+import { STORAGE_KEYS } from "@/lib/storageKeys";
+import { useLocalStorage } from "./useLocalStorage";
 import { useProgress } from "./useProgress";
 import { useToday } from "./useToday";
 
@@ -13,6 +15,10 @@ const DAYS_BACK = 3; // the list has four hadith, so going further back would on
 export function useHadith() {
   const today = useToday();
   const [savedIds, setSavedIds] = useProgress(PROGRESS.hadith);
+  const [showsTransliteration, setShowsTransliteration] = useLocalStorage(
+    STORAGE_KEYS.hadithTransliteration,
+    false,
+  );
   const [daysBack, setDaysBack] = useState(0);
   const [openSavedId, setOpenSavedId] = useState(null);
 
@@ -32,6 +38,8 @@ export function useHadith() {
     isToday: day !== null && daysBack === 0,
     isSaved: Boolean(hadith && savedIds.includes(hadith.id)),
     saved,
+    showsTransliteration,
+    toggleTransliteration: () => setShowsTransliteration((shows) => !shows),
     openSaved: setOpenSavedId,
     backToToday: () => goBack(0),
     // undefined when there is nothing further that way

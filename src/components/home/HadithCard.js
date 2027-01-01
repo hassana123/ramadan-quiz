@@ -13,6 +13,9 @@ export function HadithCard({ hadith }) {
     <Card tone="night" className="flex min-h-55 flex-col px-4.5 py-5 shadow-md">
       <h2 className="font-black uppercase">Hadith of the day</h2>
       <p className="mt-3 text-sm font-bold">{HADITH_INTRO}</p>
+      <p lang="ar" dir="rtl" className="my-2 font-arabic text-[1.35rem] leading-[1.8]">
+        {hadith.arabic}
+      </p>
       <blockquote className="text-sm leading-5.5 tracking-wide italic">
         &quot;{hadith.text}&quot;
       </blockquote>
