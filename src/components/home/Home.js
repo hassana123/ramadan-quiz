@@ -45,8 +45,8 @@ export function Home() {
         />
       }
     >
-      <PrayerCard />
       <QuizCard />
+      <PrayerCard />
       <FeatureGrid />
       <div className="min-h-55">{today && <HadithCard hadith={getHadith(today)} />}</div>
       <TopPlayers />
