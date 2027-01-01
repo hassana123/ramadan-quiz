@@ -10,6 +10,19 @@ export function getSurah(number) {
   return SURAHS.find((surah) => surah.number === number);
 }
 
+const simplify = (text) => text.toLowerCase().replace(/[^a-z0-9\u0621-\u064a]/g, "");
+
+// Finds surahs by number, or by part of their English or Arabic name.
+export function searchSurahs(text) {
+  const wanted = simplify(text);
+  return SURAHS.filter(
+    ({ number, name, arabic }) =>
+      String(number) === wanted ||
+      simplify(name).includes(wanted) ||
+      simplify(arabic).includes(wanted),
+  );
+}
+
 // A verse's place in the whole Qur'an, from 1 to 6236. Audio files are named by it.
 export function getVerseNumber(surahNumber, verse) {
   return SURAHS.slice(0, surahNumber - 1).reduce((sum, { verses }) => sum + verses, verse);
@@ -61,6 +74,7 @@ export function getQuranProgress(totalPages, goal) {
       ...juz,
       surahName: quran.surahs[juz.surah - 1].name,
       status: getStatus(juz, juz.number === juzDone + 1, pagesRead),
+      share: Math.max(0, Math.min(1, (pagesRead - juz.startPage + 1) / (juz.endPage - juz.startPage + 1))),
     })),
   };
 }

@@ -4,16 +4,15 @@ import { useState } from "react";
 import { PointsBadge } from "@/components/quiz/PointsBadge";
 import { QuizOption } from "@/components/quiz/QuizOption";
 import { TimerRing } from "@/components/quiz/TimerRing";
-import { Button } from "@/components/ui/Button";
 import { Avatar } from "@/components/ui/Avatar";
 import { CloseButton } from "@/components/ui/CloseButton";
 import { CoinIcon } from "@/components/ui/CoinIcon";
-import { Dialog } from "@/components/ui/Dialog";
 import { useRoomQuestion } from "@/hooks/useRoomQuestion";
 import { cn } from "@/lib/cn";
 import { getRoomMessage } from "@/lib/rooms";
 import { RoomRivals } from "./RoomRivals";
 import { RoomScores } from "./RoomScores";
+import { LeaveDialog } from "./LeaveDialog";
 import { RoomScreen } from "./RoomScreen";
 
 const LETTERS = ["A", "B", "C", "D"];
@@ -47,27 +46,8 @@ function RoundResult({ question, lesson }) {
   );
 }
 
-function LeaveDialog({ isOpen, onClose, onLeave }) {
-  return (
-    <Dialog isOpen={isOpen} onClose={onClose} label="Leave the game?">
-      <div className="px-5 pt-7 pb-4 text-center">
-        <h2 className="font-heading text-[1.6rem] font-medium">Leave the game?</h2>
-        <p className="mt-2.5 mb-6 text-[0.95rem] leading-6 text-ink/75">
-          You can&apos;t come back to this game, and your points here will be gone.
-        </p>
-        <Button variant="dark" fullWidth onClick={onClose}>
-          Keep playing
-        </Button>
-        <Button variant="link" className="mt-4 text-error" onClick={onLeave}>
-          Leave game
-        </Button>
-      </div>
-    </Dialog>
-  );
-}
-
 // One question for everyone. Tapping an option is the answer: there is no Submit button.
-export function RoomQuestion({ game, onLeave }) {
+export function RoomQuestion({ game, ...exits }) {
   const { room, receivedAt, actionProblem, answer } = game;
   const { question, players } = room;
   const { text, lesson, opensIn, closesIn, nextIn } = useRoomQuestion({ question, receivedAt });
@@ -164,7 +144,7 @@ export function RoomQuestion({ game, onLeave }) {
           <RoomScores players={players} />
         </section>
       )}
-      <LeaveDialog isOpen={isLeaving} onClose={() => setIsLeaving(false)} onLeave={onLeave} />
+      <LeaveDialog room={room} isOpen={isLeaving} onClose={() => setIsLeaving(false)} {...exits} />
     </RoomScreen>
   );
 }

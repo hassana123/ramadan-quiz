@@ -42,6 +42,8 @@ export function useOnboarding() {
 
   return {
     stage: showsWelcome ? "welcome" : STAGES[Math.min(step, 1)],
+    // False for someone who came here to sign in, so nothing gets in their way.
+    offersInstall: showsWelcome && !signin,
     signInFailed: signin === "failed",
     continueAsGuest,
   };

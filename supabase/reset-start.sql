@@ -27,7 +27,7 @@ end;
 $$;
 
 -- Deletes Hallaly's own tables and functions, and nothing else.
-drop view if exists public.all_scores, public.all_players;
+drop view if exists public.all_points, public.all_scores, public.all_players;
 drop table if exists
   public.progress, public.deeds, public.extra_games, public.app_activity, public.guest_scores, public.guest_players,
   public.quiz_room_players, public.quiz_rooms, public.quiz_scores, public.ramadan_seasons,
@@ -45,7 +45,7 @@ begin
       'require_admin', 'admin_overview', 'admin_day_results', 'admin_players', 'admin_set_hidden',
       'room_rules', 'lock_room', 'move_room_on', 'show_room', 'check_room_questions',
       'create_room', 'join_room', 'room_state', 'start_room', 'answer_room', 'restart_room',
-      'leave_room', 'record_activity', 'admin_activity',
+      'leave_room', 'my_room', 'end_room', 'record_activity', 'admin_activity',
       'check_quiz', 'mark_answers', 'clean_guest_name', 'save_guest_answers', 'rename_guest',
       'claim_guest', 'save_extra_game', 'my_extra_games'
     )

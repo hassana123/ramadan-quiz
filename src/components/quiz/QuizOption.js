@@ -33,7 +33,7 @@ export function QuizOption({ status = "idle", letter, children, ...props }) {
       type="button"
       aria-pressed={status === "selected" || status === "correct" || status === "wrong"}
       className={cn(
-        "relative min-h-16 w-full rounded-4xl px-14 py-4 text-sm font-bold tracking-wide uppercase transition",
+        "relative min-h-16 w-full rounded-4xl px-14 py-4 text-sm short:min-h-14 short:py-2.5 font-bold tracking-wide uppercase transition",
         "focus-visible:outline-4 focus-visible:outline-offset-2 focus-visible:outline-star",
         looks[status],
       )}

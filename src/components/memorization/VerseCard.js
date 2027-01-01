@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import { VerseNotes } from "@/components/quran/VerseNotes";
 import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/cn";
@@ -23,19 +26,21 @@ function Transliteration({ html, share }) {
 }
 
 // level: how much is hidden. 0 = nothing, 1 = the second half, 2 = everything.
+// Tapping a hidden word shows just that one.
 export function VerseCard({ verse, level, isRevealed, onToggleReveal }) {
   const { basmala, arabic, transliteration, meaning, notes } = verse;
   const words = splitVerse(arabic);
   const shown = isRevealed ? words.length : countShown(words.length, level);
-  const hidden = words.length - shown;
+  const [peeked, setPeeked] = useState([]); // the hidden words someone has looked at
+  const hidden = words.length - shown - (isRevealed ? 0 : peeked.length);
 
   return (
     <section
       aria-label="Verse"
-      className="flex flex-col items-center rounded-[28px] bg-page px-5.5 pt-5 pb-5.5 text-center text-ink shadow-[0_7px_0_var(--color-mist)]"
+      className="flex flex-col items-center rounded-[28px] bg-page px-5 pt-3 pb-5 text-center text-ink shadow-[0_7px_0_var(--color-mist),0_22px_40px_rgb(0_0_0/0.3)] motion-safe:animate-flip"
     >
-      <div className="flex min-h-11 w-full items-center justify-between gap-3 text-sm font-medium text-ink/75">
-        <span>{level === 0 ? "Read and listen" : "Say the hidden words"}</span>
+      <div className="flex min-h-11 w-full items-center justify-between gap-3 text-left text-sm font-medium text-ink/75">
+        <span>{level === 0 ? "Read and listen" : "Say the hidden words. Tap one to check."}</span>
         {level > 0 && (
           <button
             type="button"
@@ -49,7 +54,7 @@ export function VerseCard({ verse, level, isRevealed, onToggleReveal }) {
       </div>
 
       {basmala && (
-        <p lang="ar" dir="rtl" className="mt-4 font-quran text-xl leading-[2] text-muted">
+        <p lang="ar" dir="rtl" className="mt-4 font-quran text-[length:calc(1.25rem*var(--quran-scale))] leading-(--quran-line) text-muted">
           {basmala}
         </p>
       )}
@@ -57,22 +62,29 @@ export function VerseCard({ verse, level, isRevealed, onToggleReveal }) {
         lang="ar"
         dir="rtl"
         className={cn(
-          "font-quran leading-[2.3] text-night",
-          words.length > 30 ? "text-2xl" : "text-[clamp(1.6rem,8.5vw,2.2rem)]",
+          "font-quran leading-(--quran-line) text-night",
+          words.length > 30
+            ? "text-[length:calc(1.5rem*var(--quran-scale))]"
+            : "text-[length:calc(clamp(1.6rem,8.5vw,2.2rem)*var(--quran-scale))]",
         )}
       >
         {words.slice(0, shown).join(" ")}{" "}
-        {hidden > 0 && (
-          <span aria-hidden="true">
-            {words.slice(shown).map((word, index) => (
-              <span key={index}>
-                <span className="inline-block h-[1.4em] overflow-hidden rounded-xl border-2 border-dashed border-leaf bg-mist align-middle leading-none text-transparent select-none">
-                  {word}
-                </span>{" "}
-              </span>
-            ))}
+        {words.slice(shown).map((word, index) => (
+          <span key={index}>
+            {peeked.includes(index) ? (
+              <span className="inline-block text-leaf-dark motion-safe:animate-pop">{word}</span>
+            ) : (
+              <button
+                type="button"
+                aria-label={`Show hidden word ${index + 1}`}
+                onClick={() => setPeeked((old) => [...old, index])}
+                className="inline-block h-[1.4em] min-w-11 cursor-pointer overflow-hidden rounded-xl bg-linear-to-b from-mist to-[#bcd9d2] align-middle leading-none text-transparent shadow-[0_3px_0_#a3c7be,inset_0_1px_0_white] transition select-none focus-visible:outline-3 focus-visible:outline-star active:translate-y-0.5"
+              >
+                {word}
+              </button>
+            )}{" "}
           </span>
-        )}
+        ))}
       </p>
       {hidden > 0 && (
         <p className="sr-only">

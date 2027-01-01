@@ -26,4 +26,4 @@ export function getBadgeProgress(points) {
 
 // The best badge that these points have just reached, or undefined.
 export const getNewBadge = (total, gained) =>
-  BADGES.findLast(({ points }) => points <= total && points > total - gained);
+  BADGES.filter(({ points }) => points <= total && points > total - gained).at(-1);

@@ -1,16 +1,13 @@
 import { cn } from "@/lib/cn";
-import { toArabicDigits } from "@/lib/reader";
+import { getArabicStyle, toArabicDigits } from "@/lib/reader";
 import { VerseNotes } from "./VerseNotes";
 
-const sizes = {
-  small: "text-[1.4rem]",
-  medium: "text-[1.75rem]",
-  large: "text-[2.2rem]",
-};
+const verseLook = "font-quran text-[length:calc(1.75rem*var(--quran-scale))] leading-(--quran-line)";
+const LARGEST_JUSTIFIED = 115; // above this, full lines would leave wide gaps between words
 
-// The numbered sign at the end of a verse.
+// The numbered sign at the end of a verse. Always in one font, as not every font draws it well.
 function VerseEnd({ verse }) {
-  return <span className="text-leaf-dark">{`\u00A0\u06DD${toArabicDigits(verse)}`}</span>;
+  return <span className="font-[family-name:var(--font-amiri-quran)] leading-none text-(--sign)">{`\u00A0\u06DD${toArabicDigits(verse)}`}</span>;
 }
 
 function SurahHeading({ surah, basmala }) {
@@ -25,7 +22,7 @@ function SurahHeading({ surah, basmala }) {
         </h2>
       </div>
       {basmala && (
-        <p lang="ar" dir="rtl" className="mt-3 font-quran text-2xl leading-[2] text-night">
+        <p lang="ar" dir="rtl" className="mt-3 font-quran text-[length:calc(1.5rem*var(--quran-scale))] leading-(--quran-line)">
           {basmala}
         </p>
       )}
@@ -33,9 +30,9 @@ function SurahHeading({ surah, basmala }) {
   );
 }
 
-function ArabicVerses({ verses, className }) {
+function ArabicVerses({ verses, isJustified }) {
   return (
-    <p lang="ar" dir="rtl" className={cn("text-justify font-quran leading-[2.3] text-night", className)}>
+    <p lang="ar" dir="rtl" className={cn(verseLook, isJustified && "text-justify")}>
       {verses.map(({ number, arabic }) => (
         <span key={number}>
           {arabic}
@@ -46,17 +43,17 @@ function ArabicVerses({ verses, className }) {
   );
 }
 
-function VersesWithMeaning({ verses, className }) {
+function VersesWithMeaning({ verses }) {
   return (
     <ol>
       {verses.map(({ number, arabic, meaning, notes }) => (
-        <li key={number} className="border-b border-line/20 py-4 last:border-0">
-          <p lang="ar" dir="rtl" className={cn("font-quran leading-[2.3] text-night", className)}>
+        <li key={number} className="border-b border-(--frame) py-4 last:border-0">
+          <p lang="ar" dir="rtl" className={verseLook}>
             {arabic}
             <VerseEnd verse={number} />
           </p>
-          <p className="mt-2 leading-6 text-ink/80">
-            <span className="text-muted">{number}.</span> {meaning}
+          <p className="mt-2 leading-6 opacity-85">
+            {number}. {meaning}
           </p>
           {notes && <VerseNotes notes={notes} />}
         </li>
@@ -65,12 +62,14 @@ function VersesWithMeaning({ verses, className }) {
   );
 }
 
+// One page, in a double frame like a printed Qur'an.
 // sections: from getPageSections. texts: { 112: [verses] }
 export function PageText({ sections, texts, settings }) {
   const Verses = settings.view === "meaning" ? VersesWithMeaning : ArabicVerses;
 
   return (
-    <article className="space-y-8">
+    <article style={getArabicStyle(settings)} className="rounded-3xl border-2 border-(--frame) p-1">
+      <div className="space-y-8 rounded-[19px] border border-(--frame) px-2.5 pt-3 pb-5">
       {sections.map(({ surah, from, to }) => {
         const verses = texts[surah.number]
           .slice(from - 1, to)
@@ -78,10 +77,11 @@ export function PageText({ sections, texts, settings }) {
         return (
           <section key={surah.number} id={`surah-${surah.number}`} aria-label={surah.name} className="scroll-mt-4">
             {from === 1 && <SurahHeading surah={surah} basmala={verses[0].basmala} />}
-            <Verses verses={verses} className={sizes[settings.size]} />
+            <Verses verses={verses} isJustified={settings.size <= LARGEST_JUSTIFIED} />
           </section>
         );
       })}
+      </div>
     </article>
   );
 }

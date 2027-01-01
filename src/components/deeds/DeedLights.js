@@ -6,9 +6,9 @@ const countLights = (number) => `${number} ${number === 1 ? "light" : "lights"}`
 
 // Where the deeds are kept. place comes from useDeeds.
 const places = {
-  device: "It stays on this device. Sign in to keep it.",
-  account: "It's saved to your account.",
-  waiting: "It will be saved to your account soon.",
+  device: "They stay on this device. Sign in to keep them.",
+  account: "They're saved to your account, and their points count in your total.",
+  waiting: "They will be saved to your account soon.",
 };
 
 // Every deed is a star. The empty ones show how close the next goal is.
@@ -42,7 +42,7 @@ export function DeedLights({ count, streak, place }) {
       </p>
       <p className="mt-3 flex items-center justify-center gap-2 text-xs text-mint">
         <Icon name="lock" className="size-4 shrink-0" />
-        Only you can see this. {places[place]}
+        Only you can see your deeds. {places[place]}
       </p>
     </section>
   );

@@ -2,6 +2,8 @@
 
 import { PROGRESS } from "@/lib/progress";
 import { getGoal, getPaceMessage, getQuranProgress } from "@/lib/quran";
+import { getWeek } from "@/lib/ramadan";
+import { getStreak } from "@/lib/streak";
 import { useProgress } from "./useProgress";
 import { useToday } from "./useToday";
 
@@ -14,6 +16,8 @@ export function useQuran() {
   const totalPages = Object.values(saved.pages).reduce((sum, pages) => sum + pages, 0);
   const progress = getQuranProgress(totalPages, goal);
 
+  const daysRead = Object.keys(saved.pages).filter((day) => saved.pages[day] > 0);
+
   function setPagesToday(change) {
     setSaved((old) => ({
       ...old,
@@ -25,6 +29,9 @@ export function useQuran() {
     goal,
     pagesToday: saved.pages[today] ?? 0,
     ...progress,
+    streak: today ? getStreak(daysRead, today) : 0,
+    // This week, Monday first: [{ key, weekday, isToday, pages }]
+    week: today ? getWeek(today, daysRead).map((day) => ({ ...day, pages: saved.pages[day.key] ?? 0 })) : [],
     paceMessage:
       today && getPaceMessage({ today, totalPages, goal, isFinished: progress.isFinished }),
     setGoal: (id) => setSaved((old) => ({ ...old, goal: id })),

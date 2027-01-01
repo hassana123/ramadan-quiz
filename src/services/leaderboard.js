@@ -4,7 +4,7 @@ import { readGuest } from "./guest";
 
 // Both return [{ id, place, username, points, isMe, isGuest }], highest points first.
 
-// period: "week" or "ramadan". today: the date where this person is.
+// period: "all", "week" or "ramadan". today: the date where this person is.
 export async function fetchLeaderboard(period, today) {
   if (!isSupabaseConfigured) throw new Error("Supabase isn't set up");
   const guest = readGuest();

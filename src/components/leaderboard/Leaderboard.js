@@ -48,7 +48,7 @@ export function Leaderboard() {
               options={periods}
               value={period}
               onChange={setPicked}
-              className="mx-auto mt-4 max-w-80 [&>button]:px-2"
+              className="mx-auto mt-4 max-w-88 [&>button]:px-1"
             />
           )}
           {isLastYear && (

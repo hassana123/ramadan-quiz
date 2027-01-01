@@ -5,8 +5,8 @@ import { useState } from "react";
 import { TopBar } from "@/components/layout/TopBar";
 import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
-import { getRoomMessage, getRoomPath, isRoomCode } from "@/lib/rooms";
-import { createRoom } from "@/services/rooms";
+import { getRoomPath, isRoomCode } from "@/lib/rooms";
+import { CreateSheet } from "./CreateSheet";
 import { CodeField } from "./CodeField";
 import { RoomGate } from "./RoomGate";
 import { RoomHero } from "./RoomHero";
@@ -22,19 +22,7 @@ export function StartPage() {
   const router = useRouter();
   const [code, setCode] = useState("");
   const [codeError, setCodeError] = useState(null);
-  const [createError, setCreateError] = useState(null);
   const [isCreating, setIsCreating] = useState(false);
-
-  async function create() {
-    setIsCreating(true);
-    setCreateError(null);
-    try {
-      router.push(getRoomPath(await createRoom()));
-    } catch ({ message }) {
-      setCreateError(getRoomMessage(message));
-    }
-    setIsCreating(false);
-  }
 
   function join(event) {
     event.preventDefault();
@@ -58,16 +46,10 @@ export function StartPage() {
         fullWidth
         className="mt-6 min-h-16 rounded-3xl text-lg shadow-[0_6px_0_var(--color-coin-dark)]"
         icon={<Icon name="plus" className="size-6 [stroke-width:2.4]" />}
-        isLoading={isCreating}
-        onClick={create}
+        onClick={() => setIsCreating(true)}
       >
-        {isCreating ? "Making your room..." : "Create a room"}
+        Create a room
       </Button>
-      {createError && (
-        <p role="alert" className="mt-5 text-center text-sm text-star">
-          {createError}
-        </p>
-      )}
 
       <form onSubmit={join} noValidate className="mt-9 rounded-[28px] border border-white/15 bg-hill-dark/70 p-5">
         <CodeField
@@ -93,6 +75,7 @@ export function StartPage() {
         ))}
       </ul>
       <p className="mt-6 text-center text-xs text-mint">Room points don&apos;t change the leaderboard.</p>
+      <CreateSheet isOpen={isCreating} onClose={() => setIsCreating(false)} />
     </RoomScreen>
   );
 }

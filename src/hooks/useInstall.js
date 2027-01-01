@@ -5,7 +5,7 @@ import { acceptInstallOffer, getInstallWay, listenToInstall } from "@/lib/instal
 import { STORAGE_KEYS } from "@/lib/storageKeys";
 import { useLocalStorage } from "./useLocalStorage";
 
-const WAIT_MS = 3000; // lets people see the page first
+const WAIT_MS = 1500; // lets people see the page first
 const QUIET_MS = 14 * 24 * 60 * 60 * 1000; // after closing it, it stays away for two weeks
 
 // const install = useInstall({ opensByItself: true });

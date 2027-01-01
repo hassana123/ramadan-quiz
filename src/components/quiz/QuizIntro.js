@@ -10,8 +10,8 @@ const rules = [
   "When time runs out, the next question comes by itself.",
 ];
 
-// The first quiz page. Put its buttons inside.
-export function QuizIntro({ round, children }) {
+// The first quiz page. Put its buttons inside. picker: the button that changes the topic.
+export function QuizIntro({ round, picker, children }) {
   return (
     <NightScreen hasNav className="pt-6 pb-0">
       <QuizHero
@@ -20,6 +20,7 @@ export function QuizIntro({ round, children }) {
         note={round.isDone && round.doneNote}
         facts={getQuizFacts(round.questions)}
         home={round.home}
+        picker={picker}
       />
       <ul className="mt-5 space-y-2.5">
         {rules.map((rule) => (

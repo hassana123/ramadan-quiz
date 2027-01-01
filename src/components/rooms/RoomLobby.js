@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { CloseButton } from "@/components/ui/CloseButton";
 import { Icon } from "@/components/ui/Icon";
@@ -8,16 +9,19 @@ import { useCopy } from "@/hooks/useCopy";
 import { useShare } from "@/hooks/useShare";
 import { getRoomMessage, getRoomPath, MIN_PLAYERS } from "@/lib/rooms";
 import { getAppUrl } from "@/lib/share";
+import { LeaveDialog } from "./LeaveDialog";
 import { RoomScreen } from "./RoomScreen";
 import { RoomSeats } from "./RoomSeats";
 
-function getStatus({ isAlone, isHost }) {
+function getStatus({ isAlone, isFull, isHost }) {
   if (isAlone) return "Waiting for someone to join...";
+  if (isFull && isHost) return "The room is full. Start when you're ready.";
   return isHost ? "Everyone here? Start when you're ready." : "Waiting for the host to start...";
 }
 
 // Before the game: the code to share, and who is here.
-export function RoomLobby({ game, onLeave }) {
+export function RoomLobby({ game, ...exits }) {
+  const [isLeaving, setIsLeaving] = useState(false);
   const { room, isBusy, actionProblem, start } = game;
   const share = useShare();
   const { result, copy } = useCopy();
@@ -35,7 +39,7 @@ export function RoomLobby({ game, onLeave }) {
   return (
     <RoomScreen className="pt-6 pb-0">
       <div className="grid grid-cols-[1fr_auto_1fr] items-center">
-        <CloseButton label="Leave the room" onClick={onLeave} />
+        <CloseButton label="Leave the room" onClick={() => setIsLeaving(true)} />
         <p className="font-heading text-lg font-medium">Quiz room</p>
       </div>
 
@@ -74,7 +78,7 @@ export function RoomLobby({ game, onLeave }) {
 
       <div className="sticky bottom-0 -mx-4 mt-auto bg-linear-to-t from-night from-75% to-transparent px-4 pt-10 pb-6 text-center">
         <p role="status" className="min-h-5 text-sm text-mint">
-          {actionProblem ? getRoomMessage(actionProblem) : getStatus({ isAlone, isHost: room.is_host })}
+          {actionProblem ? getRoomMessage(actionProblem) : getStatus({ isAlone, isFull: room.players.length >= room.most_players, isHost: room.is_host })}
         </p>
         {room.is_host && (
           <Button
@@ -89,6 +93,7 @@ export function RoomLobby({ game, onLeave }) {
           </Button>
         )}
       </div>
+      <LeaveDialog room={room} isOpen={isLeaving} onClose={() => setIsLeaving(false)} {...exits} />
       <ShareSheet {...share.sheet} />
     </RoomScreen>
   );

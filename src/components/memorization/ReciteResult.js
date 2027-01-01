@@ -18,7 +18,7 @@ export function ReciteResult({ verse, result, onRetry, onClose }) {
       </div>
       {hasMarks && (
         <>
-          <p lang="ar" dir="rtl" className="mt-3 max-h-72 overflow-y-auto py-3 font-quran text-2xl leading-[2.3] text-night">
+          <p lang="ar" dir="rtl" className="mt-3 max-h-72 overflow-y-auto py-3 font-quran text-[length:calc(1.5rem*var(--quran-scale))] leading-(--quran-line) text-night">
             {words.map((word, index) => (
               <span key={index}>
                 <span

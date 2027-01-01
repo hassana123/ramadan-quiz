@@ -19,9 +19,15 @@ function OpenRoom({ code }) {
   const game = useRoom(code);
   const { room, problem } = game;
 
-  function leave() {
-    game.leave();
-    router.push("/rooms");
+  // Going out keeps their place: a banner on the other pages takes them back.
+  const goOut = () => router.push("/rooms");
+  async function leave() {
+    await game.leave();
+    goOut();
+  }
+  async function end() {
+    await game.end();
+    goOut();
   }
 
   if (room && !isFinal(problem)) {
@@ -29,7 +35,7 @@ function OpenRoom({ code }) {
     // A new question starts fresh, so nothing of the last one stays on the screen.
     return (
       <>
-        <Screen key={room.question?.number ?? room.status} game={game} onLeave={leave} />
+        <Screen key={room.question?.number ?? room.status} game={game} onGoOut={goOut} onLeave={leave} onEnd={end} />
         {problem && (
           <p role="alert" className="fixed inset-x-0 top-0 z-30 bg-coffee px-4 py-2 text-center text-sm text-white">
             Connection lost. Trying again...

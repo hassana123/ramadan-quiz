@@ -13,6 +13,7 @@ const getNumbers = (page) => getPageSections(page).map(({ surah }) => surah.numb
 export function useQuranReader(openPage) {
   const quran = useQuran();
   const [page, setPage] = useState(isPage(openPage) ? openPage : quran.nextPage);
+  const [turn, setTurn] = useState(null); // which way the page was turned: "next" or "back"
   const [hasFinished, setHasFinished] = useState(false);
   const { status, texts, retry } = useSurahTexts(
     getNumbers(page),
@@ -24,6 +25,7 @@ export function useQuranReader(openPage) {
   else if (page > quran.nextPage) place = "ahead";
 
   function goTo(nextPage) {
+    setTurn(nextPage > page ? "next" : "back");
     setPage(nextPage);
     setHasFinished(false);
     // Keeps the page in the address, so a refresh opens the same one.
@@ -39,6 +41,7 @@ export function useQuranReader(openPage) {
 
   return {
     page,
+    turn,
     sections: getPageSections(page),
     status,
     texts,

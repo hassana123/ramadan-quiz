@@ -7,19 +7,7 @@ import { SheetTitle } from "@/components/ui/SheetTitle";
 import { TextField } from "@/components/ui/TextField";
 import { cn } from "@/lib/cn";
 import { GOOD_TO_START } from "@/lib/memorization";
-import { getSurah, SURAHS } from "@/lib/quran";
-
-const simplify = (text) => text.toLowerCase().replace(/[^a-z0-9\u0621-\u064a]/g, "");
-
-function search(text) {
-  const wanted = simplify(text);
-  return SURAHS.filter(
-    ({ number, name, arabic }) =>
-      String(number) === wanted ||
-      simplify(name).includes(wanted) ||
-      simplify(arabic).includes(wanted),
-  );
-}
+import { getSurah, searchSurahs, SURAHS } from "@/lib/quran";
 
 function PickerRow({ surah, added, onAdd, onRemove }) {
   const canRemove = added && added.learned.length === 0;
@@ -52,7 +40,7 @@ function PickerRow({ surah, added, onAdd, onRemove }) {
 function PickerContent({ surahs, onAdd, onRemove, onClose }) {
   const [text, setText] = useState("");
   const groups = text.trim()
-    ? [{ title: "Results", list: search(text) }]
+    ? [{ title: "Results", list: searchSurahs(text) }]
     : [
         { title: "Good to start with", list: GOOD_TO_START.map(getSurah) },
         { title: "All surahs", list: SURAHS },

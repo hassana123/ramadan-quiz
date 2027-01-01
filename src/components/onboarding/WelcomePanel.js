@@ -3,10 +3,12 @@ import prayerMat from "@/assets/onboarding/prayer-mat.png";
 import ramadanKareem from "@/assets/onboarding/ramadan-kareem.svg";
 import { GoogleButton } from "@/components/auth/GoogleButton";
 import { Button } from "@/components/ui/Button";
+import { Icon } from "@/components/ui/Icon";
 import { cn } from "@/lib/cn";
 
 // The welcome message and the two ways in. It waits, hidden, until isVisible.
-export function WelcomePanel({ isVisible, signInFailed, onContinueAsGuest }) {
+// Leave out onGetApp when the app can't be installed.
+export function WelcomePanel({ isVisible, signInFailed, onContinueAsGuest, onGetApp }) {
   return (
     <div
       inert={!isVisible}
@@ -42,6 +44,16 @@ export function WelcomePanel({ isVisible, signInFailed, onContinueAsGuest }) {
         <Button variant="link" className="mt-6 short:mt-4" onClick={onContinueAsGuest}>
           Continue without an account
         </Button>
+        {onGetApp && (
+          <button
+            type="button"
+            onClick={onGetApp}
+            className="mx-auto mt-2 flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium text-mint focus-visible:outline-3 focus-visible:outline-star"
+          >
+            <Icon name="download" className="size-4.5" />
+            Get the app
+          </button>
+        )}
       </div>
     </div>
   );

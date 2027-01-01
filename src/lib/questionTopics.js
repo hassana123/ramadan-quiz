@@ -56,7 +56,7 @@ export function searchQuestions(questions, text) {
 
 const LEVELS = RAMADAN_MIX.map(({ level }) => level);
 export const sortByLevel = (questions) =>
-  questions.toSorted((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
+  [...questions].sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
 
 // Picks a day's questions at random: the usual mix of levels, then any level if there are too few.
 export function pickQuestions(questions) {

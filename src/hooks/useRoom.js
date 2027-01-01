@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { isFinal } from "@/lib/rooms";
 import {
   answerRoom,
+  endRoom,
   fetchRoom,
   joinRoom,
   leaveRoom,
@@ -49,7 +50,8 @@ export function useRoom(code) {
         hasJoined = true;
       } catch ({ message }) {
         if (!isMounted) return;
-        setProblem(message);
+        // It was there a moment ago, so its creator has ended it.
+        setProblem(hasJoined && message === "room_not_found" ? "room_ended" : message);
         if (isFinal(message)) return; // no more asking
       }
       if (isMounted) timer = setTimeout(update, ASK_EVERY_MS);
@@ -87,6 +89,7 @@ export function useRoom(code) {
     start: () => act(() => startRoom(code)),
     answer: (number, choice) => act(() => answerRoom(code, number, choice)),
     playAgain: () => act(() => restartRoom(code)),
+    end: () => endRoom(code).catch(() => {}),
     async leave() {
       await leaveRoom(code).catch(() => {}); // they are counted as gone after a few seconds anyway
       line.current?.tellOthers();

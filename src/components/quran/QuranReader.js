@@ -9,8 +9,10 @@ import { Pager } from "@/components/ui/Pager";
 import { useQueryParam } from "@/hooks/useQueryParam";
 import { useQuranReader } from "@/hooks/useQuranReader";
 import { useReaderSettings } from "@/hooks/useReaderSettings";
+import { useSwipe } from "@/hooks/useSwipe";
 import { useAuth } from "@/hooks/useAuth";
 import { useToday } from "@/hooks/useToday";
+import { cn } from "@/lib/cn";
 import { PAGES } from "@/lib/quran";
 import { getPageJuz } from "@/lib/reader";
 import { PageText } from "./PageText";
@@ -20,7 +22,14 @@ import { Sources } from "./Sources";
 const TRACKER = "/quran";
 const PAGE_NAMES = Array.from({ length: PAGES }, (_, index) => `Page ${index + 1}`);
 const linkLook =
-  "min-h-11 px-1 font-medium text-link underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-star";
+  "min-h-11 px-1 font-medium underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-star";
+
+const papers = {
+  white: "[--frame:var(--color-frame-white)] [--paper:var(--color-page)] [--sign:var(--color-leaf-dark)] text-night",
+  cream: "[--frame:var(--color-frame-cream)] [--paper:var(--color-paper-cream)] [--sign:var(--color-coin-dark)] text-words-cream",
+  night: "[--frame:var(--color-frame-night)] [--paper:var(--color-paper-night)] [--sign:var(--color-gold)] text-words-night",
+};
+const turns = { next: "motion-safe:animate-turn-next", back: "motion-safe:animate-turn-back" };
 
 function TodaysPages({ read, goal }) {
   return (
@@ -36,12 +45,12 @@ function TodaysPages({ read, goal }) {
 }
 
 // The bottom of the page: count it, or say why it won't count.
-function PageActions({ reader }) {
+function PageActions({ reader, variant }) {
   const { place, page, nextPage, canUndo, markRead, undo, goTo } = reader;
 
   if (place === "next") {
     return (
-      <Button variant="dark" fullWidth onClick={markRead}>
+      <Button variant={variant} fullWidth onClick={markRead}>
         I&apos;ve read this page
       </Button>
     );
@@ -51,7 +60,7 @@ function PageActions({ reader }) {
       <p className="mb-2 flex min-h-11 flex-wrap items-center justify-center gap-x-1 text-center text-sm">
         {place === "read" ? (
           <>
-            <Icon name="check" className="size-5 text-leaf-dark [stroke-width:2.6]" />
+            <Icon name="check" className="size-5 text-(--sign) [stroke-width:2.6]" />
             You&apos;ve read this page.
             {canUndo && (
               <button type="button" onClick={undo} className={linkLook}>
@@ -69,7 +78,7 @@ function PageActions({ reader }) {
         )}
       </p>
       {page < PAGES && (
-        <Button variant="dark" fullWidth onClick={() => goTo(page + 1)}>
+        <Button variant={variant} fullWidth onClick={() => goTo(page + 1)}>
           Next page
         </Button>
       )}
@@ -93,7 +102,13 @@ function Reader({ openPage, openSurah }) {
   const reader = useQuranReader(openPage);
   const [settings, changeSettings] = useReaderSettings();
   const [isEditing, setIsEditing] = useState(false);
-  const { page, sections, status, texts } = reader;
+  const { page, turn, sections, status, texts } = reader;
+  const variant = settings.paper === "night" ? "light" : "dark";
+  // Arabic books open from the right, so the next page comes from the left.
+  const swipe = useSwipe({
+    onRight: () => page < PAGES && reader.goTo(page + 1),
+    onLeft: () => page > 1 && reader.goTo(page - 1),
+  });
 
   // A surah can start halfway down the page it was opened on.
   const isLowerDown = page === openPage && sections[0].surah.number !== openSurah;
@@ -105,9 +120,10 @@ function Reader({ openPage, openSurah }) {
 
   return (
     <SheetScreen
-      className="gap-6 pt-8 pb-4"
+      className="gap-6 pt-9 pb-4"
+      paper={cn("bg-(--paper)", papers[settings.paper])}
       header={
-        <div className="w-full pt-6 pb-7">
+        <div className="w-full pt-6 pb-7 short:pt-4 short:pb-5">
           <TopBar title={sections[0].surah.name} href={TRACKER}>
             <button
               type="button"
@@ -152,10 +168,15 @@ function Reader({ openPage, openSurah }) {
           )}
           {status === "ready" && (
             <>
-              <PageText sections={sections} texts={texts} settings={settings} />
+              <div key={page} className={cn("touch-pan-y", turns[turn])} {...swipe}>
+                <PageText sections={sections} texts={texts} settings={settings} />
+                <p aria-hidden="true" className="mt-3 text-center text-xs opacity-70">
+                  Swipe right for the next page
+                </p>
+              </div>
               <Sources hasAudio={false} />
-              <div className="sticky bottom-0 -mx-4 mt-auto bg-linear-to-t from-page from-75% to-transparent px-4 pt-6 pb-5">
-                <PageActions reader={reader} />
+              <div className="sticky bottom-0 -mx-4 mt-auto bg-linear-to-t from-(--paper) from-75% to-transparent px-4 pt-6 pb-5">
+                <PageActions reader={reader} variant={variant} />
               </div>
             </>
           )}

@@ -9,7 +9,7 @@ const LONGEST_NAME = 30;
 
 // Players with equal points share a place.
 function addPlaces(players) {
-  const sorted = players.toSorted((a, b) => b.points - a.points || a.username.localeCompare(b.username));
+  const sorted = [...players].sort((a, b) => b.points - a.points || a.username.localeCompare(b.username));
   return sorted.map((player) => ({
     ...player,
     place: sorted.findIndex(({ points }) => points === player.points) + 1,

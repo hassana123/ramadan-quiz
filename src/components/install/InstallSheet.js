@@ -9,6 +9,7 @@ import { Icon } from "@/components/ui/Icon";
 import { SheetTitle } from "@/components/ui/SheetTitle";
 import { useAuth } from "@/hooks/useAuth";
 import { useCopy } from "@/hooks/useCopy";
+import { useDisplayName } from "@/hooks/useDisplayName";
 import { getAppUrl } from "@/lib/share";
 
 const ADD = [
@@ -84,7 +85,9 @@ function OpenInBrowser({ browser }) {
 
 // An iPhone keeps the app's data apart from the browser's, so a guest starts again there.
 function KeepNote() {
-  const { isGuest } = useAuth();
+  const { user, isGuest } = useAuth();
+  const name = useDisplayName();
+  if (!user && !name) return null; // someone new has nothing to keep yet
   return (
     <p className="mt-4 text-center text-sm leading-6 text-muted">
       {isGuest ? (

@@ -7,6 +7,7 @@ import { AnswerFeedback } from "./AnswerFeedback";
 import { LeaveQuizDialog } from "./LeaveQuizDialog";
 import { PointsBadge } from "./PointsBadge";
 import { QuizOption } from "./QuizOption";
+import { RoundTitle } from "./RoundTitle";
 import { TimerRing } from "./TimerRing";
 
 function getOptionStatus(place, { answer, choice }) {
@@ -15,8 +16,8 @@ function getOptionStatus(place, { answer, choice }) {
   return place === choice ? "wrong" : "dimmed";
 }
 
-// quiz comes from useQuiz.
-export function QuestionScreen({ quiz, home }) {
+// quiz comes from useQuiz, and round from useQuizRound.
+export function QuestionScreen({ quiz, round }) {
   const { question, answer } = quiz;
   const [isLeaving, setIsLeaving] = useState(false);
   const feedback = useRef(null);
@@ -30,7 +31,7 @@ export function QuestionScreen({ quiz, home }) {
   }, [hasAnswer, question]);
 
   return (
-    <NightScreen className="gap-4 pt-4 pb-0">
+    <NightScreen className="gap-4 pt-4 pb-0 short:gap-3">
       <header className="grid grid-cols-3 items-center">
         <CloseButton label="Leave the quiz" onClick={() => setIsLeaving(true)} />
         <div className="justify-self-center">
@@ -41,14 +42,26 @@ export function QuestionScreen({ quiz, home }) {
         </div>
       </header>
 
-      <div className="min-h-20">
-        <p className="text-sm">
+      {round.heading ? (
+        <RoundTitle heading={round.heading}>
+          <p className="shrink-0 text-right text-xs leading-5 text-mint">
+            Question
+            <strong className="block text-sm text-white">
+              {quiz.number} of {quiz.total}
+            </strong>
+          </p>
+        </RoundTitle>
+      ) : (
+        <p className="-mb-2 text-sm">
           Question {quiz.number} of {quiz.total}
         </p>
-        <h1 className="mt-2 text-[clamp(1.35rem,6.6vw,1.8rem)] leading-snug">{question.question}</h1>
+      )}
+
+      <div className="min-h-13">
+        <h1 className="text-[clamp(1.35rem,6.6vw,1.8rem)] leading-snug">{question.question}</h1>
       </div>
 
-      <div className="space-y-3.5">
+      <div className="space-y-3.5 short:space-y-3">
         {question.options.map(({ text, place }) => (
           <QuizOption
             key={place}
@@ -105,7 +118,7 @@ export function QuestionScreen({ quiz, home }) {
       </footer>
 
       <LeaveQuizDialog
-        home={home}
+        home={round.home}
         isOpen={isLeaving}
         onClose={() => setIsLeaving(false)}
         answered={quiz.answeredCount}

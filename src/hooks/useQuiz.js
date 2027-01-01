@@ -6,7 +6,7 @@ import { shuffle } from "@/lib/shuffle";
 import { recordActivity } from "@/services/activity";
 import { checkAnswer } from "@/services/quiz";
 import { useCountdown } from "./useCountdown";
-import { useQuizResults } from "./useQuizResults";
+import { usePlayedDays } from "./usePlayedDays";
 
 // Puts the options in a new order each time. place is where they really belong.
 function mixOptions(questions) {
@@ -20,7 +20,7 @@ const addPlaces = ({ options, ...question }) => ({
 
 // Runs one round from the first question to the results. round comes from useQuizRound.
 export function useQuiz(round, { hasIntro = false } = {}) {
-  const { streak } = useQuizResults();
+  const { streak } = usePlayedDays();
 
   const [hasStarted, setHasStarted] = useState(!hasIntro);
   const [quiz, setQuiz] = useState(null); // { questions, save, rank, addExtra }
@@ -189,6 +189,14 @@ export function useQuiz(round, { hasIntro = false } = {}) {
     setAttempt(attempt + 1);
   }
 
+  // What each question was about, for reading more afterwards.
+  const lessons = answers.map(({ source, isCorrect }, index) => ({
+    id: quiz.questions[index].id,
+    question: quiz.questions[index].question,
+    source,
+    isCorrect,
+  }));
+
   const finalCorrect = finished?.correct ?? correct;
   let status = "playing";
   if (!hasStarted) status = "intro";
@@ -215,8 +223,9 @@ export function useQuiz(round, { hasIntro = false } = {}) {
     points: finalCorrect * POINTS_PER_ANSWER,
     correct: finalCorrect,
     streak,
+    lessons,
     isPractice: finished?.isPractice ?? false, // it gave no points
-    isExtra: finished?.isExtra ?? false, // it gave points, but not on the leaderboard
+    isExtra: finished?.isExtra ?? false, // played after the first one of the day, and it gave points
     note: finished?.note,
     isUnsaved: finished?.isUnsaved ?? false, // the leaderboard didn't get this score
     saveError, // why, in the words of the database

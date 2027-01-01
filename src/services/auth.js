@@ -43,6 +43,7 @@ const isAccountResult = (key) =>
     STORAGE_KEYS.quizResults,
     STORAGE_KEYS.ramadanResults,
     STORAGE_KEYS.extraGames,
+    STORAGE_KEYS.unfinished,
     STORAGE_KEYS.deeds,
     ...Object.values(PROGRESS).map(({ key }) => key),
     STORAGE_KEYS.unsentAnswers,
