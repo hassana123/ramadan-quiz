@@ -1,3 +1,4 @@
+import { EMPTY_FASTS } from "./fasting";
 import { EMPTY_PROGRESS } from "./memorization";
 import { DEFAULT_GOAL } from "./quran";
 import { STORAGE_KEYS } from "./storageKeys";
@@ -141,7 +142,43 @@ const quizDays = {
   merge: () => true,
 };
 
-export const PROGRESS = { quran, memorization, dhikr, dhikrToday, hadith, quizDays };
+// Each day's fast, and the days someone owed before they used Hallaly.
+const fasting = {
+  name: "fasting",
+  key: STORAGE_KEYS.fasting,
+  empty: EMPTY_FASTS,
+  toItems: ({ days, owed }) =>
+    Object.fromEntries([...(owed === 0 ? [] : [["owed", owed]]), ...addPrefix("day:", Object.entries(days))]),
+  fromItems: (items) => ({
+    days: Object.fromEntries(withPrefix(items, "day:")),
+    owed: items.owed ?? 0,
+  }),
+  merge: (item, ...versions) => choose(...versions),
+};
+
+// Verses someone marked, such as "2:255", and when.
+const bookmarks = {
+  name: "bookmarks",
+  key: STORAGE_KEYS.bookmarks,
+  empty: {},
+  toItems: (verses) => verses,
+  fromItems: (items) => Object.fromEntries(withPrefix(items, "")),
+  merge: (item, base, mine) => mine,
+};
+
+const duas = { ...hadith, name: "duas", key: STORAGE_KEYS.savedDuas };
+
+export const PROGRESS = {
+  quran,
+  memorization,
+  dhikr,
+  dhikrToday,
+  hadith,
+  quizDays,
+  fasting,
+  bookmarks,
+  duas,
+};
 
 // Whether two saved values are the same. The database may put their parts in another order.
 export function isSame(first, second) {

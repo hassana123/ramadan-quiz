@@ -15,6 +15,7 @@ import { FeatureGrid } from "./FeatureGrid";
 import { HadithCard } from "./HadithCard";
 import { HomeHeader } from "./HomeHeader";
 import { HOME_PHOTOS } from "./homePhotos";
+import { PrayerCard } from "./PrayerCard";
 import { QuizCard } from "./QuizCard";
 import { TopPlayers } from "./TopPlayers";
 
@@ -29,7 +30,7 @@ export function Home() {
   return (
     <SheetScreen
       hasNav
-      className="gap-9 pt-8 pb-12"
+      className="gap-6 pt-8 pb-12"
       art={
         <div className="absolute inset-x-0 top-0 h-96">
           <Slideshow photos={HOME_PHOTOS} />
@@ -45,6 +46,7 @@ export function Home() {
       }
     >
       <QuizCard />
+      <PrayerCard />
       <FeatureGrid />
       <div className="min-h-55">{today && <HadithCard hadith={getHadith(today)} />}</div>
       <TopPlayers />

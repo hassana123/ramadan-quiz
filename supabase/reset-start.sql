@@ -3,7 +3,7 @@
 -- Run the whole file in the Supabase SQL Editor. It can be run again at any time.
 --
 -- It permanently deletes every username, score, deed, saved progress, chosen Ramadan
--- day, quiz room and activity count.
+-- day, quiz room, activity count and reminder.
 -- It keeps the sign-in accounts. It also keeps the usernames of admins, so you stay an admin.
 
 begin;
@@ -29,7 +29,7 @@ $$;
 -- Deletes Hallaly's own tables and functions, and nothing else.
 drop view if exists public.all_points, public.all_scores, public.all_players;
 drop table if exists
-  public.progress, public.deeds, public.extra_games, public.app_activity, public.guest_scores, public.guest_players,
+  public.reminder_times, public.reminder_devices, public.progress, public.deeds, public.extra_games, public.app_activity, public.guest_scores, public.guest_players,
   public.quiz_room_players, public.quiz_rooms, public.quiz_scores, public.ramadan_seasons,
   public.quiz_answer_key, public.ramadan_quiz_days, public.admins, public.demo_players,
   public.profiles
@@ -47,7 +47,8 @@ begin
       'create_room', 'join_room', 'room_state', 'start_room', 'answer_room', 'restart_room',
       'leave_room', 'my_room', 'end_room', 'record_activity', 'admin_activity',
       'check_quiz', 'mark_answers', 'clean_guest_name', 'save_guest_answers', 'rename_guest',
-      'claim_guest', 'save_extra_game', 'my_extra_games'
+      'claim_guest', 'save_extra_game', 'my_extra_games',
+      'delete_my_account', 'forget_device', 'save_reminders', 'remove_reminders', 'send_due_reminders'
     )
   loop
     execute 'drop function ' || item.name || ' cascade';

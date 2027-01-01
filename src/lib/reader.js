@@ -68,6 +68,25 @@ export function getPageSections(page) {
   return sections;
 }
 
+// The page a verse is on.
+export function getVersePage(surah, verse) {
+  const next = quran.pages.findIndex(([first, from]) => first > surah || (first === surah && from > verse));
+  return next === -1 ? PAGES : next;
+}
+
+// place: { surah, verse }. null after the last verse of the Qur'an.
+export function getNextVerse({ surah, verse }) {
+  if (verse < surah.verses) return { surah, verse: verse + 1 };
+  const next = getSurah(surah.number + 1);
+  return next ? { surah: next, verse: 1 } : null;
+}
+
+export function getVerseBefore({ surah, verse }) {
+  if (verse > 1) return { surah, verse: verse - 1 };
+  const before = getSurah(surah.number - 1);
+  return before ? { surah: before, verse: before.verses } : { surah, verse };
+}
+
 export function getPageJuz(page) {
   return quran.juzs.filter(({ startPage }) => startPage <= page).at(-1).number;
 }

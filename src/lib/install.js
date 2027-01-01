@@ -18,10 +18,20 @@ if (typeof window !== "undefined") {
   });
 }
 
-// Older Android browsers make no offer without this. See public/service-worker.js.
+const SAVE_AFTER_MS = 5000; // the page someone is opening comes first
+
+// Older Android browsers make no offer without this. It also saves the app for when there is
+// no internet. See public/service-worker.js.
 export function startServiceWorker() {
   if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
   navigator.serviceWorker.register("/service-worker.js", { updateViaCache: "none" }).catch(() => {});
+  navigator.serviceWorker.ready.then((registration) => {
+    setTimeout(
+      // Read now, as a new version of the file may have taken over.
+      () => registration.active?.postMessage({ type: "save-app", version: process.env.NEXT_PUBLIC_VERSION }),
+      SAVE_AFTER_MS,
+    );
+  });
 }
 
 export function listenToInstall(onChange) {

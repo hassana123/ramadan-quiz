@@ -39,8 +39,10 @@ function Stars({ brightness }) {
 
 // A quiet scene for slow pages. The sky matches the time of day where the person is.
 // hasMoon: shows the moon at the top right at night.
-export function SkyScreen({ hasMoon = false, className, children }) {
-  const sky = useSky();
+// sky: for a page that knows better than the clock, such as the prayer times.
+export function SkyScreen({ hasMoon = false, sky: givenSky, className, children }) {
+  const clockSky = useSky();
+  const sky = givenSky ?? clockSky;
 
   return (
     <main
