@@ -256,7 +256,7 @@ These are the starting choices. The admin page (`/admin`) shows them too, and wh
 1. For about how many years did the Prophet ﷺ receive revelation? **23** (7.1, Easy)
 2. Who was the first wife of the Prophet ﷺ? **Khadijah** (7.2, Easy)
 3. Which water came out when an angel dug the ground for the mother of Isma'il? **Zamzam** (5.9, Easy)
-4. Which book was sent down in the month of Ramadan? **The Quran** (1.5, Easy)
+4. Which book does Surah Al-Baqarah say was sent down in Ramadan? **The Quran** (1.5, Easy)
 5. Who wrote down the Treaty of Hudaybiyah for the Prophet ﷺ? **Ali** (7.6, Medium)
 6. From which son of Ibrahim AS was the Prophet Muhammad ﷺ descended? **Isma'il AS** (7.8, Medium)
 7. In which year after the Hijrah did the Prophet ﷺ die? **11** (8.4, Medium)

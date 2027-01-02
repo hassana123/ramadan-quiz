@@ -71,7 +71,7 @@
   "id": "1.5",
   "category": "Fasting and Ramadan",
   "topic": "Ramadan basics",
-  "question": "Which book was sent down in the month of Ramadan?",
+  "question": "Which book does Surah Al-Baqarah say was sent down in Ramadan?",
   "options": [
    "The Tawrah",
    "The Quran",
@@ -615,11 +615,11 @@
   "id": "N541",
   "category": "Fasting and Ramadan",
   "topic": "Fasting in hadith",
-  "question": "If someone dies before making up fasts he owed, who should fast for him?",
+  "question": "Someone dies before making up fasts he owed. Who did the Prophet ﷺ say should fast for him?",
   "options": [
    "His heir",
    "The imam",
-   "No one ever",
+   "His teacher",
    "His neighbour"
   ],
   "correctOption": 0,
@@ -2672,7 +2672,7 @@
   "id": "12.8",
   "category": "Worship and rulings",
   "topic": "Marriage and family",
-  "question": "How long does a widow wait before she can marry again?",
+  "question": "How long does a widow who is not pregnant wait before she can marry again?",
   "options": [
    "One month",
    "Four months and ten days",
@@ -2936,7 +2936,7 @@
   ],
   "correctOption": 1,
   "justification": "Allah says this twice, in two verses side by side.",
-  "source": "Quran 94:5; Quran :94:6",
+  "source": "Quran 94:5; Quran 94:6",
   "level": "Easy",
   "needsReview": false
  },
@@ -11448,7 +11448,7 @@
   "options": [
    "Only after she died",
    "After the first revelation",
-   "Before the Hijrah boycott",
+   "Two years after their wedding",
    "In the year of the Elephant"
   ],
   "correctOption": 0,
@@ -12201,7 +12201,7 @@
   ],
   "correctOption": 3,
   "justification": "He was also told he would not be thirsty or suffer from the sun.",
-  "source": "Quran 20:118; Quran :20:119",
+  "source": "Quran 20:118; Quran 20:119",
   "level": "Medium",
   "needsReview": false
  },
@@ -12269,7 +12269,7 @@
   ],
   "correctOption": 0,
   "justification": "He told them the tree would make them angels, or let them live for ever.",
-  "source": "Quran 7:20; Quran :7:21",
+  "source": "Quran 7:20; Quran 7:21",
   "level": "Medium",
   "needsReview": false
  },
@@ -12371,7 +12371,7 @@
   ],
   "correctOption": 0,
   "justification": "Adam told the angels the names when Allah asked him to.",
-  "source": "Quran 2:31; Quran :2:33",
+  "source": "Quran 2:31; Quran 2:33",
   "level": "Easy",
   "needsReview": false
  },
@@ -12388,7 +12388,7 @@
   ],
   "correctOption": 3,
   "justification": "He was given it, and he uses it to lead people astray.",
-  "source": "Quran 7:14; Quran :7:15",
+  "source": "Quran 7:14; Quran 7:15",
   "level": "Medium",
   "needsReview": false
  },
@@ -12711,7 +12711,7 @@
   ],
   "correctOption": 3,
   "justification": "Nuh then asked Allah to forgive him for asking.",
-  "source": "Quran 11:46; Quran :11:47",
+  "source": "Quran 11:46; Quran 11:47",
   "level": "Medium",
   "needsReview": false
  },
@@ -12762,7 +12762,7 @@
   ],
   "correctOption": 2,
   "justification": "The more he called them, the more they ran away.",
-  "source": "Quran 71:5; Quran :71:6",
+  "source": "Quran 71:5; Quran 71:6",
   "level": "Easy",
   "needsReview": false
  },
@@ -12915,7 +12915,7 @@
   ],
   "correctOption": 0,
   "justification": "He also spoke of gardens and rivers.",
-  "source": "Quran 71:10; Quran :71:11; Quran :71:12",
+  "source": "Quran 71:10; Quran 71:11; Quran 71:12",
   "level": "Medium",
   "needsReview": false
  },
@@ -12982,7 +12982,7 @@
    "Its silver gates"
   ],
   "correctOption": 2,
-  "justification": "Surah Al-Fajr mentions it.",
+  "justification": "Surah Al-Fajr mentions it. Some translations read it as people of great height.",
   "source": "Quran 89:7",
   "level": "Hard",
   "needsReview": false
@@ -13153,7 +13153,7 @@
   ],
   "correctOption": 0,
   "justification": "The people then admitted that the idols could not speak.",
-  "source": "Quran 21:63; Quran :21:65",
+  "source": "Quran 21:63; Quran 21:65",
   "level": "Easy",
   "needsReview": false
  },
@@ -13170,7 +13170,7 @@
   ],
   "correctOption": 0,
   "justification": "His people had tried to burn him to defend their idols.",
-  "source": "Quran 21:69; Quran :21:68",
+  "source": "Quran 21:69; Quran 21:68",
   "level": "Easy",
   "needsReview": false
  },
@@ -13391,7 +13391,7 @@
   ],
   "correctOption": 2,
   "justification": "The Quran calls this a clear trial.",
-  "source": "Quran 37:102; Quran :37:106",
+  "source": "Quran 37:102; Quran 37:106",
   "level": "Easy",
   "needsReview": false
  },
@@ -13561,7 +13561,7 @@
   ],
   "correctOption": 1,
   "justification": "They put false blood on his shirt, but their father did not believe them.",
-  "source": "Quran 12:17; Quran :12:18",
+  "source": "Quran 12:17; Quran 12:18",
   "level": "Easy",
   "needsReview": false
  },
@@ -13578,7 +13578,7 @@
   ],
   "correctOption": 0,
   "justification": "He had been running away from the wife of al-Aziz.",
-  "source": "Quran 12:27; Quran :12:25",
+  "source": "Quran 12:27; Quran 12:25",
   "level": "Easy",
   "needsReview": false
  },
@@ -13612,7 +13612,7 @@
   ],
   "correctOption": 3,
   "justification": "Yusuf explained that hard years would follow the good ones.",
-  "source": "Quran 12:43; Quran :12:48",
+  "source": "Quran 12:43; Quran 12:48",
   "level": "Easy",
   "needsReview": false
  },
@@ -13663,7 +13663,7 @@
   ],
   "correctOption": 0,
   "justification": "Yusuf had sent it home with his brothers.",
-  "source": "Quran 12:93; Quran :12:96",
+  "source": "Quran 12:93; Quran 12:96",
   "level": "Easy",
   "needsReview": false
  },
@@ -13799,7 +13799,7 @@
   ],
   "correctOption": 0,
   "justification": "It was used for measuring grain.",
-  "source": "Quran 12:70; Quran :12:72",
+  "source": "Quran 12:70; Quran 12:72",
   "level": "Easy",
   "needsReview": false
  },
@@ -14275,7 +14275,7 @@
   ],
   "correctOption": 2,
   "justification": "Allah did this so that his mother would not be sad.",
-  "source": "Quran 28:12; Quran :28:13",
+  "source": "Quran 28:12; Quran 28:13",
   "level": "Medium",
   "needsReview": false
  },
@@ -14326,7 +14326,7 @@
   ],
   "correctOption": 0,
   "justification": "Allah gave him what he asked for.",
-  "source": "Quran 20:33; Quran :20:34; Quran :20:36",
+  "source": "Quran 20:33; Quran 20:34; Quran 20:36",
   "level": "Medium",
   "needsReview": false
  },
@@ -14377,7 +14377,7 @@
   ],
   "correctOption": 2,
   "justification": "They hoped that Allah would forgive them.",
-  "source": "Quran 26:50; Quran :26:51",
+  "source": "Quran 26:50; Quran 26:51",
   "level": "Medium",
   "needsReview": false
  },
@@ -14428,7 +14428,7 @@
   ],
   "correctOption": 0,
   "justification": "He had said he believed only when he was drowning.",
-  "source": "Quran 10:92; Quran :10:90",
+  "source": "Quran 10:92; Quran 10:90",
   "level": "Medium",
   "needsReview": false
  },
@@ -14496,7 +14496,7 @@
   ],
   "correctOption": 1,
   "justification": "He picked them up again when he was calm.",
-  "source": "Quran 7:150; Quran :7:154",
+  "source": "Quran 7:150; Quran 7:154",
   "level": "Medium",
   "needsReview": false
  },
@@ -14513,7 +14513,7 @@
   ],
   "correctOption": 0,
   "justification": "Musa said that, if Allah wills, he would find him patient.",
-  "source": "Quran 18:67; Quran :18:69",
+  "source": "Quran 18:67; Quran 18:69",
   "level": "Easy",
   "needsReview": false
  },
@@ -15057,7 +15057,7 @@
   ],
   "correctOption": 3,
   "justification": "He used it to make coats of armour.",
-  "source": "Quran 34:10; Quran :34:11",
+  "source": "Quran 34:10; Quran 34:11",
   "level": "Easy",
   "needsReview": false
  },
@@ -15091,7 +15091,7 @@
   ],
   "correctOption": 3,
   "justification": "They worked for him by the permission of Allah.",
-  "source": "Quran 34:12; Quran :34:13",
+  "source": "Quran 34:12; Quran 34:13",
   "level": "Easy",
   "needsReview": false
  },
@@ -15108,7 +15108,7 @@
   ],
   "correctOption": 2,
   "justification": "It told him about a queen whose people worshipped the sun.",
-  "source": "Quran 27:20; Quran :27:22; Quran :27:24",
+  "source": "Quran 27:20; Quran 27:22; Quran 27:24",
   "level": "Easy",
   "needsReview": false
  },
@@ -15125,7 +15125,7 @@
   ],
   "correctOption": 1,
   "justification": "The letter asked her not to be proud, and to come to him.",
-  "source": "Quran 27:30; Quran :27:31",
+  "source": "Quran 27:30; Quran 27:31",
   "level": "Easy",
   "needsReview": false
  },
@@ -15380,7 +15380,7 @@
   ],
   "correctOption": 2,
   "justification": "He told her that he had come with news of a son.",
-  "source": "Quran 19:18; Quran :19:19",
+  "source": "Quran 19:18; Quran 19:19",
   "level": "Medium",
   "needsReview": false
  },
@@ -15431,7 +15431,7 @@
   ],
   "correctOption": 0,
   "justification": "It says that people did not kill him or crucify him.",
-  "source": "Quran 4:158; Quran :4:157",
+  "source": "Quran 4:158; Quran 4:157",
   "level": "Easy",
   "needsReview": false
  },
@@ -15499,7 +15499,7 @@
   ],
   "correctOption": 1,
   "justification": "They wanted to eat from it and have peace in their hearts.",
-  "source": "Quran 5:112; Quran :5:113",
+  "source": "Quran 5:112; Quran 5:113",
   "level": "Easy",
   "needsReview": false
  },
@@ -16561,7 +16561,7 @@
   "id": "N332",
   "category": "Beliefs and Islamic terms",
   "topic": "Belief in Allah",
-  "question": "What happens to someone who asks a fortune-teller and believes him?",
+  "question": "What happens to someone who goes to a fortune-teller and asks him about something?",
   "options": [
    "He learns the unseen",
    "He is given good luck",
