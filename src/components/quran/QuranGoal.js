@@ -8,17 +8,18 @@ import { Button } from "@/components/ui/Button";
 import { useQuran } from "@/hooks/useQuran";
 import { cn } from "@/lib/cn";
 import { getGoal, GOALS, PRAYERS } from "@/lib/quran";
+import { KhatmLink } from "./KhatmLink";
 
 export function QuranGoal() {
   const router = useRouter();
   const quran = useQuran();
   const [picked, setPicked] = useState(null); // null = the goal they already have
   const goal = picked ? getGoal(picked) : quran.goal;
-  const pagesPerPrayer = goal.pagesPerDay / PRAYERS.length;
+  const pagesPerPrayer = Math.ceil(goal.pagesPerDay / PRAYERS.length);
 
   function save(event) {
     event.preventDefault();
-    quran.setGoal(goal.id);
+    if (picked) quran.setGoal(picked);
     router.push("/quran");
   }
 
@@ -38,6 +39,8 @@ export function QuranGoal() {
           </h2>
           <p className="mt-3 text-sm text-ink/75">You can change this at any time.</p>
         </div>
+
+        <KhatmLink khatm={quran.khatm} />
 
         <fieldset className="space-y-3">
           <legend className="sr-only">Your goal</legend>
@@ -73,7 +76,8 @@ export function QuranGoal() {
 
         <div className="rounded-[20px] bg-mist/60 p-4">
           <p className="font-semibold text-night">
-            That&apos;s {pagesPerPrayer} pages after each prayer
+            That&apos;s {goal.id === "khatm" && "up to "}
+            {pagesPerPrayer} {pagesPerPrayer === 1 ? "page" : "pages"} after each prayer
           </p>
           <ul className="mt-3 grid grid-cols-5 gap-2 text-center">
             {PRAYERS.map((prayer) => (

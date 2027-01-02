@@ -15,9 +15,10 @@ function getMessage({ status, turn }, times) {
   return "Listen to the verse";
 }
 
-export function VersePlayer({ src }) {
+// isNew: the verse has just opened, so it may play by itself.
+export function VersePlayer({ src, isNew }) {
   const [settings, changeSettings] = useRepeatSettings();
-  const audio = useVerseAudio(settings);
+  const audio = useVerseAudio(settings, isNew && settings.autoPlay);
   const [isEditing, setIsEditing] = useState(false);
   const { times } = settings;
 

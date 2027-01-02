@@ -4,6 +4,7 @@ import Link from "next/link";
 import { SunMark } from "@/components/prayers/SunMark";
 import { Icon } from "@/components/ui/Icon";
 import { usePrayerTimes } from "@/hooks/usePrayerTimes";
+import { useTravel } from "@/hooks/useTravel";
 import { cn } from "@/lib/cn";
 import { formatLeft, formatTime, TIMES } from "@/lib/prayerTimes";
 
@@ -20,7 +21,9 @@ const getFastText = ({ isFasting, left }) => `${isFasting ? "Iftar" : "Suhoor en
 
 // The next prayer, over the sky as it is now. It opens the prayer times.
 export function PrayerCard() {
-  const { isReady, place, moment } = usePrayerTimes();
+  const prayers = usePrayerTimes();
+  const { isReady, place, moment } = prayers;
+  const { isAway } = useTravel(prayers);
   if (!isReady) return <div className={cn(box, skies.night)} />;
 
   if (!place) {
@@ -43,7 +46,11 @@ export function PrayerCard() {
         <span className="font-heading text-lg font-medium">
           {next.name} in <span className="text-star tabular-nums">{formatLeft(next.left)}</span>
         </span>
-        <span className="truncate text-xs text-mint">{fast ? getFastText(fast) : place.name}</span>
+        {isAway ? (
+          <span className="truncate text-xs font-semibold text-star">Still in {place.name}?</span>
+        ) : (
+          <span className="truncate text-xs text-mint">{fast ? getFastText(fast) : place.name}</span>
+        )}
       </span>
       <span className="mt-2.5 grid grid-cols-5 gap-1">
         {TIMES.filter(({ isPrayer }) => isPrayer).map(({ id, name }) => {

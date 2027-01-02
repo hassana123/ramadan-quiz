@@ -3,7 +3,7 @@ import { Dialog } from "@/components/ui/Dialog";
 import { SheetTitle } from "@/components/ui/SheetTitle";
 import { Stepper } from "@/components/ui/Stepper";
 import { Switch } from "@/components/ui/Switch";
-import { DEFAULT_REPEAT, MOST_TIMES, PAUSES, SPEEDS } from "@/lib/repeat";
+import { AUTO_PLAY, DEFAULT_REPEAT, MOST_TIMES, PAUSES, SPEEDS } from "@/lib/repeat";
 
 const modes = [
   { value: "count", text: "Set number" },
@@ -21,12 +21,21 @@ function Setting({ title, hint, children }) {
 }
 
 export function RepeatSettings({ isOpen, onClose, settings, onChange }) {
-  const { times, pause, speed } = settings;
+  const { times, pause, speed, autoPlay } = settings;
 
   return (
     <Dialog isOpen={isOpen} onClose={onClose} label="Repeat settings" place="sheet">
       <div className="space-y-6 px-4 pt-5 pb-8">
         <SheetTitle onClose={onClose}>Repeat settings</SheetTitle>
+        <Setting title="Start a verse">
+          <Switch
+            label="Start a verse"
+            tone="page"
+            options={AUTO_PLAY}
+            value={autoPlay}
+            onChange={(next) => onChange({ autoPlay: next })}
+          />
+        </Setting>
         <Setting title="Play each verse">
           <Switch
             label="Play each verse"

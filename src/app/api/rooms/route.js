@@ -2,6 +2,7 @@ import { getShuffledQuestions } from "@/lib/dailyQuiz";
 import { getLatestDate } from "@/lib/dates";
 import { getHijriDate } from "@/lib/hijri";
 import { getRamadanDays } from "@/lib/ramadanDays";
+import { loadMoonDates } from "@/lib/serverMoonDates";
 import { cleanRoomCode, MAX_PLAYERS, ROOM_SIZES } from "@/lib/rooms";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
@@ -11,6 +12,7 @@ import { createClient } from "@/lib/supabase/server";
 export async function POST(request) {
   if (!isSupabaseConfigured) return Response.json({ error: "not_set_up" }, { status: 503 });
   const body = await request.json().catch(() => null);
+  await loadMoonDates();
   const { year } = getHijriDate(getLatestDate());
   const questions = getShuffledQuestions(await getRamadanDays(year)).map(({ id }) => id);
 

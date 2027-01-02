@@ -45,7 +45,7 @@ function QuickAddForm({ onClose, onlyQuran }) {
   const { days, toggle } = useDeeds();
   const todaysDeed = days.at(-1);
   const [chosen, setChosen] = useState("quran");
-  const [pages, setPages] = useState(quran.goal.pagesPerDay / PRAYERS.length);
+  const [pages, setPages] = useState(Math.ceil(quran.goal.pagesPerDay / PRAYERS.length));
 
   function savePages() {
     quran.logPages(pages);

@@ -16,6 +16,7 @@ import { PlacePicker } from "./PlacePicker";
 import { PrayerList } from "./PrayerList";
 import { PrayerSettings } from "./PrayerSettings";
 import { SunArc } from "./SunArc";
+import { TravelNotice } from "./TravelNotice";
 
 const FAR_NORTH = 62; // degrees from the equator, where the sun may not rise or set
 
@@ -84,6 +85,7 @@ export function Prayers() {
       <TopBar title="Prayer times" />
       {moment && (
         <>
+          <TravelNotice prayers={prayers} onChoosePlace={() => setOpenSheet("place")} />
           <Times now={now} moment={moment} place={place} onChangePlace={() => setOpenSheet("place")} />
           <div className="mt-4 flex gap-3">
             <Link href="/qibla" className={pill}>

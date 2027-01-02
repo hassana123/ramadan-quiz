@@ -1,4 +1,5 @@
 import { PROGRESS } from "@/lib/progress";
+import { readSaved, writeSaved } from "@/lib/savedItems";
 import { STORAGE_KEYS } from "@/lib/storageKeys";
 import { createClient } from "@/lib/supabase/client";
 import { isSupabaseConfigured } from "@/lib/supabase/env";
@@ -52,7 +53,7 @@ const isAccountResult = (key) =>
 // Everything a person has done stays on this device, ready for their next sign-in.
 // Some of it is only saved here, such as Ramadan days played in test mode.
 export function signOut() {
-  return leave((key) => key === STORAGE_KEYS.guestName);
+  return leave((key) => key === STORAGE_KEYS.guestName || key === STORAGE_KEYS.lastUser);
 }
 
 // Makes this device like new, quiz results included. For testing.
@@ -69,11 +70,31 @@ async function signOutIfDeleted() {
   }
 }
 
+// Whether this browser still holds a sign-in. Supabase removes it when someone signs out.
+const hasSignIn = () => /(^|; )sb-[^=]+-auth-token(\.\d+)?=/.test(document.cookie);
+
+// Who was signed in last: { id, email, username }. A sign-in is renewed every hour, which needs
+// the internet. Without it Supabase has no answer, so this one stays. They see what is on their
+// device, and the database still asks for a real sign-in.
+function getLastUser() {
+  return hasSignIn() ? readSaved(STORAGE_KEYS.lastUser, null) : null;
+}
+
+function keepLastUser({ id, email }) {
+  const last = readSaved(STORAGE_KEYS.lastUser, null);
+  if (last?.id === id && last.email === email) return;
+  writeSaved(STORAGE_KEYS.lastUser, { id, email });
+}
+
 // Calls onChange with the user, or null, now and on every change.
 // Returns a function that stops listening.
 export function watchUser(onChange) {
+  const lastUser = getLastUser();
+  if (lastUser) onChange(lastUser); // Supabase answers later, and much later without internet
+
   const { data } = createClient().auth.onAuthStateChange((_event, session) => {
-    onChange(session?.user ?? null);
+    if (session) keepLastUser(session.user);
+    onChange(session?.user ?? getLastUser());
     if (session && !hasCheckedAccount) {
       hasCheckedAccount = true;
       setTimeout(signOutIfDeleted, 0); // Supabase must finish this callback first

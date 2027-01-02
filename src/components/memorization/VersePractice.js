@@ -44,12 +44,18 @@ export function VersePractice({ verse, src, tip }) {
   const recitation = useRecitation(verse);
   const [hasAgreed, setHasAgreed] = useLocalStorage(STORAGE_KEYS.hearsVoice, false);
   const [isAsking, setIsAsking] = useState(false);
+  const [hasRecited, setHasRecited] = useState(false);
   const { status, result } = recitation;
+
+  function recite() {
+    setHasRecited(true); // so the verse doesn't play by itself again afterwards
+    recitation.start();
+  }
 
   function agree() {
     setHasAgreed(true);
     setIsAsking(false);
-    recitation.start();
+    recite();
   }
 
   if (status === "listening" || status === "checking") {
@@ -74,13 +80,13 @@ export function VersePractice({ verse, src, tip }) {
         />
       ) : (
         <>
-          <VersePlayer src={src} />
+          <VersePlayer src={src} isNew={!hasRecited} />
           {recitation.isSupported ? (
             <Button
               variant="outline"
               fullWidth
               icon={<Icon name="mic" className="size-5" />}
-              onClick={() => (hasAgreed ? recitation.start() : setIsAsking(true))}
+              onClick={() => (hasAgreed ? recite() : setIsAsking(true))}
             >
               Recite and check
             </Button>

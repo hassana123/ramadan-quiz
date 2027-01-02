@@ -24,6 +24,8 @@ export const STORAGE_KEYS = {
   bookmarks: "hallaly:bookmarks",
   savedDuas: "hallaly:saved-duas",
   reader: "hallaly:reader",
+  listening: "hallaly:listening",
+  lastHeard: "hallaly:last-heard",
   installClosed: "hallaly:install-closed",
   savedHadith: "hallaly:saved-hadith",
   hadithTransliteration: "hallaly:hadith-transliteration",
@@ -31,4 +33,7 @@ export const STORAGE_KEYS = {
   prayerSettings: "hallaly:prayer-settings",
   reminders: "hallaly:reminders",
   remindersSent: "hallaly:reminders-sent",
+  keptPlace: "hallaly:kept-place",
+  moonDates: "hallaly:moon-dates",
+  lastUser: "hallaly:last-user",
 };

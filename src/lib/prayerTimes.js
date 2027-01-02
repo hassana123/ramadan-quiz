@@ -175,7 +175,7 @@ export function getPrayerMoment(now, place, settings) {
 const MAKKAH = { lat: 21.4225241, lng: 39.8261818 };
 const toRadians = (degrees) => (degrees * Math.PI) / 180;
 
-function getDistance(from, to) {
+export function getDistance(from, to) {
   const lat = toRadians(to.lat - from.lat);
   const lng = toRadians(to.lng - from.lng);
   const a =
