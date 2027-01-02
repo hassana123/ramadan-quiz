@@ -61,26 +61,21 @@ export function useQuiz(round, { hasIntro = false } = {}) {
 
   const total = quiz?.questions.length ?? 0;
   const isWaitingForAnswer = hasQuiz && answers.length === reached;
-  // On the last question the time keeps going after the answer, and then the results open.
-  const last = answers[total - 1];
-  const isOnLastAnswer = Boolean(last) && !last.pauses && viewed === reached;
   const { secondsLeft, restart } = useCountdown(SECONDS_PER_QUESTION, {
-    running: hasStarted && (isWaitingForAnswer || isOnLastAnswer) && !isChecking && !finished,
-    onFinish: () => (isWaitingForAnswer ? submit(true) : finish()),
+    running: hasStarted && isWaitingForAnswer && !isChecking && !finished,
+    onFinish: submit,
   });
 
   const question = quiz?.questions[viewed];
   const answer = answers[viewed];
 
-  // When the time ran out, the quiz shows the answer for a moment and moves on by itself.
-  const isPausing = Boolean(answer?.pauses) && viewed === reached && !finished;
+  // The quiz shows the answer for a moment and moves on by itself.
+  // Looking back at an earlier question holds it until the player returns.
+  const isPausing = Boolean(answer) && viewed === reached && !finished;
   const pause = useCountdown(SECONDS_BEFORE_NEXT, {
     running: isPausing && !isChecking,
     onFinish: next,
   });
-  let nextIn = null;
-  if (isPausing) nextIn = pause.secondsLeft;
-  else if (isOnLastAnswer) nextIn = secondsLeft;
 
   const correct = answers.filter((item) => item.isCorrect).length;
 
@@ -100,16 +95,13 @@ export function useQuiz(round, { hasIntro = false } = {}) {
   }
 
   // Also runs when the time is up, with whatever was chosen, or nothing.
-  async function submit(isTimeUp) {
-    // An answer given in the final seconds of the last question also gets a moment on screen.
-    const isLastSecond = reached + 1 === total && secondsLeft < SECONDS_BEFORE_NEXT;
-    const pauses = isTimeUp || isLastSecond;
+  async function submit() {
     setViewed(reached);
     setIsChecking(true);
     setCheckFailed(false);
     try {
       const result = await checkAnswer(quiz.questions[reached].id, choice);
-      const list = [...answers, { ...result, choice, pauses }];
+      const list = [...answers, { ...result, choice }];
       setAnswers(list);
       if (list.length === 1) recordActivity(`${round.kind}_start`); // the first answer
       if (quiz.rank && !round.isDone) ranking.current = sendAnswers(list);
@@ -231,8 +223,8 @@ export function useQuiz(round, { hasIntro = false } = {}) {
     saveError, // why, in the words of the database
     saveAgain,
     choose: setChoice,
-    submit: () => submit(secondsLeft === 0),
-    nextIn, // seconds until it moves on by itself, or null
+    submit,
+    nextIn: isPausing ? pause.secondsLeft : null, // seconds until it moves on by itself, or null
     next,
     previous,
     playAgain,

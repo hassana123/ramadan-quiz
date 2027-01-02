@@ -1,5 +1,6 @@
 import { NightScreen } from "@/components/layout/NightScreen";
 import { Icon } from "@/components/ui/Icon";
+import { SECONDS_BEFORE_NEXT } from "@/lib/quizRules";
 import { getQuizFacts } from "./quizFacts";
 import { QuizHero } from "./QuizHero";
 
@@ -7,7 +8,7 @@ const rules = [
   "Pick an answer and submit before time runs out.",
   "Wrong answers don't take points away.",
   "You'll see the right answer after every question.",
-  "When time runs out, the next question comes by itself.",
+  `The next question then comes by itself after ${SECONDS_BEFORE_NEXT} seconds.`,
 ];
 
 // The first quiz page. Put its buttons inside. picker: the button that changes the topic.

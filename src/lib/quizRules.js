@@ -1,8 +1,9 @@
 // Change the quizzes here and every screen follows.
 export const POINTS_PER_ANSWER = 10;
 export const SECONDS_PER_QUESTION = 30;
-// When time runs out, the right answer shows for this long before the next question.
-export const SECONDS_BEFORE_NEXT = 3;
+// After an answer, or when time runs out, the right answer shows for this long.
+// Then the next question, or the results, opens by itself.
+export const SECONDS_BEFORE_NEXT = 5;
 
 // The everyday quiz: how many of each level. They are asked in a random order.
 export const DAILY_MIX = [
