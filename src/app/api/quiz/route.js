@@ -2,6 +2,7 @@ import { findQuestion, getShuffledQuestions } from "@/lib/dailyQuiz";
 import { getLatestDate } from "@/lib/dates";
 import { getHijriDate } from "@/lib/hijri";
 import { getRamadanDays } from "@/lib/ramadanDays";
+import { loadMoonDates } from "@/lib/serverMoonDates";
 import { getRamadanSeason, isRamadanDay } from "@/lib/ramadanQuiz";
 
 const refuse = (error, status) => Response.json({ error }, { status });
@@ -16,6 +17,7 @@ const send = (questions) =>
 // /api/quiz?ramadan=12 for a Ramadan day.
 export async function GET(request) {
   const { searchParams } = request.nextUrl;
+  await loadMoonDates();
   const latest = getLatestDate();
   const { year } = getHijriDate(latest);
 

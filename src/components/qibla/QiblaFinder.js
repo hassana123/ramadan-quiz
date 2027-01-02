@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { SkyScreen } from "@/components/layout/SkyScreen";
 import { TopBar } from "@/components/layout/TopBar";
 import { Button } from "@/components/ui/Button";
+import { TravelNotice } from "@/components/prayers/TravelNotice";
 import { useCompass } from "@/hooks/useCompass";
 import { usePrayerTimes } from "@/hooks/usePrayerTimes";
 import { getQibla } from "@/lib/prayerTimes";
@@ -62,10 +63,12 @@ function Finder({ place }) {
 }
 
 export function QiblaFinder() {
-  const { place, moment, isReady } = usePrayerTimes();
+  const prayers = usePrayerTimes();
+  const { place, moment, isReady } = prayers;
   return (
     <SkyScreen sky={moment?.sky}>
       <TopBar title="Qibla" href={PREVIOUS} />
+      {place && isReady && <TravelNotice prayers={prayers} />}
       {place && isReady && <Finder place={place} />}
       {isReady && !place && (
         <div className="my-auto pb-24 text-center">

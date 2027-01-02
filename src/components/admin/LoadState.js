@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/Button";
 const messages = {
   loading: "Loading...",
   failed: "We couldn't load this. Check your connection and try again.",
-  "not-set-up": "These numbers need one more step. Run the newest file from supabase/migrations in Supabase, then try again.",
+  "not-set-up": "This needs one more step. Run the newest file from supabase/migrations in Supabase, then try again.",
 };
 
 // Shown while something loads, or when it didn't.

@@ -41,6 +41,10 @@ update public.profiles set role = 'admin' where lower(username) = lower('TheirNa
 
 `/admin` has an overview, everyone's activity, the 30 quiz days, all the questions, and the players. The players include guests who have played. Admins see names and quiz points only, never emails or deeds. Its link in the menu only shows for admins.
 
+### When the moon is sighted
+
+The app uses the Umm al-Qura calendar. If the moon is sighted a day earlier or later, open `/admin/days`, choose the first day of Ramadan and whether it lasts 29 or 30 days, and save. It changes the quiz days, fasting, suhoor, iftar and the countdown for everyone. Phones hear of it the next time Hallaly is opened with internet.
+
 ## Activity
 
 The app counts visits, page opens, quizzes and shares, for guests too. `/admin/activity` shows the totals.
@@ -59,6 +63,8 @@ A guest can start again as someone new by clearing their browser, so don't give 
 ## Prayer times and fasting
 
 The phone works out the prayer times with the `adhan` package. The place never leaves the phone. The cities in `public/cities.json` come from the `city-timezones` package (MIT).
+
+When someone's phone is in another time zone than their place, or far from it, the app asks whether they have travelled. It only looks at where the phone is if they already allowed that, and the answer stays on the phone.
 
 The fasting tracker is private. It gives no points and is never on the leaderboard or the admin pages.
 

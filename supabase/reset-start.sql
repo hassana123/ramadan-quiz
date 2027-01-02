@@ -42,7 +42,7 @@ begin
     select p.oid::regprocedure as name from pg_proc as p
     where p.pronamespace = 'public'::regnamespace and p.proname in (
       'is_admin', 'free_usernames', 'is_today_somewhere', 'save_answers', 'get_leaderboard',
-      'require_admin', 'admin_overview', 'admin_day_results', 'admin_players', 'admin_set_hidden',
+      'require_admin', 'admin_set_ramadan', 'admin_overview', 'admin_day_results', 'admin_players', 'admin_set_hidden',
       'room_rules', 'lock_room', 'move_room_on', 'show_room', 'check_room_questions',
       'create_room', 'join_room', 'room_state', 'start_room', 'answer_room', 'restart_room',
       'leave_room', 'my_room', 'end_room', 'record_activity', 'admin_activity',

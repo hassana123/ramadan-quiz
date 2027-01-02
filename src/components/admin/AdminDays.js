@@ -11,6 +11,7 @@ import { cn } from "@/lib/cn";
 import { formatShortDate } from "@/lib/dates";
 import { Badge } from "./Badge";
 import { LoadState } from "./LoadState";
+import { MoonDates } from "./MoonDates";
 import { PageHeader } from "./PageHeader";
 
 const filters = [
@@ -71,6 +72,7 @@ export function AdminDays() {
         title="Ramadan quiz days"
         text="Open a day to choose its topic and questions. Days you haven't chosen use the app's suggestion."
       />
+      <MoonDates key={year} year={year} />
       <div className="mb-5 flex flex-wrap items-center justify-between gap-x-8 gap-y-4">
         <div className="min-w-0 flex-1 basis-60 sm:max-w-80">
           <p className="text-sm font-medium">

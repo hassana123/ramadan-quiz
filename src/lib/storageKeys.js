@@ -31,4 +31,7 @@ export const STORAGE_KEYS = {
   prayerSettings: "hallaly:prayer-settings",
   reminders: "hallaly:reminders",
   remindersSent: "hallaly:reminders-sent",
+  keptPlace: "hallaly:kept-place",
+  moonDates: "hallaly:moon-dates",
+  lastUser: "hallaly:last-user",
 };

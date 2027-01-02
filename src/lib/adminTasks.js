@@ -1,5 +1,7 @@
 import { RAMADAN_QUESTIONS } from "./quizRules";
 
+const MOON_DAYS = 3; // when to remind the admin that the moon decides
+
 // Question ids that are on more than one day: { "1.1": [3, 8] }
 export function getRepeats(days) {
   const daysOf = {};
@@ -12,9 +14,19 @@ export function getRepeats(days) {
 }
 
 // What the admin should do next: [{ id, icon, title, text, href, action }]
-// today: the Ramadan day, or null when it isn't Ramadan.
-export function getTasks(days, today) {
+// today: the Ramadan day, or null when it isn't Ramadan. countdown: from getCountdown
+export function getTasks(days, today, countdown) {
   const tasks = [];
+  if (countdown && countdown.days <= MOON_DAYS) {
+    tasks.push({
+      id: "moon",
+      icon: "moon",
+      title: `${countdown.event} is ${countdown.days === 1 ? "tomorrow" : `in ${countdown.days} days`} by the calendar`,
+      text: "If the moon is sighted on another day, change the dates for everyone.",
+      href: "/admin/days",
+      action: "Check the dates",
+    });
+  }
   const left = days.filter(({ day, isChosen }) => !isChosen && day > (today ?? 0));
   const repeats = Object.values(getRepeats(days));
 

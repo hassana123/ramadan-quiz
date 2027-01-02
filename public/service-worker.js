@@ -11,6 +11,7 @@ const SLOW_MS = 6000;
 // The same for everyone, with nobody's name or progress in them: those stay on the phone itself.
 // Never add the admin pages here, or anything that needs the server.
 const PAGES = [
+  "/", // the installed app opens here
   "/home",
   "/prayers",
   "/qibla",

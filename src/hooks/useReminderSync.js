@@ -6,6 +6,7 @@ import { getReminderTimes, hasReminders, NO_REMINDERS } from "@/lib/reminders";
 import { STORAGE_KEYS } from "@/lib/storageKeys";
 import { areRemindersSetUp, getPermission, removeReminders, saveReminders } from "@/services/reminders";
 import { useLocalStorage } from "./useLocalStorage";
+import { useMoonDates } from "./useMoonDates";
 
 const WAIT_MS = 1500; // several changes go together
 const DAY = 86_400_000;
@@ -18,8 +19,10 @@ export function useReminderSync() {
   const [prayers] = useLocalStorage(STORAGE_KEYS.prayerSettings, DEFAULT_PRAYER_SETTINGS);
   const [sent, setSent] = useLocalStorage(STORAGE_KEYS.remindersSent, null); // { at, choices }
 
+  const moon = useMoonDates(); // moves the reminders for suhoor and iftar
+
   const isWanted = hasReminders({ ...NO_REMINDERS, ...reminders });
-  const choices = JSON.stringify([reminders, place, prayers]);
+  const choices = JSON.stringify([reminders, place, prayers, moon]);
 
   useEffect(() => {
     if (!areRemindersSetUp || (!isWanted && !sent)) return;

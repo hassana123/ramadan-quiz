@@ -10,7 +10,7 @@ import { usePlayers } from "@/hooks/usePlayers";
 import { useToday } from "@/hooks/useToday";
 import { getTasks } from "@/lib/adminTasks";
 import { formatShortDate } from "@/lib/dates";
-import { formatHijriDate } from "@/lib/hijri";
+import { formatHijriDate, getCountdown } from "@/lib/hijri";
 import { getRamadanDay } from "@/lib/ramadan";
 import { Badge } from "./Badge";
 import { DayChart } from "./DayChart";
@@ -115,7 +115,7 @@ export function Overview() {
       <div className="grid gap-4 md:gap-5 xl:grid-cols-3">
         <Panel title="What needs you" className="xl:col-span-3">
           {admin.status === "ready" ? (
-            <Tasks tasks={getTasks(admin.days, ramadanDay)} />
+            <Tasks tasks={getTasks(admin.days, ramadanDay, today && getCountdown(today))} />
           ) : (
             <LoadState status={admin.status} onRetry={admin.retry} />
           )}
