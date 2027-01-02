@@ -5,8 +5,9 @@ const round = "grid size-11 shrink-0 place-items-center rounded-full focus-visib
 const notes = { loading: "Loading...", paused: "Paused", failed: "No sound. Check your internet." };
 
 // The player at the bottom of the page while someone listens.
-export function ListenBar({ listening }) {
-  const { verse, status, toggle, next, back, stop } = listening;
+// onOpenSettings: for the reciter, speed and more.
+export function ListenBar({ listening, onOpenSettings }) {
+  const { verse, status, reciter, toggle, next, back, stop } = listening;
   const isOn = status === "playing" || status === "loading";
   return (
     <section
@@ -21,14 +22,20 @@ export function ListenBar({ listening }) {
       >
         <Icon name={isOn ? "pause" : "play"} filled={!isOn} />
       </button>
-      <p className="min-w-0 flex-1 pl-2.5 leading-5">
+      <button
+        type="button"
+        onClick={onOpenSettings}
+        className="min-h-11 min-w-0 flex-1 rounded-xl pl-2.5 text-left leading-5 focus-visible:outline-3 focus-visible:outline-star"
+      >
         <span className="block truncate text-sm font-semibold">
           {verse.surah.name} {verse.verse}
         </span>
-        <span role="status" className="block truncate text-xs text-mint">
-          {notes[status] ?? "al-Husary"}
+        <span role="status" className="flex items-center gap-0.5 text-xs text-mint">
+          <span className="truncate">{notes[status] ?? reciter.text}</span>
+          <Icon name="down" className="size-3.5 shrink-0" />
         </span>
-      </p>
+        <span className="sr-only">Change the reciter, speed and more</span>
+      </button>
       <button type="button" aria-label="Verse before" onClick={back} className={round}>
         <Icon name="left" className="size-5" />
       </button>

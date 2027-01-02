@@ -100,6 +100,14 @@ A signed-in person's deeds are saved in the `deeds` table, so they are there on 
 
 These are saved in the `progress` table in the same private way. Each one is split into small items, such as the pages read on one day, in `src/lib/progress.js`. If two devices change the same item, both changes count: 5 pages on one and 3 on the other make 8. Settings such as the text size and vibration stay on each device.
 
+### Finish by Eid
+
+`/quran/plan` shares the pages left over the days until Eid, and each day's pages over the five prayers. Missed pages are shared again, so nobody falls behind for good. The dates come from the calendar each time, so they move when an admin moves Ramadan. The sums are in `src/lib/khatm.js`.
+
+### Listening
+
+The Qur'an is recited one verse at a time from AlQuran Cloud, and the page follows along. The reciters, speeds and other choices are in `src/lib/listening.js`. Before adding a reciter, check that AlQuran Cloud has their files at the chosen `kbps`. In memorization a verse plays by itself when it opens, unless someone turns that off. After a refresh, phones only allow sound once the page has been tapped.
+
 ## Points and badges
 
 Every quiz and every finished deed gives an account points, and the leaderboard shows the same total as the home page. It adds up totals only: nobody can see who did a deed. The first everyday quiz each day is in `quiz_scores` and later ones are in `extra_games`. A guest's extra games and deeds stay on their device, so they only count on the leaderboard after signing in.

@@ -1,5 +1,6 @@
 // How a verse is played while memorizing. times 0 = keep going until stopped.
-export const DEFAULT_REPEAT = { times: 3, pause: "none", speed: 1 };
+// autoPlay: a verse plays by itself when it opens.
+export const DEFAULT_REPEAT = { times: 3, pause: "none", speed: 1, autoPlay: true };
 
 export const MOST_TIMES = 30;
 
@@ -7,6 +8,11 @@ export const PAUSES = [
   { value: "none", text: "None" },
   { value: "short", text: "3 sec" },
   { value: "verse", text: "My turn" },
+];
+
+export const AUTO_PLAY = [
+  { value: true, text: "By itself" },
+  { value: false, text: "When I press play" },
 ];
 
 export const SPEEDS = [

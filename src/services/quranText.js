@@ -1,3 +1,4 @@
+import { getReciter } from "@/lib/listening";
 import { getVerseNumber } from "@/lib/quran";
 
 const loaded = new Map(); // surah number → its verses, so each file is fetched once
@@ -38,7 +39,8 @@ export function fetchMeanings() {
   return meanings;
 }
 
-// One verse read by Mahmoud Khalil al-Husary, streamed from AlQuran Cloud.
-export function getVerseAudioUrl(surahNumber, verse) {
-  return `https://cdn.islamic.network/quran/audio/64/ar.husary/${getVerseNumber(surahNumber, verse)}.mp3`;
+// One verse, streamed from AlQuran Cloud. reciter: a value from RECITERS, or al-Husary without one.
+export function getVerseAudioUrl(surahNumber, verse, reciter) {
+  const { value, kbps } = getReciter(reciter);
+  return `https://cdn.islamic.network/quran/audio/${kbps}/${value}/${getVerseNumber(surahNumber, verse)}.mp3`;
 }

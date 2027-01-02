@@ -15,6 +15,8 @@ import { searchSurahs } from "@/lib/quran";
 import { BookmarkList } from "./BookmarkList";
 import { ContinueCard } from "./ContinueCard";
 import { JuzGrid } from "./JuzGrid";
+import { KhatmLink } from "./KhatmLink";
+import { ListenCard } from "./ListenCard";
 import { OfflineCard } from "./OfflineCard";
 import { ProgressRing } from "./ProgressRing";
 import { ReadingRow } from "./ReadingRow";
@@ -136,6 +138,8 @@ export function QuranTracker() {
         </button>
       </ContinueCard>
 
+      <ListenCard />
+      <KhatmLink khatm={quran.khatm} />
       <WeekBars days={quran.week} goal={goal.pagesPerDay} streak={quran.streak} />
 
       <Link

@@ -29,17 +29,19 @@ const later = (first, second) => ((first ?? "") > (second ?? "") ? first : secon
 const quran = {
   name: "quran",
   key: STORAGE_KEYS.quran,
-  empty: { goal: DEFAULT_GOAL, pages: {} }, // pages: { "2027-02-08": 20 }
-  toItems: ({ goal, pages }) =>
+  empty: { goal: DEFAULT_GOAL, pages: {}, plan: null }, // pages: { "2027-02-08": 20 }, plan: see khatm.js
+  toItems: ({ goal, pages, plan }) =>
     Object.fromEntries([
+      ...(plan ? [["plan", plan]] : []),
       ...(goal === DEFAULT_GOAL ? [] : [["goal", goal]]),
       ...addPrefix("page:", Object.entries(pages)),
     ]),
   fromItems: (items) => ({
     goal: items.goal ?? DEFAULT_GOAL,
+    plan: items.plan ?? null,
     pages: Object.fromEntries(withPrefix(items, "page:")),
   }),
-  merge: (item, ...versions) => (item === "goal" ? choose(...versions) : addUp(...versions)),
+  merge: (item, ...versions) => (item.startsWith("page:") ? addUp(...versions) : choose(...versions)),
 };
 
 // A surah is never taken off once something is learned, on any device.

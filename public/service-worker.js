@@ -20,6 +20,7 @@ const PAGES = [
   "/quran/read",
   "/quran/search",
   "/quran/goal",
+  "/quran/plan",
   "/memorization",
   "/memorization/session",
   "/tasbih",

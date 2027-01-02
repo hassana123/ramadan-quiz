@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { getPauseTime, isLastPlay } from "@/lib/repeat";
 
 // Plays one verse again and again, as the repeat settings say. Put audioProps on an <audio>.
+// startsPlaying: plays as soon as the verse opens.
 // status: "stopped", "playing", "waiting" (the pause between two plays) or "failed"
-export function useVerseAudio({ times, pause, speed }) {
+export function useVerseAudio({ times, pause, speed }, startsPlaying = false) {
   const ref = useRef(null);
   const timer = useRef(null);
   const [status, setStatus] = useState("stopped");
@@ -25,9 +26,17 @@ export function useVerseAudio({ times, pause, speed }) {
       await ref.current.play();
     } catch (error) {
       // Stopping while it loads also ends up here, and that isn't a failure.
-      if (error.name !== "AbortError") setStatus("failed");
+      if (error.name === "AbortError") return;
+      // After a refresh, phones only play once someone has tapped the page.
+      setStatus(error.name === "NotAllowedError" ? "stopped" : "failed");
     }
   }
+
+  const playFirst = useEffectEvent(() => startsPlaying && play());
+  useEffect(() => {
+    const first = setTimeout(() => playFirst(), 0);
+    return () => clearTimeout(first);
+  }, []);
 
   function stop() {
     clearTimeout(timer.current);
